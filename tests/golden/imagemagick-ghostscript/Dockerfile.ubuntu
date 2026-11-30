@@ -12,6 +12,7 @@ RUN set -eu; \
     if grep -Ev '^([a-z0-9][a-z0-9+.-]*)?$' /tmp/runtime-deps >&2; then echo 'runtime-deps: invalid package name' >&2; exit 1; fi; \
     apt-get update; \
     xargs apt-get install -y --no-install-recommends < /tmp/runtime-deps; \
+    xargs -r apt-mark manual < /tmp/runtime-deps > /dev/null; \
     rm -rf /var/lib/apt/lists/* /tmp/runtime-deps; \
     ldconfig
 USER 1000:1000

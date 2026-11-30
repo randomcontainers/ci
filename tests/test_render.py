@@ -288,3 +288,13 @@ def test_refuses_package_names_the_distro_does_not_allow(packages, distros, name
     bad = dataclasses.replace(combo, extras=(("ubuntu", ubuntu),))
     with pytest.raises(RcError, match="refusing to render package name"):
         render.combo_dockerfile(bad, packages, distros.get("ubuntu"))
+
+
+def test_runtime_deps_are_marked_manual(packages, distros):
+    # apt-get install keeps a package automatic when it only upgrades one the
+    # base image has as a dependency; check-image expects runtime-deps manual.
+    text = render.combo_dockerfile(packages["yt-dlp"].default_combo, packages, distros.get("ubuntu"))
+    install = text.index("xargs apt-get install -y --no-install-recommends < /tmp/runtime-deps;")
+    assert text.index("xargs -r apt-mark manual < /tmp/runtime-deps > /dev/null;") > install
+    alpine = render.combo_dockerfile(packages["yt-dlp"].default_combo, packages, distros.get("alpine"))
+    assert "apt-mark" not in alpine

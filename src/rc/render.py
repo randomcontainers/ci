@@ -116,7 +116,15 @@ def combo_dockerfile(combo: Combo, packages: Mapping[str, Package], distro: Dist
     ]
     extra = "".join(f" {p}" for p in extras.packages)
     if distro.family == "debian":
-        steps += ["apt-get update", f"xargs apt-get install -y --no-install-recommends{extra} < {deps}"]
+        # apt-get install leaves a package marked automatic when it only
+        # upgrades one the base image has as a dependency, and check-image
+        # compares the manually installed packages with runtime-deps.
+        mark = f"xargs apt-mark manual{extra}" if extra else "xargs -r apt-mark manual"
+        steps += [
+            "apt-get update",
+            f"xargs apt-get install -y --no-install-recommends{extra} < {deps}",
+            f"{mark} < {deps} > /dev/null",
+        ]
     else:
         steps += [f"xargs apk add --no-cache{extra} < {deps}"]
     temp = [deps]
