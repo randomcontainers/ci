@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-11-30T14:36:13Z",
+  "generated": "2026-11-30T18:39:24Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -8979,7 +8979,7 @@
       "license": "GPL-3.0-or-later AND BSD-3-Clause AND Unlicense AND MPL-2.0 AND Zlib",
       "version": "1.11.1",
       "public": true,
-      "updated": "2026-11-25T09:18:45Z",
+      "updated": "2026-11-30T18:32:36Z",
       "variants": [
         {
           "flavour": "default",
@@ -8992,10 +8992,10 @@
             "1.11.1-ubuntu",
             "1.11.1-ubuntu26.04"
           ],
-          "digest": "sha256:5bd6686de8ee0a773702661f2d03f51b6e4491ffb0b54241aa390cbd38711400",
+          "digest": "sha256:75d47d79e437b2631f3dd41296fc6b5f188713b26b5eb68211fa8c9a27309f58",
           "size": {
-            "linux/amd64": 92241762,
-            "linux/arm64": 89997970
+            "linux/amd64": 93128202,
+            "linux/arm64": 90881047
           }
         },
         {
@@ -9007,10 +9007,10 @@
             "1.11.1-alpine",
             "1.11.1-alpine3.24"
           ],
-          "digest": "sha256:dfc6bcad36fc8711184e0769ff728d90285f1c5394e1da1427ba50ff9e050934",
+          "digest": "sha256:5844683c850a46abf0037dce5835e0dc905ab2885f7bdc093a7f7011cdc6df95",
           "size": {
-            "linux/amd64": 54013336,
-            "linux/arm64": 52057032
+            "linux/amd64": 54013351,
+            "linux/arm64": 52057051
           }
         }
       ]
@@ -9030,7 +9030,7 @@
       "license": "Apache-2.0 AND MIT AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MPL-2.0 AND PSF-2.0 AND Apache-2.0 WITH LLVM-exception AND AGPL-3.0-only AND GPL-3.0-only AND CC-BY-4.0 AND GPL-3.0-or-later WITH GCC-exception-3.1 AND GPL-3.0-or-later",
       "version": "0.40.0",
       "public": true,
-      "updated": "2026-11-29T16:15:41Z",
+      "updated": "2026-11-30T18:32:48Z",
       "variants": [
         {
           "flavour": "default",
@@ -9043,10 +9043,10 @@
             "0.40.0-ubuntu",
             "0.40.0-ubuntu26.04"
           ],
-          "digest": "sha256:d0082a73a5efd3c55cae4384fade05ef0b3da2f2f6a1413d4a8d4ed54858ab0b",
+          "digest": "sha256:a4751732c51092b26bde09c93a2607b31f3c0e067a759376cbbbcc2cc2b6136f",
           "size": {
-            "linux/amd64": 69863284,
-            "linux/arm64": 68770368
+            "linux/amd64": 69863361,
+            "linux/arm64": 68770440
           }
         },
         {
@@ -9058,10 +9058,10 @@
             "0.40.0-alpine",
             "0.40.0-alpine3.24"
           ],
-          "digest": "sha256:e6cc888f582d75f963a1f2e73c14eed6851065f9ed386c6094ac37a6f57304da",
+          "digest": "sha256:e05499c4d1893e8cf3b592ec299b62ce15811255da2d66e1b66bcd7d194ea7ac",
           "size": {
-            "linux/amd64": 33786932,
-            "linux/arm64": 33877577
+            "linux/amd64": 33786928,
+            "linux/arm64": 33877578
           }
         }
       ]
@@ -9081,7 +9081,7 @@
       "license": "Apache-2.0 AND MIT AND BSD-3-Clause AND BSD-2-Clause AND MPL-2.0 AND ISC AND OFL-1.1 AND SSH-OpenSSH",
       "version": "2.11.0",
       "public": true,
-      "updated": "2026-11-27T20:15:38Z",
+      "updated": "2026-11-30T18:32:50Z",
       "variants": [
         {
           "flavour": "default",
@@ -9094,10 +9094,10 @@
             "2.11.0-ubuntu",
             "2.11.0-ubuntu26.04"
           ],
-          "digest": "sha256:00b69f2403db89dadc25f0ea1914b42a6652bdfda3e65de3754c7396e358a9fa",
+          "digest": "sha256:cefdb5977eaf9a0919510fcc4d8029307609c96fd95c68bc7f48895039c76736",
           "size": {
-            "linux/amd64": 59980092,
-            "linux/arm64": 57594552
+            "linux/amd64": 59980301,
+            "linux/arm64": 57595178
           }
         },
         {
@@ -9109,10 +9109,10 @@
             "2.11.0-alpine",
             "2.11.0-alpine3.24"
           ],
-          "digest": "sha256:0b39c3fb1950d81276ea8f2c7d67bb2f3ba9fbd2b726f6a33ff6784a6369472e",
+          "digest": "sha256:c432b637e7d400715f0f79d09fbaf7615286ae30ec7f600c087497632d8a48ee",
           "size": {
-            "linux/amd64": 20788084,
-            "linux/arm64": 19779472
+            "linux/amd64": 20788209,
+            "linux/arm64": 19780021
           }
         }
       ]
@@ -9132,7 +9132,7 @@
       "license": "GPL-2.0-or-later AND Apache-2.0 AND BSD-2-Clause-Views AND LPPL-1.3c AND MIT AND Zlib AND blessing AND EPL-2.0 AND BSD-3-Clause AND CPL-1.0 AND LGPL-2.0-or-later AND LicenseRef-ColorBrewer AND LicenseRef-rbtree",
       "version": "1.18.0",
       "public": true,
-      "updated": "2026-11-25T09:18:51Z",
+      "updated": "2026-11-30T18:32:51Z",
       "variants": [
         {
           "flavour": "default",
@@ -9145,10 +9145,10 @@
             "1.18.0-ubuntu",
             "1.18.0-ubuntu26.04"
           ],
-          "digest": "sha256:42220d9fd287150d3d5a6028c84763f78989ed02700089f4c9d8e492b0bc0f48",
+          "digest": "sha256:d6e13a73c7f5d19a9d1d3a085e68dbe59a9cf3639826db9ed41f1d985861cdb1",
           "size": {
-            "linux/amd64": 83640965,
-            "linux/arm64": 80574372
+            "linux/amd64": 84173822,
+            "linux/arm64": 81087095
           }
         },
         {
@@ -9160,10 +9160,10 @@
             "1.18.0-alpine",
             "1.18.0-alpine3.24"
           ],
-          "digest": "sha256:0bb76cb30a2150dacbb401b94643a0996bd1fbf1cb74a64302a625c9b239b805",
+          "digest": "sha256:d2c8b47f3fcfd40e56c0ec99e21677fdece8c47302ebbcc3bf362fd7e044403a",
           "size": {
-            "linux/amd64": 43392677,
-            "linux/arm64": 42822281
+            "linux/amd64": 43392670,
+            "linux/arm64": 42822287
           }
         }
       ]
@@ -9183,7 +9183,7 @@
       "license": "(((Artistic-1.0-Perl OR GPL-1.0-or-later) AND GPL-2.0-or-later AND CC-BY-4.0) AND ImageMagick AND LGPL-3.0-or-later)",
       "version": "13.64",
       "public": true,
-      "updated": "2026-11-25T09:19:04Z",
+      "updated": "2026-11-30T18:32:49Z",
       "variants": [
         {
           "flavour": "default",
@@ -9196,10 +9196,10 @@
             "13.64-ubuntu",
             "13.64-ubuntu26.04"
           ],
-          "digest": "sha256:53d82cfc6da0aceb0c7a7e2ae14ba90eab726393d84696b6b36153ec63ade5c6",
+          "digest": "sha256:08ed4632edc27dadb06dc763f7ea45990ac8cfb93001744acb0629aa7f0d73b9",
           "size": {
-            "linux/amd64": 81198195,
-            "linux/arm64": 78466221
+            "linux/amd64": 81610670,
+            "linux/arm64": 78854105
           }
         },
         {
@@ -9211,10 +9211,10 @@
             "13.64-alpine",
             "13.64-alpine3.24"
           ],
-          "digest": "sha256:17603d7761585e34cbbd14e71016e6ea0ad672b3f4a78f393382e070f4adc2b6",
+          "digest": "sha256:3bb1ab6aef4a66122f0ffe00c2e8105dc2ce4d3bf67edda987c7476bcde32007",
           "size": {
-            "linux/amd64": 41910358,
-            "linux/arm64": 41597580
+            "linux/amd64": 41910299,
+            "linux/arm64": 41597608
           }
         }
       ]
@@ -9234,7 +9234,7 @@
       "license": "LGPL-2.1-or-later AND Apache-2.0 AND CC0-1.0 AND LicenseRef-Public-Domain AND GPL-3.0-or-later AND MPL-2.0 AND BSD-3-Clause AND Zlib AND Unlicense",
       "version": "2.6.3",
       "public": true,
-      "updated": "2026-11-25T09:18:57Z",
+      "updated": "2026-11-30T18:32:57Z",
       "variants": [
         {
           "flavour": "default",
@@ -9247,10 +9247,10 @@
             "2.6.3-ubuntu",
             "2.6.3-ubuntu26.04"
           ],
-          "digest": "sha256:1b5941b553846c7f553b9c7c4841f28b13d1fab0cdb97b2fe25e4d46277cbf00",
+          "digest": "sha256:2f4d6e60b7c4b20f95e7941aee5f49c4bbe4244cda2a2f2ba940a859d659178c",
           "size": {
-            "linux/amd64": 89619364,
-            "linux/arm64": 87486004
+            "linux/amd64": 90503507,
+            "linux/arm64": 88366987
           }
         },
         {
@@ -9262,10 +9262,10 @@
             "2.6.3-alpine",
             "2.6.3-alpine3.24"
           ],
-          "digest": "sha256:68dc3522049eda3722834ee2f154f41297fb47b5a3d6f641d7b9d3798af04527",
+          "digest": "sha256:6b0151ba61ed3bccf72ddd95d848578c88b8a7a3eb255705eee5489e62b8c613",
           "size": {
-            "linux/amd64": 51851934,
-            "linux/arm64": 50020364
+            "linux/amd64": 51851935,
+            "linux/arm64": 50020373
           }
         }
       ]
@@ -9285,7 +9285,7 @@
       "license": "GPL-2.0-only AND GPL-3.0-or-later AND MPL-2.0 AND BSD-3-Clause AND Zlib AND Unlicense",
       "version": "1.99",
       "public": true,
-      "updated": "2026-11-26T02:19:57Z",
+      "updated": "2026-11-30T18:32:50Z",
       "variants": [
         {
           "flavour": "default",
@@ -9298,10 +9298,10 @@
             "1.99-ubuntu",
             "1.99-ubuntu26.04"
           ],
-          "digest": "sha256:820495581e8d5a094e5d421386c9fab3d87cfcc0d4c4ca4dae763400996f5180",
+          "digest": "sha256:c1c1fa42350b2d499dd0a81e3efffcfb9bc07b491d693c558fee5f3ec34006b3",
           "size": {
-            "linux/amd64": 89839314,
-            "linux/arm64": 87738563
+            "linux/amd64": 89839937,
+            "linux/arm64": 87738639
           }
         },
         {
@@ -9313,10 +9313,10 @@
             "1.99-alpine",
             "1.99-alpine3.24"
           ],
-          "digest": "sha256:6ff14ba92900df017ae2b63d49727950cd1a0958a33d85dc497eddaf26c9017a",
+          "digest": "sha256:3d6f3ca98f35e187ee9e9d42841cafca10e76846f2244a9fc295e30974aecbb2",
           "size": {
-            "linux/amd64": 50520524,
-            "linux/arm64": 48730178
+            "linux/amd64": 50520522,
+            "linux/arm64": 48730173
           }
         }
       ]
@@ -9336,7 +9336,7 @@
       "license": "ImageMagick AND LGPL-3.0-or-later AND AGPL-3.0-or-later AND Apache-2.0 AND BSD-3-Clause AND FTL AND ISC AND MIT AND Zlib",
       "version": "7.1.2-36",
       "public": true,
-      "updated": "2026-11-25T09:19:13Z",
+      "updated": "2026-11-30T18:32:56Z",
       "variants": [
         {
           "flavour": "default",
@@ -9349,10 +9349,10 @@
             "7.1.2-35-ubuntu",
             "7.1.2-35-ubuntu26.04"
           ],
-          "digest": "sha256:3fbd99175dc96436634f82837fe1967faeb89189b1fd7bce9b85a7dcb716a678",
+          "digest": "sha256:4edd514e3399978ace03302137138f9d8ad25cb55d0a8a493a6bce333aff7722",
           "size": {
-            "linux/amd64": 73917375,
-            "linux/arm64": 71210352
+            "linux/amd64": 74328201,
+            "linux/arm64": 71603685
           }
         },
         {
@@ -9364,10 +9364,10 @@
             "7.1.2-35-alpine",
             "7.1.2-35-alpine3.24"
           ],
-          "digest": "sha256:8e953ec14059bbd98969d1f1df85907ebe824c7f8fbdb4c95349d14498fbaf14",
+          "digest": "sha256:2caf1a63358e24fac124dea15e42fff6c5d3bb2138bd8517d8cae154383d1694",
           "size": {
-            "linux/amd64": 38680741,
-            "linux/arm64": 38339153
+            "linux/amd64": 38681840,
+            "linux/arm64": 38339812
           }
         }
       ]
@@ -9387,7 +9387,7 @@
       "license": "GPL-3.0-or-later AND ImageMagick AND LGPL-3.0-or-later",
       "version": "1.5.6",
       "public": true,
-      "updated": "2026-11-25T09:19:06Z",
+      "updated": "2026-11-30T18:32:57Z",
       "variants": [
         {
           "flavour": "default",
@@ -9400,10 +9400,10 @@
             "1.5.6-ubuntu",
             "1.5.6-ubuntu26.04"
           ],
-          "digest": "sha256:e860fd6ce137ac5d9ada46275d6d18245651525f8cd747cff2575f19bb3410d1",
+          "digest": "sha256:b957eb61fd47aef3144fe6464eae4e8031f93d86cf9e9cb7172b13fc891c7d10",
           "size": {
-            "linux/amd64": 60799460,
-            "linux/arm64": 58179769
+            "linux/amd64": 61292336,
+            "linux/arm64": 58652373
           }
         },
         {
@@ -9415,10 +9415,10 @@
             "1.5.6-alpine",
             "1.5.6-alpine3.24"
           ],
-          "digest": "sha256:0ccc505a982b6bbcf5fd7ac2ae9a43e91dbfbaf0046824743729c5d3a752928b",
+          "digest": "sha256:507df274a0a68bd2eb9ec41b859b02e87ae39033bf6cfccb14b756fc859d7826",
           "size": {
-            "linux/amd64": 25861516,
-            "linux/arm64": 25612586
+            "linux/amd64": 25861518,
+            "linux/arm64": 25612587
           }
         }
       ]
@@ -9438,7 +9438,7 @@
       "license": "(LGPL-3.0-or-later AND MIT AND GPL-2.0-or-later AND ((Artistic-1.0-Perl OR GPL-1.0-or-later) AND GPL-2.0-or-later AND CC-BY-4.0))",
       "version": "1.23.7",
       "public": true,
-      "updated": "2026-11-25T09:19:11Z",
+      "updated": "2026-11-30T18:33:06Z",
       "variants": [
         {
           "flavour": "default",
@@ -9451,10 +9451,10 @@
             "1.23.7-ubuntu",
             "1.23.7-ubuntu26.04"
           ],
-          "digest": "sha256:91eeec59dc8ca0c6be8db1c29bf51545b7df4207033010dec8eb51978963bad2",
+          "digest": "sha256:3bf3a1c185e64a1b38a48b0214c94077a774fda37ff76913d94dce9534c8c71d",
           "size": {
-            "linux/amd64": 72711486,
-            "linux/arm64": 72342657
+            "linux/amd64": 72942436,
+            "linux/arm64": 72561171
           }
         },
         {
@@ -9466,10 +9466,10 @@
             "1.23.7-alpine",
             "1.23.7-alpine3.24"
           ],
-          "digest": "sha256:a7a0dc6f2d38ee9895467fd0bc81981283174c9c1fcb40e966d267d2564d0961",
+          "digest": "sha256:e42a30e4a091905266b7d19c99673bf1c011f6b331584220ca6c2b97d0afb99a",
           "size": {
-            "linux/amd64": 32595995,
-            "linux/arm64": 32076998
+            "linux/amd64": 32595981,
+            "linux/arm64": 32077055
           }
         }
       ]
@@ -9489,7 +9489,7 @@
       "license": "(IJG AND BSD-3-Clause AND Zlib AND BSD-2-Clause AND libpng-2.0 AND ((Artistic-1.0-Perl OR GPL-1.0-or-later) AND GPL-2.0-or-later AND CC-BY-4.0))",
       "version": "3.2.1",
       "public": true,
-      "updated": "2026-11-25T09:19:14Z",
+      "updated": "2026-11-30T18:33:06Z",
       "variants": [
         {
           "flavour": "default",
@@ -9502,10 +9502,10 @@
             "3.2.1-ubuntu",
             "3.2.1-ubuntu26.04"
           ],
-          "digest": "sha256:122540bcbf82b5cadc477e2602e1db4bb51d7619347a92d6ddfbe46b18dad9d1",
+          "digest": "sha256:74c58386d3bcefb071be66651a09452ec5fc1d41f477ded1abfff146d730d8c8",
           "size": {
-            "linux/amd64": 65092238,
-            "linux/arm64": 64050090
+            "linux/amd64": 65092277,
+            "linux/arm64": 64050050
           }
         },
         {
@@ -9517,10 +9517,10 @@
             "3.2.1-alpine",
             "3.2.1-alpine3.24"
           ],
-          "digest": "sha256:f93b6773f8bd7a87df595971882f54a11aa2b6cb5a1c6481fa5e9ec606132bed",
+          "digest": "sha256:99f2a65735cc1157938d8f05727d19637affa19559d40299f778d68c0427adfc",
           "size": {
-            "linux/amd64": 21452189,
-            "linux/arm64": 21826799
+            "linux/amd64": 21452239,
+            "linux/arm64": 21826836
           }
         }
       ]
@@ -9540,7 +9540,7 @@
       "license": "BSD-2-Clause AND Zlib AND MIT AND Brian-Gladman-2-Clause AND Brian-Gladman-3-Clause AND GPL-3.0-or-later AND MPL-2.0 AND BSD-3-Clause AND Unlicense",
       "version": "26.10",
       "public": true,
-      "updated": "2026-11-25T09:19:36Z",
+      "updated": "2026-11-30T18:33:05Z",
       "variants": [
         {
           "flavour": "default",
@@ -9553,10 +9553,10 @@
             "26.10-ubuntu",
             "26.10-ubuntu26.04"
           ],
-          "digest": "sha256:be1fa952b6d5cc135e15a113c3d7f858e5054aaa2a0bc90a305098bcc056c96c",
+          "digest": "sha256:ae71e853ad6412d1250c900240041ebc9c4869a572f3f5a1e0b03d52c01613d3",
           "size": {
-            "linux/amd64": 94658969,
-            "linux/arm64": 92214226
+            "linux/amd64": 95543764,
+            "linux/arm64": 93094975
           }
         },
         {
@@ -9568,10 +9568,10 @@
             "26.10-alpine",
             "26.10-alpine3.24"
           ],
-          "digest": "sha256:cce9f9664004bb6bf54a46ce2da42fb8eabedb1d2edac4371d75e234ac485acf",
+          "digest": "sha256:32f9d7ff72c2fca4eaf0a4a9d8498c088e5942b0ad18b46224684eb5d88a2d7a",
           "size": {
-            "linux/amd64": 56937815,
-            "linux/arm64": 54832694
+            "linux/amd64": 56937818,
+            "linux/arm64": 54832690
           }
         }
       ]
@@ -9591,7 +9591,7 @@
       "license": "MIT AND BSD-3-Clause AND BSD-2-Clause AND CC0-1.0 AND LicenseRef-Public-Domain",
       "version": "2.31",
       "public": true,
-      "updated": "2026-11-25T09:19:26Z",
+      "updated": "2026-11-30T18:33:17Z",
       "variants": [
         {
           "flavour": "default",
@@ -9604,10 +9604,10 @@
             "2.31-ubuntu",
             "2.31-ubuntu26.04"
           ],
-          "digest": "sha256:060f461cc206f4b718d370e251f4a168df4c35893dc0cf05c98b371c838f5173",
+          "digest": "sha256:33e381eaa17332be9dd2ce5405f1399862f13474a6b7f278499a28457ddd622e",
           "size": {
-            "linux/amd64": 52056414,
-            "linux/arm64": 50712838
+            "linux/amd64": 52824372,
+            "linux/arm64": 51482862
           }
         },
         {
@@ -9619,10 +9619,10 @@
             "2.31-alpine",
             "2.31-alpine3.24"
           ],
-          "digest": "sha256:3517dcf4e4c6b313c0b1e69c3f4f4cbd94998f5ab733aedf32c58319b603287a",
+          "digest": "sha256:8f455010a110120e26d46fcf88c11f6b02b902c86757488ac42fafdabff13a9c",
           "size": {
-            "linux/amd64": 10236342,
-            "linux/arm64": 10358321
+            "linux/amd64": 10236335,
+            "linux/arm64": 10358325
           }
         }
       ]
@@ -9643,7 +9643,7 @@
       "license": "GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later AND MIT AND BSL-1.0 AND GPL-3.0-or-later AND MPL-2.0 AND BSD-3-Clause AND Zlib AND Unlicense AND BSD-2-Clause AND Brian-Gladman-2-Clause AND Brian-Gladman-3-Clause",
       "version": "104.0",
       "public": true,
-      "updated": "2026-11-25T09:19:44Z",
+      "updated": "2026-11-30T18:33:14Z",
       "variants": [
         {
           "flavour": "default",
@@ -9656,10 +9656,10 @@
             "104.0-ubuntu",
             "104.0-ubuntu26.04"
           ],
-          "digest": "sha256:7b1b06285352d30fe45322b8c8e440c730f4112fd6308b4c6cc33e199725cb9f",
+          "digest": "sha256:9ac26bb708afcbc317efe43b2363354e3d3b9c7b6c2c57fef8979e140d2f8573",
           "size": {
-            "linux/amd64": 123298885,
-            "linux/arm64": 120134311
+            "linux/amd64": 124185661,
+            "linux/arm64": 121014042
           }
         },
         {
@@ -9671,10 +9671,10 @@
             "104.0-alpine",
             "104.0-alpine3.24"
           ],
-          "digest": "sha256:a5e1295ccbc987c4c73cf2a22e7fcb0ee6d0badcac30a9d935ced1f8352a8744",
+          "digest": "sha256:f7cda7bac7c1326953196ec91005194dd42466ece5e39b913c9d829e17a2377f",
           "size": {
-            "linux/amd64": 75567597,
-            "linux/arm64": 72810489
+            "linux/amd64": 75567624,
+            "linux/arm64": 72810448
           }
         }
       ]
@@ -9694,38 +9694,38 @@
       "license": "MPL-2.0 AND Apache-2.0 AND MIT AND BSD-3-Clause AND BSD-2-Clause AND ISC AND Unicode-DFS-2016 AND Unicode-3.0 AND SSH-OpenSSH AND GPL-2.0-only",
       "version": "1.13.10",
       "public": true,
-      "updated": "2026-11-25T09:19:29Z",
+      "updated": "2026-11-30T18:33:14Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "1.13.9",
+          "version": "1.13.10",
           "tags": [
             "latest",
-            "1.13.9",
+            "1.13.10",
             "ubuntu",
-            "1.13.9-ubuntu",
-            "1.13.9-ubuntu26.04"
+            "1.13.10-ubuntu",
+            "1.13.10-ubuntu26.04"
           ],
-          "digest": "sha256:35b071fba50d14bc7b46d5e3ad94942a6867136498d0d258fb2b22746d0f6a94",
+          "digest": "sha256:7540bd4b51e124664d43cf01cf5b21e02c3ab5cc7a1e2c663c6247dfea15a256",
           "size": {
-            "linux/amd64": 113766098,
-            "linux/arm64": 108467481
+            "linux/amd64": 114187219,
+            "linux/arm64": 108887358
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "1.13.9",
+          "version": "1.13.10",
           "tags": [
             "alpine",
-            "1.13.9-alpine",
-            "1.13.9-alpine3.24"
+            "1.13.10-alpine",
+            "1.13.10-alpine3.24"
           ],
-          "digest": "sha256:eaeed4f1bde71bc90b5bb72eda0a7c8712cc3124a071be016b202d3c6b470bbd",
+          "digest": "sha256:a0a0faee86add567d4e99f9ea5ead5525a582b0cfe803f2c3ffb78c867ef9e45",
           "size": {
-            "linux/amd64": 51235282,
-            "linux/arm64": 47835630
+            "linux/amd64": 51417157,
+            "linux/arm64": 48023126
           }
         }
       ]
@@ -9745,7 +9745,7 @@
       "license": "BSD-3-Clause AND BSD-2-Clause AND MIT AND HPND-Markus-Kuhn AND Unicode-3.0 AND PostgreSQL AND LGPL-3.0-only AND Apache-2.0 AND ISC AND MPL-2.0 AND PSF-2.0 AND LicenseRef-pg-dump AND LicenseRef-Public-Domain",
       "version": "4.7.1",
       "public": true,
-      "updated": "2026-11-27T20:15:37Z",
+      "updated": "2026-11-30T18:33:24Z",
       "variants": [
         {
           "flavour": "default",
@@ -9758,10 +9758,10 @@
             "4.7.1-ubuntu",
             "4.7.1-ubuntu26.04"
           ],
-          "digest": "sha256:16e403f44f5094b6b7bbcf91898beaf6d6ea7c9436c1c21220c80760028b1422",
+          "digest": "sha256:a071fcac3cc679e1c982a667171213dd3d59e11a6f08384bf17309cb6eec75ba",
           "size": {
-            "linux/amd64": 71777491,
-            "linux/arm64": 70671789
+            "linux/amd64": 71777573,
+            "linux/arm64": 70671885
           }
         },
         {
@@ -9773,10 +9773,10 @@
             "4.7.1-alpine",
             "4.7.1-alpine3.24"
           ],
-          "digest": "sha256:2f25b4470a822461e07c6a951ba2e9df466850eccf3b14fd6d863fb264d38f77",
+          "digest": "sha256:32c98f07dc8c0a97d7a1bfa528c3fc15aa47c548f7eff4ae68498e32c8d3ff4c",
           "size": {
-            "linux/amd64": 35038776,
-            "linux/arm64": 35234344
+            "linux/amd64": 35038773,
+            "linux/arm64": 35234352
           }
         }
       ]
@@ -9796,7 +9796,7 @@
       "license": "Apache-2.0 AND AGPL-3.0-or-later AND BSD-3-Clause AND FTL AND ISC AND MIT AND Zlib",
       "version": "12.4.2",
       "public": true,
-      "updated": "2026-11-25T09:20:01Z",
+      "updated": "2026-11-30T18:33:39Z",
       "variants": [
         {
           "flavour": "default",
@@ -9809,10 +9809,10 @@
             "12.4.2-ubuntu",
             "12.4.2-ubuntu26.04"
           ],
-          "digest": "sha256:fb8b39d04b39cef6693d21f1ae16c894fb8448592dd78f96b463e4fb90c3ecc0",
+          "digest": "sha256:5d97e6f1ea6d5c4119a28471fead96b3305df1754f1631b26d198853b0221fb6",
           "size": {
-            "linux/amd64": 62464310,
-            "linux/arm64": 61129787
+            "linux/amd64": 62777082,
+            "linux/arm64": 61429723
           }
         },
         {
@@ -9824,10 +9824,10 @@
             "12.4.2-alpine",
             "12.4.2-alpine3.24"
           ],
-          "digest": "sha256:a6e1a1778d6d07dea83e13269c76e8839e53f4a0a0f7428518ff0a646dc285a4",
+          "digest": "sha256:a46f5afa30d13ec8695a60ba3d73ae9a78f7a88d6d624b2acb1ecc40e329e8c5",
           "size": {
-            "linux/amd64": 22002310,
-            "linux/arm64": 22073481
+            "linux/amd64": 22002326,
+            "linux/arm64": 22073484
           }
         }
       ]
@@ -9847,7 +9847,7 @@
       "license": "MIT AND BSD-3-Clause AND BSD-2-Clause AND CC0-1.0 AND LicenseRef-Public-Domain AND BSD-1-Clause",
       "version": "1.25",
       "public": true,
-      "updated": "2026-11-25T09:19:40Z",
+      "updated": "2026-11-30T18:33:33Z",
       "variants": [
         {
           "flavour": "default",
@@ -9860,10 +9860,10 @@
             "1.25-ubuntu",
             "1.25-ubuntu26.04"
           ],
-          "digest": "sha256:1964073346607420cfcbf60dc1da170746f4bf140790f1fce7c107573033097c",
+          "digest": "sha256:1d6b932faddc78f6dc4599caee24d229c0ad3bf313c00ab26e3d22bc5e938519",
           "size": {
-            "linux/amd64": 54737729,
-            "linux/arm64": 53326717
+            "linux/amd64": 55505653,
+            "linux/arm64": 54096756
           }
         },
         {
@@ -9875,10 +9875,10 @@
             "1.25-alpine",
             "1.25-alpine3.24"
           ],
-          "digest": "sha256:6a2683ca2d4883e9c5082047207265c553d70ff68d0fb6d655bb7ef74d7126ee",
+          "digest": "sha256:f2e403ff59ff8cb212857f78610ccecc5fcdcdf76f789b555c343110a6dc7999",
           "size": {
-            "linux/amd64": 12980311,
-            "linux/arm64": 13011832
+            "linux/amd64": 12980313,
+            "linux/arm64": 13011835
           }
         }
       ]
@@ -9898,7 +9898,7 @@
       "license": "BSD-3-Clause AND Apache-2.0 AND MIT AND ISC-Veillard AND curl AND Zlib AND libpng-2.0 AND GPL-3.0-or-later AND MPL-2.0 AND Unlicense",
       "version": "3.9.3",
       "public": true,
-      "updated": "2026-11-25T09:19:50Z",
+      "updated": "2026-11-30T18:33:28Z",
       "variants": [
         {
           "flavour": "default",
@@ -9911,10 +9911,10 @@
             "3.9.3-ubuntu",
             "3.9.3-ubuntu26.04"
           ],
-          "digest": "sha256:78facf41407256449314adaa29bc3b5444e53341b9514a3c0625783a0af58662",
+          "digest": "sha256:c29c2b3c25107a9e4517fe4630351bac7ff4a261b153c73b9258678211248ace",
           "size": {
-            "linux/amd64": 110177932,
-            "linux/arm64": 107836506
+            "linux/amd64": 111062233,
+            "linux/arm64": 108716355
           }
         },
         {
@@ -9926,10 +9926,10 @@
             "3.9.3-alpine",
             "3.9.3-alpine3.24"
           ],
-          "digest": "sha256:7ae7d39df018f612debd3d7618ce3f0e7e2b057253c3838f2cf609bb443d299b",
+          "digest": "sha256:f411b52cd26e6128497aa0082b44c58e9b1230bb7bf9b24035a93ab5e8c9cbb5",
           "size": {
-            "linux/amd64": 73022815,
-            "linux/arm64": 70928304
+            "linux/amd64": 73022817,
+            "linux/arm64": 70928444
           }
         }
       ]
@@ -9949,7 +9949,7 @@
       "license": "BSD-2-Clause AND BSD-3-Clause AND MIT AND Apache-2.0 AND MPL-2.0 AND ISC AND PSF-2.0 AND 0BSD AND Unicode-3.0 AND LicenseRef-Public-Domain AND EPL-2.0 AND CPL-1.0 AND LGPL-2.0-or-later AND LicenseRef-ColorBrewer AND LicenseRef-rbtree",
       "version": "9.2.0",
       "public": true,
-      "updated": "2026-11-29T07:10:51Z",
+      "updated": "2026-11-30T18:33:45Z",
       "variants": [
         {
           "flavour": "default",
@@ -9962,10 +9962,10 @@
             "9.2.0-ubuntu",
             "9.2.0-ubuntu26.04"
           ],
-          "digest": "sha256:06d5a6b49a74d0aff481c0077229d0b78070e98f80a92dc5f9db2ef9816012fa",
+          "digest": "sha256:b4473f61315148eccfad86c3a0ba955cc50768a9006b150dcec52d79e4b18400",
           "size": {
-            "linux/amd64": 116087212,
-            "linux/arm64": 113327578
+            "linux/amd64": 116087260,
+            "linux/arm64": 113327640
           }
         },
         {
@@ -9977,10 +9977,10 @@
             "9.2.0-alpine",
             "9.2.0-alpine3.24"
           ],
-          "digest": "sha256:76207c15963864ac495ca11b960ba6f8d7eabcd93ef30c26545e0842a67153d0",
+          "digest": "sha256:90f5a8b9248edc22018e38a502851e5d31998e0565c7736f0a3a64de9d3782e1",
           "size": {
-            "linux/amd64": 76727304,
-            "linux/arm64": 76400946
+            "linux/amd64": 76727293,
+            "linux/arm64": 76400921
           }
         }
       ]
@@ -10000,7 +10000,7 @@
       "license": "MPL-2.0 AND BSD-3-Clause AND Zlib AND Unlicense AND GPL-3.0-or-later",
       "version": "1.5.7",
       "public": true,
-      "updated": "2026-11-25T09:21:14Z",
+      "updated": "2026-11-30T18:37:11Z",
       "variants": [
         {
           "flavour": "default",
@@ -10013,10 +10013,10 @@
             "1.5.7-ubuntu",
             "1.5.7-ubuntu26.04"
           ],
-          "digest": "sha256:b71abadb3a74f300e49289efd3b8878e21169ca7c1950ef70f88600238da3e04",
+          "digest": "sha256:d0020e48d59465b9080765e730f0224354919dd68d7c063fd2acf2c033925771",
           "size": {
-            "linux/amd64": 90356708,
-            "linux/arm64": 88167110
+            "linux/amd64": 91347496,
+            "linux/arm64": 89154572
           }
         },
         {
@@ -10028,10 +10028,10 @@
             "1.5.7-alpine",
             "1.5.7-alpine3.24"
           ],
-          "digest": "sha256:f9c74c09d2bc2f10e90964bbcb4dc0886fa508e34230360045ec2e1461e0b820",
+          "digest": "sha256:28163368352d396db58aeabed8ad7038ddf17c6a6b0ed34cc36c8e4438b62710",
           "size": {
-            "linux/amd64": 52033381,
-            "linux/arm64": 50150939
+            "linux/amd64": 52033385,
+            "linux/arm64": 50150945
           }
         }
       ]
@@ -10051,7 +10051,7 @@
       "license": "BSD-2-Clause AND BSD-3-Clause AND MIT AND Apache-2.0 AND MPL-2.0 AND ISC AND PSF-2.0 AND Unlicense AND Zlib AND LGPL-2.1-only AND LGPL-2.1-or-later AND GPL-3.0-or-later",
       "version": "8.6.3",
       "public": true,
-      "updated": "2026-11-28T18:48:58Z",
+      "updated": "2026-11-30T18:34:06Z",
       "variants": [
         {
           "flavour": "default",
@@ -10064,10 +10064,10 @@
             "8.6.3-ubuntu",
             "8.6.3-ubuntu26.04"
           ],
-          "digest": "sha256:db69674c05e19ce2231dacd08d8f7104efbf72e13f2a6f0f4b4e857881baf5ab",
+          "digest": "sha256:3efe5c399d01437aab260b91e6e9539b3a84a96391689cf7f9b0de152939cbdc",
           "size": {
-            "linux/amd64": 129831663,
-            "linux/arm64": 126940220
+            "linux/amd64": 129831723,
+            "linux/arm64": 126940408
           }
         },
         {
@@ -10079,10 +10079,10 @@
             "8.6.3-alpine",
             "8.6.3-alpine3.24"
           ],
-          "digest": "sha256:be4c5e9d9573f6bab1f7a428d58df6c4d1e565a38ae05ff26e65e03926e57435",
+          "digest": "sha256:78a6f667eaf16cd074646df8879dcd1f0d50ca283fd5aa50d3533256dd63bf22",
           "size": {
-            "linux/amd64": 92742875,
-            "linux/arm64": 89404010
+            "linux/amd64": 92742825,
+            "linux/arm64": 89404091
           }
         }
       ]
@@ -10103,38 +10103,38 @@
       "license": "MIT AND MPL-2.0 AND Apache-2.0 AND BSD-3-Clause AND BSD-2-Clause AND Unicode-DFS-2016 AND Unicode-3.0 AND OFL-1.1 AND ISC AND SSH-OpenSSH AND GPL-2.0-only",
       "version": "1.2.3",
       "public": true,
-      "updated": "2026-11-25T09:20:13Z",
+      "updated": "2026-11-30T18:33:36Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "1.2.1",
+          "version": "1.2.3",
           "tags": [
             "latest",
-            "1.2.1",
+            "1.2.3",
             "ubuntu",
-            "1.2.1-ubuntu",
-            "1.2.1-ubuntu26.04"
+            "1.2.3-ubuntu",
+            "1.2.3-ubuntu26.04"
           ],
-          "digest": "sha256:a72348dacdf4e7d297458c57c5f29604e3492064a5f13bd4f0682772dd80d4cb",
+          "digest": "sha256:1dc6bdac617e2a50ee2935c4d9ed155c7ca0b241c35c4c9f672d52467d6383a0",
           "size": {
-            "linux/amd64": 147491656,
-            "linux/arm64": 139295931
+            "linux/amd64": 148693811,
+            "linux/arm64": 140420378
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "1.2.1",
+          "version": "1.2.3",
           "tags": [
             "alpine",
-            "1.2.1-alpine",
-            "1.2.1-alpine3.24"
+            "1.2.3-alpine",
+            "1.2.3-alpine3.24"
           ],
-          "digest": "sha256:310b0bfbf40297fd5346ef72be4612e9a873209752571ccde197c3639c8eae97",
+          "digest": "sha256:b42d0276cb3f404f6cb6c89c4ea3ddf0f1321221e6a3adbf42de713df209feae",
           "size": {
-            "linux/amd64": 84960128,
-            "linux/arm64": 78663621
+            "linux/amd64": 85923376,
+            "linux/arm64": 79555812
           }
         }
       ]
@@ -10154,7 +10154,7 @@
       "license": "(Apache-2.0 AND ((GPL-2.0-only OR GPL-3.0-only) AND MIT))",
       "version": "5.5.5",
       "public": true,
-      "updated": "2026-11-28T02:50:06Z",
+      "updated": "2026-11-30T18:33:35Z",
       "variants": [
         {
           "flavour": "default",
@@ -10167,10 +10167,10 @@
             "5.5.5-ubuntu",
             "5.5.5-ubuntu26.04"
           ],
-          "digest": "sha256:0d647263bcc5e2e3a37c51afda1a5c67c44340564f9dddf7d27b567a9cc24054",
+          "digest": "sha256:c6da57ca4ae5ec457c22271661135046a6df5fc6562287ee13b59c6bb3c1f199",
           "size": {
-            "linux/amd64": 79181566,
-            "linux/arm64": 77438139
+            "linux/amd64": 79181015,
+            "linux/arm64": 77438143
           }
         },
         {
@@ -10182,10 +10182,10 @@
             "5.5.5-alpine",
             "5.5.5-alpine3.24"
           ],
-          "digest": "sha256:dec1f1342e1760b5f3d104c096e74a74f840683158355d9463d2389942ba4f3c",
+          "digest": "sha256:a1d413c03394bc6ec2617decc54e3929de02cd615b8793dd7e005fdc6f5ee27b",
           "size": {
-            "linux/amd64": 37568163,
-            "linux/arm64": 37347527
+            "linux/amd64": 37568200,
+            "linux/arm64": 37347543
           }
         }
       ]
@@ -10205,7 +10205,7 @@
       "license": "GPL-2.0-or-later AND BSD-1-Clause AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND ISC AND Kazlib AND LGPL-2.1-or-later AND MIT AND Zlib AND dtoa AND BSD-4-Clause AND BSD-4-Clause-UC AND NTP",
       "version": "4.6.10",
       "public": true,
-      "updated": "2026-11-25T09:21:10Z",
+      "updated": "2026-11-30T18:33:57Z",
       "variants": [
         {
           "flavour": "default",
@@ -10218,10 +10218,10 @@
             "4.6.10-ubuntu",
             "4.6.10-ubuntu26.04"
           ],
-          "digest": "sha256:849c4344841467c25f34a787c6e12a5fc764c50baf80be588acaa130c1118289",
+          "digest": "sha256:f9da3a76bb998ecdfc503719f15ecc410d5c4e2aec9d02fe707066b181d3bb7a",
           "size": {
-            "linux/amd64": 85954036,
-            "linux/arm64": 83664231
+            "linux/amd64": 86713571,
+            "linux/arm64": 84424794
           }
         },
         {
@@ -10233,10 +10233,10 @@
             "4.6.10-alpine",
             "4.6.10-alpine3.24"
           ],
-          "digest": "sha256:90889291a30b5778b70fa5b84bd0d55313ff11f2f6add86f7969c1e8e01ea7a0",
+          "digest": "sha256:cd21739e9731cba78422cda051e6042a6f60f9ba6bb9cbf771f7ac87f91f75a8",
           "size": {
-            "linux/amd64": 49468153,
-            "linux/arm64": 48369355
+            "linux/amd64": 49468155,
+            "linux/arm64": 48369368
           }
         }
       ]
@@ -10256,7 +10256,7 @@
       "license": "(BSD-3-Clause AND LicenseRef-Public-Domain AND Unicode-3.0 AND ((GPL-2.0-only OR GPL-3.0-only) AND MIT))",
       "version": "7.8.5",
       "public": true,
-      "updated": "2026-11-25T09:22:40Z",
+      "updated": "2026-11-30T18:33:52Z",
       "variants": [
         {
           "flavour": "default",
@@ -10269,10 +10269,10 @@
             "7.8.5-ubuntu",
             "7.8.5-ubuntu26.04"
           ],
-          "digest": "sha256:f5cb99f90b87024b26cf6f44606bbd2027b6dd85f2912774e47433fb4792d293",
+          "digest": "sha256:f85b1266f942f4148ada1760b98715294aebbd32ffeaf8463855b9ec5469c6db",
           "size": {
-            "linux/amd64": 64613966,
-            "linux/arm64": 63031098
+            "linux/amd64": 65046110,
+            "linux/arm64": 63444270
           }
         },
         {
@@ -10284,10 +10284,10 @@
             "7.8.5-alpine",
             "7.8.5-alpine3.24"
           ],
-          "digest": "sha256:d76561002b2af6ae39c8ede21fc90f228fc511344d94b88d37784ba1ca440526",
+          "digest": "sha256:e9de07c4431f698ae046becb8b8cfdc329493a333c96fc93881d9e6aadf0eae9",
           "size": {
-            "linux/amd64": 27421489,
-            "linux/arm64": 27228489
+            "linux/amd64": 27421494,
+            "linux/arm64": 27228496
           }
         }
       ]
@@ -10307,7 +10307,7 @@
       "license": "BSD-2-Clause-Patent AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT AND Unlicense AND GPL-3.0-or-later AND MPL-2.0 AND Zlib",
       "version": "3.2.1",
       "public": true,
-      "updated": "2026-11-25T09:21:26Z",
+      "updated": "2026-11-30T18:33:47Z",
       "variants": [
         {
           "flavour": "default",
@@ -10320,10 +10320,10 @@
             "3.2.1-ubuntu",
             "3.2.1-ubuntu26.04"
           ],
-          "digest": "sha256:8c2a2ae5921eec9129fd55af2f14376b1fc2f127ed1dcc67be205a2f731dd66b",
+          "digest": "sha256:b582551935e8e11a211edcf92076f62fdf54dfeaa6d781400a05f4d5c140e584",
           "size": {
-            "linux/amd64": 89323064,
-            "linux/arm64": 87020814
+            "linux/amd64": 90313799,
+            "linux/arm64": 88008279
           }
         },
         {
@@ -10335,9 +10335,9 @@
             "3.2.1-alpine",
             "3.2.1-alpine3.24"
           ],
-          "digest": "sha256:a422d2ab14b2dbe1d61b8f4e2f6a8560b085e3b78f018854d224534f374513b8",
+          "digest": "sha256:e8f2fcdd328b74be890eedf2140fdb75fcaa4a71827a2d689d6231b4f13e7805",
           "size": {
-            "linux/amd64": 50996618,
+            "linux/amd64": 50996620,
             "linux/arm64": 49000023
           }
         }
@@ -10358,7 +10358,7 @@
       "license": "BSD-3-Clause AND MIT AND MIT-CMU AND Apache-2.0 AND BSD-2-Clause AND ISC AND MPL-2.0 AND PSF-2.0 AND LGPL-2.1-or-later AND GPL-2.0-or-later AND GPL-3.0-only AND FTL AND MIT-Modern-Variant AND IJG AND Zlib AND libpng-2.0 AND libtiff AND bzip2-1.0.6",
       "version": "70.0",
       "public": true,
-      "updated": "2026-11-27T02:48:29Z",
+      "updated": "2026-11-30T18:34:44Z",
       "variants": [
         {
           "flavour": "default",
@@ -10371,10 +10371,10 @@
             "70.0-ubuntu",
             "70.0-ubuntu26.04"
           ],
-          "digest": "sha256:15221e9bec1fb8c36694140da318049d785f95809e2af5087041848e9ef4a40b",
+          "digest": "sha256:a33812c2af152129b9aaaebf8896b64a9467d36af8e97bdb9a27d2e1162fb169",
           "size": {
-            "linux/amd64": 91813027,
-            "linux/arm64": 90197545
+            "linux/amd64": 91813085,
+            "linux/arm64": 90197631
           }
         },
         {
@@ -10386,10 +10386,10 @@
             "70.0-alpine",
             "70.0-alpine3.24"
           ],
-          "digest": "sha256:117974bed187dfb22535c4dbabf8fafa877632389e5c6bc8cf855e69cfe5b39b",
+          "digest": "sha256:0674b24d24ca186c2dc2a488615bfb7566f70802ad05509c9c5636cb9c898369",
           "size": {
-            "linux/amd64": 62616696,
-            "linux/arm64": 61977877
+            "linux/amd64": 62616697,
+            "linux/arm64": 61977880
           }
         }
       ]
@@ -10409,7 +10409,7 @@
       "license": "((MIT AND (MIT-0 OR Unlicense)) AND GPL-3.0-or-later AND MPL-2.0 AND BSD-3-Clause AND Zlib AND Unlicense)",
       "version": "1.9.6",
       "public": true,
-      "updated": "2026-11-25T09:21:14Z",
+      "updated": "2026-11-30T18:39:24Z",
       "variants": [
         {
           "flavour": "default",
@@ -10422,10 +10422,10 @@
             "1.9.6-ubuntu",
             "1.9.6-ubuntu26.04"
           ],
-          "digest": "sha256:56b716cdc96fea249cf9e60a252799e62d59db81b905fe7f453a462939bee597",
+          "digest": "sha256:9028b7cd33804a231dbac063784f2d05ed98e034a674750459be2adabb3594e8",
           "size": {
-            "linux/amd64": 97980528,
-            "linux/arm64": 92193054
+            "linux/amd64": 98972007,
+            "linux/arm64": 93180689
           }
         },
         {
@@ -10437,10 +10437,10 @@
             "1.9.6-alpine",
             "1.9.6-alpine3.24"
           ],
-          "digest": "sha256:3114a908db1da7fdbf20142508f7a316dc13f8d96b0e5258c1c6a0b2d1116792",
+          "digest": "sha256:cdd53d93e7041b86094093b907cc755569bdb06b9695db1aaec6e6c5e9d11c0a",
           "size": {
-            "linux/amd64": 59859572,
-            "linux/arm64": 54408461
+            "linux/amd64": 59859581,
+            "linux/arm64": 54408466
           }
         }
       ]
@@ -10460,7 +10460,7 @@
       "license": "BSD-3-Clause AND Apache-2.0 AND MIT AND LGPL-2.1-or-later AND BSD-2-Clause AND LicenseRef-7-Zip-unRAR",
       "version": "4.6.0",
       "public": true,
-      "updated": "2026-11-25T09:20:20Z",
+      "updated": "2026-11-30T18:34:55Z",
       "variants": [
         {
           "flavour": "default",
@@ -10473,10 +10473,10 @@
             "4.6.0-ubuntu",
             "4.6.0-ubuntu26.04"
           ],
-          "digest": "sha256:33baa297cbbcdfae6b400b2ee2ccea31a3359446f4890652f0b775e6c9c209bf",
+          "digest": "sha256:ecfffb6ae3f0ff2d4ca0911b9a6978262de92e234b4c8a627945cfa477b382d7",
           "size": {
-            "linux/amd64": 46258258,
-            "linux/arm64": 45170273
+            "linux/amd64": 46258313,
+            "linux/arm64": 45170325
           }
         },
         {
@@ -10488,10 +10488,10 @@
             "4.6.0-alpine",
             "4.6.0-alpine3.24"
           ],
-          "digest": "sha256:abc930cefc1652f0bbc9a454176dde4925d29de1039e5daf500b7534f6b50871",
+          "digest": "sha256:4cee99392f75900c84ab43d3661beba99765d0db22a412149afad47d195920ab",
           "size": {
-            "linux/amd64": 8021662,
-            "linux/arm64": 8248723
+            "linux/amd64": 8021685,
+            "linux/arm64": 8248724
           }
         }
       ]
@@ -10511,38 +10511,38 @@
       "license": "BSD-3-Clause AND MIT AND Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND Zlib AND Unicode-3.0 AND Unicode-DFS-2016 AND MPL-2.0 AND LGPL-2.1-or-later AND BSD-2-Clause AND LicenseRef-7-Zip-unRAR",
       "version": "1.25.0",
       "public": true,
-      "updated": "2026-11-25T09:21:12Z",
+      "updated": "2026-11-30T18:37:17Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "1.23.0",
+          "version": "1.25.0",
           "tags": [
             "latest",
-            "1.23.0",
+            "1.25.0",
             "ubuntu",
-            "1.23.0-ubuntu",
-            "1.23.0-ubuntu26.04"
+            "1.25.0-ubuntu",
+            "1.25.0-ubuntu26.04"
           ],
-          "digest": "sha256:a43013405fbb9bab7c46dc0a37b7c69c93f9ba4c69405bed3e675a6dfe583eaa",
+          "digest": "sha256:ce5c3884f27a1b6c0c4fa9eb965a9c13241daee24ea56774ba596ebe7e0fbd08",
           "size": {
-            "linux/amd64": 55122601,
-            "linux/arm64": 53163122
+            "linux/amd64": 55613594,
+            "linux/arm64": 53654814
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "1.23.0",
+          "version": "1.25.0",
           "tags": [
             "alpine",
-            "1.23.0-alpine",
-            "1.23.0-alpine3.24"
+            "1.25.0-alpine",
+            "1.25.0-alpine3.24"
           ],
-          "digest": "sha256:c6a6018368632fad37034e9887a48eb34dbbf721afaf5ebe45992caeceae54fd",
+          "digest": "sha256:4c799c6ceda1f60eb47c4a625bef647425168f04a36bd8fb60bb80d4c20eb991",
           "size": {
-            "linux/amd64": 17138734,
-            "linux/arm64": 16448037
+            "linux/amd64": 17400354,
+            "linux/arm64": 16723738
           }
         }
       ]
@@ -10562,7 +10562,7 @@
       "license": "Unlicense AND MIT AND MIT-0 AND ISC AND BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MPL-2.0 AND GPL-2.0-or-later AND curl AND Zlib AND Unicode-DFS-2016 AND PSF-2.0 AND GPL-3.0-or-later",
       "version": "2026.11.23",
       "public": true,
-      "updated": "2026-11-25T09:20:17Z",
+      "updated": "2026-11-30T18:34:10Z",
       "variants": [
         {
           "flavour": "default",
@@ -10575,10 +10575,10 @@
             "2026.11.23-ubuntu",
             "2026.11.23-ubuntu26.04"
           ],
-          "digest": "sha256:090a31c9596d647777c49ca4dddc000fbfdb418b7218b8576aa4a81be218552c",
+          "digest": "sha256:841f8ed2b0a7a55948360a7c34e6b2c9ffdf4912103d0e82920c251062d58bff",
           "size": {
-            "linux/amd64": 178696709,
-            "linux/arm64": 174627739
+            "linux/amd64": 179577541,
+            "linux/arm64": 175508075
           }
         },
         {
@@ -10590,10 +10590,10 @@
             "2026.11.23-alpine",
             "2026.11.23-alpine3.24"
           ],
-          "digest": "sha256:878faf7b022632196823456f4562d5f77157f46a695dd78fca927c122af6671b",
+          "digest": "sha256:d55e2510fe8ce41e2d966bdde1d033286c81995a3bd49ed8afff13103225db76",
           "size": {
-            "linux/amd64": 146111069,
-            "linux/arm64": 143349246
+            "linux/amd64": 146111498,
+            "linux/arm64": 143349282
           }
         }
       ]
