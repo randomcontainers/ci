@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-01T09:38:39Z",
+  "generated": "2026-12-01T23:42:06Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -3837,7 +3837,7 @@
       "homepage": "https://www.libvips.org/",
       "repository": "https://github.com/randomcontainers/libvips",
       "license": "LGPL-2.1-or-later AND MIT AND BSD-3-Clause-LBNL AND LicenseRef-Radiance-1.0 AND CC0-1.0 AND LicenseRef-Public-Domain AND LGPL-3.0-or-later AND GPL-2.0-or-later AND GPL-3.0-or-later",
-      "version": "8.18.8",
+      "version": "8.19.0",
       "versioning": "semver",
       "examples": [
         {
@@ -3864,7 +3864,7 @@
       "combos": [],
       "public": true,
       "default_ready": true,
-      "stale": false,
+      "stale": true,
       "updated": "2026-11-28T11:02:33Z",
       "variants": [
         {
@@ -5123,7 +5123,7 @@
       "homepage": "https://opentofu.org/",
       "repository": "https://github.com/randomcontainers/opentofu",
       "license": "MPL-2.0 AND Apache-2.0 AND MIT AND BSD-3-Clause AND BSD-2-Clause AND ISC AND Unicode-DFS-2016 AND Unicode-3.0",
-      "version": "1.13.10",
+      "version": "1.13.11",
       "versioning": "semver",
       "examples": [
         {
@@ -5160,82 +5160,82 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-11-30T10:54:44Z",
+      "updated": "2026-12-01T23:42:06Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "1.13.10",
+          "version": "1.13.11",
           "tags": [
             "latest",
-            "1.13.10",
+            "1.13.11",
             "1.13",
             "1",
             "ubuntu",
-            "1.13.10-ubuntu",
+            "1.13.11-ubuntu",
             "1.13-ubuntu",
             "1-ubuntu",
-            "1.13.10-ubuntu26.04"
+            "1.13.11-ubuntu26.04"
           ],
-          "digest": "sha256:56d237b5444148bd00aac7428c0af65e011f0eb258beb5bb004646e51a54782e",
+          "digest": "sha256:b6c8c4d4fecc1dacf1a01d516a1dba9ec75496857c5eb11ae263650bff0c6d00",
           "size": {
-            "linux/amd64": 114186957,
-            "linux/arm64": 108887102
+            "linux/amd64": 114172369,
+            "linux/arm64": 108878130
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "1.13.10",
+          "version": "1.13.11",
           "tags": [
             "alpine",
-            "1.13.10-alpine",
+            "1.13.11-alpine",
             "1.13-alpine",
             "1-alpine",
-            "1.13.10-alpine3.24"
+            "1.13.11-alpine3.24"
           ],
-          "digest": "sha256:66a8eb88c7b3e8ac4d8d77b9758bf5ec60ada70c2387b3d75c5a877a46403dbe",
+          "digest": "sha256:58b53e9c9f2eb7762c1555be6bbf0ab82d8417ab1df08b3db76d555535b3cce5",
           "size": {
-            "linux/amd64": 51416968,
-            "linux/arm64": 48022925
+            "linux/amd64": 51418630,
+            "linux/arm64": 48024025
           }
         },
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "1.13.10",
+          "version": "1.13.11",
           "tags": [
             "slim",
-            "1.13.10-slim",
+            "1.13.11-slim",
             "1.13-slim",
             "1-slim",
             "slim-ubuntu",
-            "1.13.10-slim-ubuntu",
+            "1.13.11-slim-ubuntu",
             "1.13-slim-ubuntu",
             "1-slim-ubuntu",
-            "1.13.10-slim-ubuntu26.04"
+            "1.13.11-slim-ubuntu26.04"
           ],
-          "digest": "sha256:e00721e18d16867885fb9d4cf284fd5dda448b5b93df1c307d4ce4d464e161c1",
+          "digest": "sha256:0f273556e2ea180b4cb1512815bce91d6c6b6c599b4a96e26a687532fc4b959b",
           "size": {
-            "linux/amd64": 81994036,
-            "linux/arm64": 77181906
+            "linux/amd64": 81977628,
+            "linux/arm64": 77168597
           }
         },
         {
           "flavour": "slim",
           "distro": "alpine",
-          "version": "1.13.10",
+          "version": "1.13.11",
           "tags": [
             "slim-alpine",
-            "1.13.10-slim-alpine",
+            "1.13.11-slim-alpine",
             "1.13-slim-alpine",
             "1-slim-alpine",
-            "1.13.10-slim-alpine3.24"
+            "1.13.11-slim-alpine3.24"
           ],
-          "digest": "sha256:e7b411dc576133dc47039755e391b07ffac06b48a5ccf5831b31e33957a9fb1f",
+          "digest": "sha256:c54db9d66573c2027fdccf3bfb344e3d22ca8b28b4682822e901581075d09602",
           "size": {
-            "linux/amd64": 42614895,
-            "linux/arm64": 39184299
+            "linux/amd64": 42616532,
+            "linux/arm64": 39185418
           }
         }
       ]
@@ -9692,7 +9692,7 @@
       "summary": "OpenTofu with Git and the OpenSSH client, for modules from the OpenTofu registry and from Git repositories over HTTPS or SSH.",
       "repository": "https://github.com/randomcontainers/opentofu-openssh-client",
       "license": "MPL-2.0 AND Apache-2.0 AND MIT AND BSD-3-Clause AND BSD-2-Clause AND ISC AND Unicode-DFS-2016 AND Unicode-3.0 AND SSH-OpenSSH AND GPL-2.0-only",
-      "version": "1.13.10",
+      "version": "1.13.11",
       "public": true,
       "updated": "2026-11-30T18:33:14Z",
       "variants": [
