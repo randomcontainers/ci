@@ -133,7 +133,11 @@ def _package_set(lines: list[str]) -> set[str]:
 
 def check_packages(sections: dict[str, list[str]], base_set: set[str], extra: list[str], report: Report) -> None:
     ignore = base_set | set(COMMON_PACKAGES)
-    installed = _package_set(sections.get("installed", [])) - ignore
+    every = _package_set(sections.get("installed", []))
+    absent = sorted(set(COMMON_PACKAGES) - every - base_set)
+    if absent:
+        report.add(f"not installed, though every image needs them: {', '.join(absent)}")
+    installed = every - ignore
     expected = (_package_set(sections.get("runtime-deps", [])) | set(extra)) - ignore
     missing = sorted(expected - installed)
     unexpected = sorted(installed - expected)

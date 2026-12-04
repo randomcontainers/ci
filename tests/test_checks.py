@@ -274,3 +274,9 @@ def test_probe_script_is_posix_sh():
     script = checks.PROBE_SCRIPT
     assert "[[" not in script and "<(" not in script and "pipefail" not in script
     assert "/usr/local/share/randomcontainers/*/" in script
+
+
+def test_common_packages_are_required():
+    report = run_all(probe=PROBE.replace("tzdata\n", ""))
+    assert report.problems == ["not installed, though every image needs them: tzdata"]
+    assert run_all(probe=PROBE.replace("tzdata\n", ""), base_set={"apt", "bash", "tzdata"}).problems == []
