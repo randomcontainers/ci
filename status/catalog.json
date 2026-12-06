@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-05T09:56:00Z",
+  "generated": "2026-12-05T18:32:59Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -5369,7 +5369,7 @@
       "homepage": "https://poppler.freedesktop.org/",
       "repository": "https://github.com/randomcontainers/poppler",
       "license": "(GPL-2.0-only OR GPL-3.0-only) AND MIT",
-      "version": "26.11.0",
+      "version": "26.12.0",
       "versioning": "loose",
       "examples": [
         {
@@ -5401,82 +5401,82 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-03T20:03:22Z",
+      "updated": "2026-12-05T18:32:59Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "26.11.0",
+          "version": "26.12.0",
           "tags": [
             "latest",
-            "26.11.0",
-            "26.11",
+            "26.12.0",
+            "26.12",
             "26",
             "ubuntu",
-            "26.11.0-ubuntu",
-            "26.11-ubuntu",
+            "26.12.0-ubuntu",
+            "26.12-ubuntu",
             "26-ubuntu",
-            "26.11.0-ubuntu26.04"
+            "26.12.0-ubuntu26.04"
           ],
-          "digest": "sha256:d274d9b2656e4a357e67b1c19a10f6ad39327c651d2627baae150fdcfbe908d1",
+          "digest": "sha256:3c834b405775a9d51ed2857255521aced157d4741599bd42264e0d1aba0018ae",
           "size": {
-            "linux/amd64": 66209834,
-            "linux/arm64": 65082079
+            "linux/amd64": 66212955,
+            "linux/arm64": 65084868
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "26.11.0",
+          "version": "26.12.0",
           "tags": [
             "alpine",
-            "26.11.0-alpine",
-            "26.11-alpine",
+            "26.12.0-alpine",
+            "26.12-alpine",
             "26-alpine",
-            "26.11.0-alpine3.24"
+            "26.12.0-alpine3.24"
           ],
-          "digest": "sha256:2da582b676a70f73a37e3353ecf9aefbbdaf234e5e6fce956f63a82e0a6c58fa",
+          "digest": "sha256:459e4a139f9193a12c81447f271b71add13cede4cc8812d284bea8a506d955b2",
           "size": {
-            "linux/amd64": 25867969,
-            "linux/arm64": 25765989
+            "linux/amd64": 25869597,
+            "linux/arm64": 25770691
           }
         },
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "26.11.0",
+          "version": "26.12.0",
           "tags": [
             "slim",
-            "26.11.0-slim",
-            "26.11-slim",
+            "26.12.0-slim",
+            "26.12-slim",
             "26-slim",
             "slim-ubuntu",
-            "26.11.0-slim-ubuntu",
-            "26.11-slim-ubuntu",
+            "26.12.0-slim-ubuntu",
+            "26.12-slim-ubuntu",
             "26-slim-ubuntu",
-            "26.11.0-slim-ubuntu26.04"
+            "26.12.0-slim-ubuntu26.04"
           ],
-          "digest": "sha256:d274d9b2656e4a357e67b1c19a10f6ad39327c651d2627baae150fdcfbe908d1",
+          "digest": "sha256:3c834b405775a9d51ed2857255521aced157d4741599bd42264e0d1aba0018ae",
           "size": {
-            "linux/amd64": 66209834,
-            "linux/arm64": 65082079
+            "linux/amd64": 66212955,
+            "linux/arm64": 65084868
           }
         },
         {
           "flavour": "slim",
           "distro": "alpine",
-          "version": "26.11.0",
+          "version": "26.12.0",
           "tags": [
             "slim-alpine",
-            "26.11.0-slim-alpine",
-            "26.11-slim-alpine",
+            "26.12.0-slim-alpine",
+            "26.12-slim-alpine",
             "26-slim-alpine",
-            "26.11.0-slim-alpine3.24"
+            "26.12.0-slim-alpine3.24"
           ],
-          "digest": "sha256:2da582b676a70f73a37e3353ecf9aefbbdaf234e5e6fce956f63a82e0a6c58fa",
+          "digest": "sha256:459e4a139f9193a12c81447f271b71add13cede4cc8812d284bea8a506d955b2",
           "size": {
-            "linux/amd64": 25867969,
-            "linux/arm64": 25765989
+            "linux/amd64": 25869597,
+            "linux/arm64": 25770691
           }
         }
       ]
