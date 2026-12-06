@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-06T08:05:23Z",
+  "generated": "2026-12-06T17:00:10Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -5705,7 +5705,7 @@
       "homepage": "https://qpdf.sourceforge.io/",
       "repository": "https://github.com/randomcontainers/qpdf",
       "license": "Apache-2.0",
-      "version": "12.4.2",
+      "version": "12.4.3",
       "versioning": "semver",
       "examples": [
         {
@@ -5746,82 +5746,82 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-04T10:15:20Z",
+      "updated": "2026-12-06T17:00:10Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "12.4.2",
+          "version": "12.4.3",
           "tags": [
             "latest",
-            "12.4.2",
+            "12.4.3",
             "12.4",
             "12",
             "ubuntu",
-            "12.4.2-ubuntu",
+            "12.4.3-ubuntu",
             "12.4-ubuntu",
             "12-ubuntu",
-            "12.4.2-ubuntu26.04"
+            "12.4.3-ubuntu26.04"
           ],
-          "digest": "sha256:ca9a489ce22c72255b1ef4841ecc2b61336aa345a5a8a28b412377b85f789e48",
+          "digest": "sha256:31ded15447eb9ad0d6324b8d22e66224f4bf00339718a4ef6e81d21e12bb01c0",
           "size": {
-            "linux/amd64": 65441788,
-            "linux/arm64": 64459771
+            "linux/amd64": 65445374,
+            "linux/arm64": 64462515
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "12.4.2",
+          "version": "12.4.3",
           "tags": [
             "alpine",
-            "12.4.2-alpine",
+            "12.4.3-alpine",
             "12.4-alpine",
             "12-alpine",
-            "12.4.2-alpine3.24"
+            "12.4.3-alpine3.24"
           ],
-          "digest": "sha256:64709a9e0600c0d8beb6e7a78b33e3ddd6511778ca184f24a3c09546cb9b9b60",
+          "digest": "sha256:51ddd2b188bcffc05209b7852776c9cf508aa86ec771b402f9dfac0cd479aee5",
           "size": {
-            "linux/amd64": 22003668,
-            "linux/arm64": 22076982
+            "linux/amd64": 22006335,
+            "linux/arm64": 22079872
           }
         },
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "12.4.2",
+          "version": "12.4.3",
           "tags": [
             "slim",
-            "12.4.2-slim",
+            "12.4.3-slim",
             "12.4-slim",
             "12-slim",
             "slim-ubuntu",
-            "12.4.2-slim-ubuntu",
+            "12.4.3-slim-ubuntu",
             "12.4-slim-ubuntu",
             "12-slim-ubuntu",
-            "12.4.2-slim-ubuntu26.04"
+            "12.4.3-slim-ubuntu26.04"
           ],
-          "digest": "sha256:a7ac8c16c98702d10c254291084d4d8ab4950031801b45bb6920696806f3dc5e",
+          "digest": "sha256:2af15a328575b9aef5054ea085b111c6b8e49d9bdbec63b727db9699464ca911",
           "size": {
-            "linux/amd64": 48375928,
-            "linux/arm64": 47601621
+            "linux/amd64": 48379543,
+            "linux/arm64": 47604447
           }
         },
         {
           "flavour": "slim",
           "distro": "alpine",
-          "version": "12.4.2",
+          "version": "12.4.3",
           "tags": [
             "slim-alpine",
-            "12.4.2-slim-alpine",
+            "12.4.3-slim-alpine",
             "12.4-slim-alpine",
             "12-slim-alpine",
-            "12.4.2-slim-alpine3.24"
+            "12.4.3-slim-alpine3.24"
           ],
-          "digest": "sha256:4bfeb2bd87dac4f3933c3c1e72061c32042cd8d104f69eb1f21633c189fd6770",
+          "digest": "sha256:c9642f1eb4cb3bba94fa055eff18ea20b50f88ae84edee36f73d3aedc3f348be",
           "size": {
-            "linux/amd64": 7122995,
-            "linux/arm64": 7329483
+            "linux/amd64": 7125658,
+            "linux/arm64": 7332381
           }
         }
       ]
@@ -8004,7 +8004,7 @@
       "homepage": "https://vale.sh/",
       "repository": "https://github.com/randomcontainers/vale",
       "license": "MIT AND BSD-3-Clause AND BSD-2-Clause AND Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND Unicode-3.0 AND CC-BY-SA-4.0",
-      "version": "3.29.0",
+      "version": "3.30.0",
       "versioning": "semver",
       "examples": [
         {
@@ -8027,7 +8027,7 @@
       "combos": [],
       "public": true,
       "default_ready": true,
-      "stale": false,
+      "stale": true,
       "updated": "2026-12-03T19:59:43Z",
       "variants": [
         {
@@ -9030,7 +9030,7 @@
       "license": "Apache-2.0 AND MIT AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MPL-2.0 AND PSF-2.0 AND Apache-2.0 WITH LLVM-exception AND AGPL-3.0-only AND GPL-3.0-only AND CC-BY-4.0 AND GPL-3.0-or-later WITH GCC-exception-3.1 AND GPL-3.0-or-later",
       "version": "0.40.0",
       "public": true,
-      "updated": "2026-12-04T10:17:34Z",
+      "updated": "2026-12-06T16:59:43Z",
       "variants": [
         {
           "flavour": "default",
@@ -9043,10 +9043,10 @@
             "0.40.0-ubuntu",
             "0.40.0-ubuntu26.04"
           ],
-          "digest": "sha256:9b091fac878c95a709cd6fbf9eafcd803d7a914be5d9d674bb488db88855aa51",
+          "digest": "sha256:52d598e1333fd0f15388ae806364fce8645b7df88986fddcd55c1c3b4ef5955c",
           "size": {
-            "linux/amd64": 72866379,
-            "linux/arm64": 72141965
+            "linux/amd64": 72867215,
+            "linux/arm64": 72142341
           }
         },
         {
@@ -9058,10 +9058,10 @@
             "0.40.0-alpine",
             "0.40.0-alpine3.24"
           ],
-          "digest": "sha256:4cd96e2c1338c4a4e71196e8967b488277050b2da523b7412144ae7abb5806a9",
+          "digest": "sha256:71d78367d20ad56f8174a6c2a3d4693df03565600aee19cbe4a5dbaf88e50ac2",
           "size": {
-            "linux/amd64": 33824398,
-            "linux/arm64": 33914584
+            "linux/amd64": 33827902,
+            "linux/arm64": 33918868
           }
         }
       ]
@@ -9794,7 +9794,7 @@
       "summary": "qpdf with Ghostscript, for PDF work that also needs rendering, compression or PostScript conversion.",
       "repository": "https://github.com/randomcontainers/qpdf-ghostscript",
       "license": "Apache-2.0 AND AGPL-3.0-or-later AND BSD-3-Clause AND FTL AND ISC AND MIT AND Zlib",
-      "version": "12.4.2",
+      "version": "12.4.3",
       "public": true,
       "updated": "2026-12-04T10:18:38Z",
       "variants": [
