@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-06T23:13:22Z",
+  "generated": "2026-12-07T04:23:47Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -8859,7 +8859,7 @@
       "homepage": "https://github.com/yt-dlp/yt-dlp",
       "repository": "https://github.com/randomcontainers/yt-dlp",
       "license": "Unlicense AND MIT AND MIT-0 AND ISC AND BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MPL-2.0 AND GPL-2.0-or-later AND curl AND Zlib AND Unicode-DFS-2016 AND PSF-2.0",
-      "version": "2026.11.23",
+      "version": "2026.12.06",
       "versioning": "calver",
       "examples": [
         {
@@ -8896,70 +8896,70 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-04T10:15:01Z",
+      "updated": "2026-12-07T04:23:47Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "2026.11.23",
+          "version": "2026.12.06",
           "tags": [
             "latest",
-            "2026.11.23",
+            "2026.12.06",
             "ubuntu",
-            "2026.11.23-ubuntu",
-            "2026.11.23-ubuntu26.04"
+            "2026.12.06-ubuntu",
+            "2026.12.06-ubuntu26.04"
           ],
-          "digest": "sha256:2dddeb313674fab1ea85aff453e645ab1610f3521e87935b64aac7c6f9294d66",
+          "digest": "sha256:5381097cc99978e9075bd761c2059daa06e2a1d3c1131b835848a827500969d8",
           "size": {
-            "linux/amd64": 181676008,
-            "linux/arm64": 177963967
+            "linux/amd64": 181687888,
+            "linux/arm64": 177959609
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "2026.11.23",
+          "version": "2026.12.06",
           "tags": [
             "alpine",
-            "2026.11.23-alpine",
-            "2026.11.23-alpine3.24"
+            "2026.12.06-alpine",
+            "2026.12.06-alpine3.24"
           ],
-          "digest": "sha256:2a7ea2dd6c52bb5b213764fc9fa51032eeab6095d54622309264eee403bdaafb",
+          "digest": "sha256:c1d3126f5b12dc4eca0eb4502b5f93c29d33511092731d2d6b0b7d823d55c706",
           "size": {
-            "linux/amd64": 146114341,
-            "linux/arm64": 143357593
+            "linux/amd64": 146116276,
+            "linux/arm64": 143358491
           }
         },
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "2026.11.23",
+          "version": "2026.12.06",
           "tags": [
             "slim",
-            "2026.11.23-slim",
+            "2026.12.06-slim",
             "slim-ubuntu",
-            "2026.11.23-slim-ubuntu",
-            "2026.11.23-slim-ubuntu26.04"
+            "2026.12.06-slim-ubuntu",
+            "2026.12.06-slim-ubuntu26.04"
           ],
-          "digest": "sha256:e418c03593fe66203d2583007cf17ec210034def841d5e91550e74b112b401df",
+          "digest": "sha256:4a8ab64b17dcdf8945ef519dde1126d317a5154eab7a7561303aa96af1be6786",
           "size": {
-            "linux/amd64": 93634638,
-            "linux/arm64": 92250355
+            "linux/amd64": 93646259,
+            "linux/arm64": 92246065
           }
         },
         {
           "flavour": "slim",
           "distro": "alpine",
-          "version": "2026.11.23",
+          "version": "2026.12.06",
           "tags": [
             "slim-alpine",
-            "2026.11.23-slim-alpine",
-            "2026.11.23-slim-alpine3.24"
+            "2026.12.06-slim-alpine",
+            "2026.12.06-slim-alpine3.24"
           ],
-          "digest": "sha256:9952d3dcf2a8074649e2ff341c2521206f0925b7a4a6f97638e22d237f4ab60c",
+          "digest": "sha256:a6a37a6c7aecb8ace49b06aca6e4bbd1ea55c929416172e43071aee01a40ad94",
           "size": {
-            "linux/amd64": 53625388,
-            "linux/arm64": 53157178
+            "linux/amd64": 53631321,
+            "linux/arm64": 53161759
           }
         }
       ]
@@ -10560,7 +10560,7 @@
       "summary": "yt-dlp with FFmpeg for merging formats and post-processing, and Deno for YouTube.",
       "repository": "https://github.com/randomcontainers/yt-dlp-ffmpeg",
       "license": "Unlicense AND MIT AND MIT-0 AND ISC AND BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MPL-2.0 AND GPL-2.0-or-later AND curl AND Zlib AND Unicode-DFS-2016 AND PSF-2.0 AND GPL-3.0-or-later",
-      "version": "2026.11.23",
+      "version": "2026.12.06",
       "public": true,
       "updated": "2026-12-04T10:23:04Z",
       "variants": [
