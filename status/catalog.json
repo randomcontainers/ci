@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-07T04:23:47Z",
+  "generated": "2026-12-07T15:38:34Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -10562,38 +10562,38 @@
       "license": "Unlicense AND MIT AND MIT-0 AND ISC AND BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MPL-2.0 AND GPL-2.0-or-later AND curl AND Zlib AND Unicode-DFS-2016 AND PSF-2.0 AND GPL-3.0-or-later",
       "version": "2026.12.06",
       "public": true,
-      "updated": "2026-12-04T10:23:04Z",
+      "updated": "2026-12-07T15:38:34Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "2026.11.23",
+          "version": "2026.12.06",
           "tags": [
             "latest",
-            "2026.11.23",
+            "2026.12.06",
             "ubuntu",
-            "2026.11.23-ubuntu",
-            "2026.11.23-ubuntu26.04"
+            "2026.12.06-ubuntu",
+            "2026.12.06-ubuntu26.04"
           ],
-          "digest": "sha256:13862bba708c9f26b8ecd794dfbf117853c78c85175b161c6706027393adb04f",
+          "digest": "sha256:8560a85565c0134f01ab0694935d14d4578c1bbed29cbd3dd17700075caeeb0b",
           "size": {
-            "linux/amd64": 181676133,
-            "linux/arm64": 177963976
+            "linux/amd64": 181687752,
+            "linux/arm64": 177959989
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "2026.11.23",
+          "version": "2026.12.06",
           "tags": [
             "alpine",
-            "2026.11.23-alpine",
-            "2026.11.23-alpine3.24"
+            "2026.12.06-alpine",
+            "2026.12.06-alpine3.24"
           ],
-          "digest": "sha256:b1ec3867ba0b6194001e156f34111b83fdff7eae19fd125678c43b4df36a6989",
+          "digest": "sha256:d5517666360a80328076265fef8788754517984d7d99ab3895acb1f93ca0c6e0",
           "size": {
-            "linux/amd64": 146114308,
-            "linux/arm64": 143357746
+            "linux/amd64": 146116553,
+            "linux/arm64": 143358697
           }
         }
       ]
