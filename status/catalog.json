@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-07T15:38:34Z",
+  "generated": "2026-12-08T04:40:52Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -1806,7 +1806,7 @@
       "homepage": "https://exiftool.org/",
       "repository": "https://github.com/randomcontainers/exiftool",
       "license": "(Artistic-1.0-Perl OR GPL-1.0-or-later) AND GPL-2.0-or-later AND CC-BY-4.0",
-      "version": "13.65",
+      "version": "13.66",
       "versioning": "loose",
       "examples": [
         {
@@ -1843,76 +1843,76 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-05T01:56:47Z",
+      "updated": "2026-12-08T04:40:52Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "13.65",
+          "version": "13.66",
           "tags": [
             "latest",
-            "13.65",
+            "13.66",
             "13",
             "ubuntu",
-            "13.65-ubuntu",
+            "13.66-ubuntu",
             "13-ubuntu",
-            "13.65-ubuntu26.04"
+            "13.66-ubuntu26.04"
           ],
-          "digest": "sha256:8bc80f630f40283ff1430d0d1e399ac4c509eee70c6cf2200f1ce6f9a3664ae3",
+          "digest": "sha256:ca78bf5315799c8e2a47df68b023680acf6c7b59bdae93c42f12e2327f95957e",
           "size": {
-            "linux/amd64": 84650070,
-            "linux/arm64": 82270457
+            "linux/amd64": 85034127,
+            "linux/arm64": 82638687
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "13.65",
+          "version": "13.66",
           "tags": [
             "alpine",
-            "13.65-alpine",
+            "13.66-alpine",
             "13-alpine",
-            "13.65-alpine3.24"
+            "13.66-alpine3.24"
           ],
-          "digest": "sha256:3a1f05661b9eb2a31f009b0eecb26f58d66da9996565c6147ea593f1c3aa398a",
+          "digest": "sha256:c2d5db4d5fe4f15f0cf27223ffe3f9bc0abfb4d93f8df0e832649f937c9d3fe8",
           "size": {
-            "linux/amd64": 42131757,
-            "linux/arm64": 41829912
+            "linux/amd64": 42137142,
+            "linux/arm64": 41835565
           }
         },
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "13.65",
+          "version": "13.66",
           "tags": [
             "slim",
-            "13.65-slim",
+            "13.66-slim",
             "13-slim",
             "slim-ubuntu",
-            "13.65-slim-ubuntu",
+            "13.66-slim-ubuntu",
             "13-slim-ubuntu",
-            "13.65-slim-ubuntu26.04"
+            "13.66-slim-ubuntu26.04"
           ],
-          "digest": "sha256:94ad7a8109b0e13b6a1c2747d1e358170d939b5ac1f4277a83aa13d43214a426",
+          "digest": "sha256:50270c26013d2e3af9c11327e6657bd1389f6dea7dff2cfc34b5c6201ff884cb",
           "size": {
-            "linux/amd64": 67030269,
-            "linux/arm64": 66239815
+            "linux/amd64": 67035467,
+            "linux/arm64": 66245451
           }
         },
         {
           "flavour": "slim",
           "distro": "alpine",
-          "version": "13.65",
+          "version": "13.66",
           "tags": [
             "slim-alpine",
-            "13.65-slim-alpine",
+            "13.66-slim-alpine",
             "13-slim-alpine",
-            "13.65-slim-alpine3.24"
+            "13.66-slim-alpine3.24"
           ],
-          "digest": "sha256:69396253ca8c9ff4315594d0783d34eb5a805923842e89a3d1168a91a506e228",
+          "digest": "sha256:f34c13460e4e9812f82e5a1f46e0022020f63f7dc6b6fbb7cd8061d0946671e7",
           "size": {
-            "linux/amd64": 20458391,
-            "linux/arm64": 20735967
+            "linux/amd64": 20463831,
+            "linux/arm64": 20741353
           }
         }
       ]
@@ -2859,7 +2859,7 @@
       "homepage": "https://graphviz.org/",
       "repository": "https://github.com/randomcontainers/graphviz",
       "license": "EPL-2.0 AND BSD-3-Clause AND CPL-1.0 AND LGPL-2.0-or-later AND MIT AND LicenseRef-ColorBrewer AND LicenseRef-rbtree",
-      "version": "16.1.2",
+      "version": "16.1.3",
       "versioning": "semver",
       "examples": [
         {
@@ -2887,82 +2887,82 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-03T20:13:06Z",
+      "updated": "2026-12-08T04:40:52Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "16.1.2",
+          "version": "16.1.3",
           "tags": [
             "latest",
-            "16.1.2",
+            "16.1.3",
             "16.1",
             "16",
             "ubuntu",
-            "16.1.2-ubuntu",
+            "16.1.3-ubuntu",
             "16.1-ubuntu",
             "16-ubuntu",
-            "16.1.2-ubuntu26.04"
+            "16.1.3-ubuntu26.04"
           ],
-          "digest": "sha256:7178e202bb4eac425eee8246ce53ad2ff8bbf8894b5999a8ab4854cd535a17ec",
+          "digest": "sha256:59bcaf3b2ec6a3319dc33014a0f06535cfc7c9d4c09ebf178529ef4c6e00e27a",
           "size": {
-            "linux/amd64": 78225005,
-            "linux/arm64": 75881448
+            "linux/amd64": 78226875,
+            "linux/arm64": 75882823
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "16.1.2",
+          "version": "16.1.3",
           "tags": [
             "alpine",
-            "16.1.2-alpine",
+            "16.1.3-alpine",
             "16.1-alpine",
             "16-alpine",
-            "16.1.2-alpine3.24"
+            "16.1.3-alpine3.24"
           ],
-          "digest": "sha256:6c372c4fbe88fd7da2066e992221e699726cdee90e605f788503b2b938d4c9b2",
+          "digest": "sha256:926267e5909251343c3f6f2b801e78cd362d45514fd1281be4d24c2b5055b55c",
           "size": {
-            "linux/amd64": 34949682,
-            "linux/arm64": 34731554
+            "linux/amd64": 34955066,
+            "linux/arm64": 34733612
           }
         },
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "16.1.2",
+          "version": "16.1.3",
           "tags": [
             "slim",
-            "16.1.2-slim",
+            "16.1.3-slim",
             "16.1-slim",
             "16-slim",
             "slim-ubuntu",
-            "16.1.2-slim-ubuntu",
+            "16.1.3-slim-ubuntu",
             "16.1-slim-ubuntu",
             "16-slim-ubuntu",
-            "16.1.2-slim-ubuntu26.04"
+            "16.1.3-slim-ubuntu26.04"
           ],
-          "digest": "sha256:7178e202bb4eac425eee8246ce53ad2ff8bbf8894b5999a8ab4854cd535a17ec",
+          "digest": "sha256:59bcaf3b2ec6a3319dc33014a0f06535cfc7c9d4c09ebf178529ef4c6e00e27a",
           "size": {
-            "linux/amd64": 78225005,
-            "linux/arm64": 75881448
+            "linux/amd64": 78226875,
+            "linux/arm64": 75882823
           }
         },
         {
           "flavour": "slim",
           "distro": "alpine",
-          "version": "16.1.2",
+          "version": "16.1.3",
           "tags": [
             "slim-alpine",
-            "16.1.2-slim-alpine",
+            "16.1.3-slim-alpine",
             "16.1-slim-alpine",
             "16-slim-alpine",
-            "16.1.2-slim-alpine3.24"
+            "16.1.3-slim-alpine3.24"
           ],
-          "digest": "sha256:6c372c4fbe88fd7da2066e992221e699726cdee90e605f788503b2b938d4c9b2",
+          "digest": "sha256:926267e5909251343c3f6f2b801e78cd362d45514fd1281be4d24c2b5055b55c",
           "size": {
-            "linux/amd64": 34949682,
-            "linux/arm64": 34731554
+            "linux/amd64": 34955066,
+            "linux/arm64": 34733612
           }
         }
       ]
@@ -2975,7 +2975,7 @@
       "homepage": "https://imagemagick.org/",
       "repository": "https://github.com/randomcontainers/imagemagick",
       "license": "ImageMagick AND LGPL-3.0-or-later",
-      "version": "7.1.2-36",
+      "version": "7.1.2-37",
       "versioning": "loose",
       "examples": [
         {
@@ -3012,88 +3012,88 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-04T09:26:16Z",
+      "updated": "2026-12-08T04:40:51Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "7.1.2-36",
+          "version": "7.1.2-37",
           "tags": [
             "latest",
-            "7.1.2-36",
+            "7.1.2-37",
             "7.1.2",
             "7.1",
             "7",
             "ubuntu",
-            "7.1.2-36-ubuntu",
+            "7.1.2-37-ubuntu",
             "7.1.2-ubuntu",
             "7.1-ubuntu",
             "7-ubuntu",
-            "7.1.2-36-ubuntu26.04"
+            "7.1.2-37-ubuntu26.04"
           ],
-          "digest": "sha256:93e99499187bce766853c26b9d81249af0fdcc6787beff40fcc23f17d3f25ae1",
+          "digest": "sha256:ef3da761e49a693a9be1df46a304a5109f66ced6af551394f2a71ce3eb8708ac",
           "size": {
-            "linux/amd64": 76908438,
-            "linux/arm64": 74553471
+            "linux/amd64": 77365511,
+            "linux/arm64": 74996567
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "7.1.2-36",
+          "version": "7.1.2-37",
           "tags": [
             "alpine",
-            "7.1.2-36-alpine",
+            "7.1.2-37-alpine",
             "7.1.2-alpine",
             "7.1-alpine",
             "7-alpine",
-            "7.1.2-36-alpine3.24"
+            "7.1.2-37-alpine3.24"
           ],
-          "digest": "sha256:d6af4d2e31bad4011614f0db91dca9a8832d1543412c586c47c777bd17eb0c22",
+          "digest": "sha256:aaa35ed2b6b668e86af6a47da1dd3016e39cae4ed3de4ae351f6abab4b368e0d",
           "size": {
-            "linux/amd64": 38694573,
-            "linux/arm64": 38358163
+            "linux/amd64": 38778466,
+            "linux/arm64": 38432867
           }
         },
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "7.1.2-36",
+          "version": "7.1.2-37",
           "tags": [
             "slim",
-            "7.1.2-36-slim",
+            "7.1.2-37-slim",
             "7.1.2-slim",
             "7.1-slim",
             "7-slim",
             "slim-ubuntu",
-            "7.1.2-36-slim-ubuntu",
+            "7.1.2-37-slim-ubuntu",
             "7.1.2-slim-ubuntu",
             "7.1-slim-ubuntu",
             "7-slim-ubuntu",
-            "7.1.2-36-slim-ubuntu26.04"
+            "7.1.2-37-slim-ubuntu26.04"
           ],
-          "digest": "sha256:3c0087b98f9ec8e787e54a7b0f3e1a14db53f01a3b1854bc2f0ee662acc0e53a",
+          "digest": "sha256:f0c21c0c60a6236b0e60c2dd4ea5de6709916993553675a5f9b64fc7806187d4",
           "size": {
-            "linux/amd64": 64153466,
-            "linux/arm64": 61882678
+            "linux/amd64": 64232665,
+            "linux/arm64": 61957193
           }
         },
         {
           "flavour": "slim",
           "distro": "alpine",
-          "version": "7.1.2-36",
+          "version": "7.1.2-37",
           "tags": [
             "slim-alpine",
-            "7.1.2-36-slim-alpine",
+            "7.1.2-37-slim-alpine",
             "7.1.2-slim-alpine",
             "7.1-slim-alpine",
             "7-slim-alpine",
-            "7.1.2-36-slim-alpine3.24"
+            "7.1.2-37-slim-alpine3.24"
           ],
-          "digest": "sha256:49855f5b8c372447b711006f977902855d9d9947a03edb4d1eee537233a4ea36",
+          "digest": "sha256:cf770516370dcfab83b806e1e29f4bdabfbc62a77540bca76d1c5c6b9fc31491",
           "size": {
-            "linux/amd64": 25952910,
-            "linux/arm64": 25708058
+            "linux/amd64": 26038101,
+            "linux/arm64": 25782693
           }
         }
       ]
@@ -3226,7 +3226,7 @@
       "homepage": "https://github.com/tjko/jpegoptim",
       "repository": "https://github.com/randomcontainers/jpegoptim",
       "license": "GPL-3.0-or-later",
-      "version": "1.5.6",
+      "version": "1.5.7",
       "versioning": "semver",
       "examples": [
         {
@@ -3262,7 +3262,7 @@
       ],
       "public": true,
       "default_ready": true,
-      "stale": false,
+      "stale": true,
       "updated": "2026-12-04T10:15:23Z",
       "variants": [
         {
@@ -9181,7 +9181,7 @@
       "summary": "ExifTool with ImageMagick, for converting and resizing images and then copying, fixing or removing their metadata.",
       "repository": "https://github.com/randomcontainers/exiftool-imagemagick",
       "license": "(((Artistic-1.0-Perl OR GPL-1.0-or-later) AND GPL-2.0-or-later AND CC-BY-4.0) AND ImageMagick AND LGPL-3.0-or-later)",
-      "version": "13.65",
+      "version": "13.66",
       "public": true,
       "updated": "2026-12-05T09:55:28Z",
       "variants": [
@@ -9334,7 +9334,7 @@
       "summary": "ImageMagick with Ghostscript, for reading and writing PDF, PostScript and EPS files.",
       "repository": "https://github.com/randomcontainers/imagemagick-ghostscript",
       "license": "ImageMagick AND LGPL-3.0-or-later AND AGPL-3.0-or-later AND Apache-2.0 AND BSD-3-Clause AND FTL AND ISC AND MIT AND Zlib",
-      "version": "7.1.2-36",
+      "version": "7.1.2-37",
       "public": true,
       "updated": "2026-12-04T10:19:39Z",
       "variants": [
@@ -9385,7 +9385,7 @@
       "summary": "jpegoptim with ImageMagick, for resizing, rotating or converting images before optimizing them.",
       "repository": "https://github.com/randomcontainers/jpegoptim-imagemagick",
       "license": "GPL-3.0-or-later AND ImageMagick AND LGPL-3.0-or-later",
-      "version": "1.5.6",
+      "version": "1.5.7",
       "public": true,
       "updated": "2026-12-04T10:18:55Z",
       "variants": [
