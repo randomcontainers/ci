@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-08T15:56:17Z",
+  "generated": "2026-12-09T12:22:28Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -1448,7 +1448,7 @@
       "homepage": "https://docs.digitalocean.com/reference/doctl/",
       "repository": "https://github.com/randomcontainers/doctl",
       "license": "Apache-2.0 AND MIT AND BSD-3-Clause AND BSD-2-Clause AND MPL-2.0 AND ISC AND OFL-1.1",
-      "version": "2.14.1",
+      "version": "2.15.0",
       "versioning": "semver",
       "examples": [
         {
@@ -1481,82 +1481,82 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-08T15:56:17Z",
+      "updated": "2026-12-09T01:34:20Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "2.14.1",
+          "version": "2.15.0",
           "tags": [
             "latest",
-            "2.14.1",
-            "2.14",
+            "2.15.0",
+            "2.15",
             "2",
             "ubuntu",
-            "2.14.1-ubuntu",
-            "2.14-ubuntu",
+            "2.15.0-ubuntu",
+            "2.15-ubuntu",
             "2-ubuntu",
-            "2.14.1-ubuntu26.04"
+            "2.15.0-ubuntu26.04"
           ],
-          "digest": "sha256:f36f2595b56d2255f1227a4f5a409b8ef033d839f14e0c43d1395abfff7e8520",
+          "digest": "sha256:9751388e2f00950d135c518cc561c160e84d219e730ac6709be18b09a5a3014a",
           "size": {
-            "linux/amd64": 63118529,
-            "linux/arm64": 61081627
+            "linux/amd64": 63147244,
+            "linux/arm64": 61110625
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "2.14.1",
+          "version": "2.15.0",
           "tags": [
             "alpine",
-            "2.14.1-alpine",
-            "2.14-alpine",
+            "2.15.0-alpine",
+            "2.15-alpine",
             "2-alpine",
-            "2.14.1-alpine3.24"
+            "2.15.0-alpine3.24"
           ],
-          "digest": "sha256:2bceb9c457b2ded558d8ae4a13c7eb23b33059fb32da7b79b47ca90d24c1badc",
+          "digest": "sha256:7275d66127d2bf2ac49ae8cb744f99d2970d44ea1d76b39c11876913c19844f9",
           "size": {
-            "linux/amd64": 20963630,
-            "linux/arm64": 19940575
+            "linux/amd64": 20992341,
+            "linux/arm64": 19969692
           }
         },
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "2.14.1",
+          "version": "2.15.0",
           "tags": [
             "slim",
-            "2.14.1-slim",
-            "2.14-slim",
+            "2.15.0-slim",
+            "2.15-slim",
             "2-slim",
             "slim-ubuntu",
-            "2.14.1-slim-ubuntu",
-            "2.14-slim-ubuntu",
+            "2.15.0-slim-ubuntu",
+            "2.15-slim-ubuntu",
             "2-slim-ubuntu",
-            "2.14.1-slim-ubuntu26.04"
+            "2.15.0-slim-ubuntu26.04"
           ],
-          "digest": "sha256:f59b45d6d3ca7330323a8979a9bf12b0a27f72e8b54d3e9cadb81abbc4936c30",
+          "digest": "sha256:2c3d9c6ad022f2f777034e9ca8c51ebd19ddd9974f03c9da850acf97323b9c04",
           "size": {
-            "linux/amd64": 60881021,
-            "linux/arm64": 58880214
+            "linux/amd64": 60909688,
+            "linux/arm64": 58909185
           }
         },
         {
           "flavour": "slim",
           "distro": "alpine",
-          "version": "2.14.1",
+          "version": "2.15.0",
           "tags": [
             "slim-alpine",
-            "2.14.1-slim-alpine",
-            "2.14-slim-alpine",
+            "2.15.0-slim-alpine",
+            "2.15-slim-alpine",
             "2-slim-alpine",
-            "2.14.1-slim-alpine3.24"
+            "2.15.0-slim-alpine3.24"
           ],
-          "digest": "sha256:8f1524e6baee67474cec991366fbe69cdf56100a1cd8590f9a388f6e58201fe5",
+          "digest": "sha256:dadd92f47a749a84e9472e8c05cc82e79ed9f9b833a1f00306b5c97b9675a8a0",
           "size": {
-            "linux/amd64": 18538904,
-            "linux/arm64": 17556464
+            "linux/amd64": 18567619,
+            "linux/arm64": 17585573
           }
         }
       ]
@@ -3094,6 +3094,136 @@
           "size": {
             "linux/amd64": 26038101,
             "linux/arm64": 25782693
+          }
+        }
+      ]
+    },
+    {
+      "name": "imessage-exporter",
+      "kind": "package",
+      "title": "iMessage Exporter",
+      "summary": "Exports iMessage and SMS conversations from a macOS chat.db or an iOS backup to text or HTML files, with their attachments.",
+      "homepage": "https://github.com/ReagentX/imessage-exporter",
+      "repository": "https://github.com/randomcontainers/imessage-exporter",
+      "license": "GPL-3.0-or-later AND MIT AND Apache-2.0 AND Zlib AND blessing AND Unicode-3.0 AND Apache-2.0 WITH LLVM-exception",
+      "version": "5.0.1",
+      "versioning": "semver",
+      "examples": [
+        {
+          "title": "Export a copy of a Mac's ~/Library/Messages to HTML, converting the attachments (default image)",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/imessage-exporter -p Messages/chat.db -r /work/Messages -f html -c full -o export"
+        },
+        {
+          "title": "Export an iOS backup made with idevicebackup2 to text files",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/imessage-exporter -p \"backup/<udid>\" -f txt -c clone -o export"
+        },
+        {
+          "title": "Export an encrypted iOS backup, with a prompt for its password",
+          "command": "docker run --rm -it --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/imessage-exporter -p \"backup/<udid>\" -f html -c full -o export"
+        },
+        {
+          "title": "Show timestamps in your own time zone",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -e TZ=Europe/Paris -v \"$PWD:/work\" ghcr.io/randomcontainers/imessage-exporter -p Messages/chat.db -f txt -o export"
+        },
+        {
+          "title": "Check a database and the converters the image has",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/imessage-exporter -p Messages/chat.db --diagnostics"
+        }
+      ],
+      "source_release": true,
+      "default": {
+        "kind": "combo",
+        "combo": "imessage-exporter-imagemagick-ffmpeg",
+        "with": [
+          "imagemagick",
+          "ffmpeg"
+        ],
+        "base": "imagemagick",
+        "summary": "imessage-exporter with ImageMagick and FFmpeg, which --copy-method full uses to convert HEIC photos to JPEG and CAF voice messages and MOV videos to MP4.",
+        "license": "GPL-3.0-or-later AND MIT AND Apache-2.0 AND Zlib AND blessing AND Unicode-3.0 AND Apache-2.0 WITH LLVM-exception AND ImageMagick AND LGPL-3.0-or-later AND MPL-2.0 AND BSD-3-Clause AND Unlicense"
+      },
+      "combos": [
+        "imessage-exporter-imagemagick-ffmpeg"
+      ],
+      "public": true,
+      "default_ready": true,
+      "stale": false,
+      "updated": "2026-12-09T12:22:28Z",
+      "variants": [
+        {
+          "flavour": "default",
+          "distro": "ubuntu",
+          "version": "5.0.1",
+          "tags": [
+            "latest",
+            "5.0.1",
+            "5.0",
+            "5",
+            "ubuntu",
+            "5.0.1-ubuntu",
+            "5.0-ubuntu",
+            "5-ubuntu",
+            "5.0.1-ubuntu26.04"
+          ],
+          "digest": "sha256:f8d204f6988fa4ad3be8d30e079d22ee2a71196bcd9e41f18ea9ec6f7c85be44",
+          "size": {
+            "linux/amd64": 114155660,
+            "linux/arm64": 111479682
+          }
+        },
+        {
+          "flavour": "default",
+          "distro": "alpine",
+          "version": "5.0.1",
+          "tags": [
+            "alpine",
+            "5.0.1-alpine",
+            "5.0-alpine",
+            "5-alpine",
+            "5.0.1-alpine3.24"
+          ],
+          "digest": "sha256:15a5b9a3f2021627357ee823753989a4c0153ad69bf4f8aa0ae7072e16ff2178",
+          "size": {
+            "linux/amd64": 70986068,
+            "linux/arm64": 68752453
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "ubuntu",
+          "version": "5.0.1",
+          "tags": [
+            "slim",
+            "5.0.1-slim",
+            "5.0-slim",
+            "5-slim",
+            "slim-ubuntu",
+            "5.0.1-slim-ubuntu",
+            "5.0-slim-ubuntu",
+            "5-slim-ubuntu",
+            "5.0.1-slim-ubuntu26.04"
+          ],
+          "digest": "sha256:363f8891cdb572de5ef8a1ce2516b665ca1be596b3f9a1b1ce7f71b0f1474be3",
+          "size": {
+            "linux/amd64": 59010248,
+            "linux/arm64": 58359637
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "alpine",
+          "version": "5.0.1",
+          "tags": [
+            "slim-alpine",
+            "5.0.1-slim-alpine",
+            "5.0-slim-alpine",
+            "5-slim-alpine",
+            "5.0.1-slim-alpine3.24"
+          ],
+          "digest": "sha256:a85849845504fbb9b0f3e8e2714f8de4f94ffe8b159476a69379a0610a16ad08",
+          "size": {
+            "linux/amd64": 16786901,
+            "linux/arm64": 17125249
           }
         }
       ]
@@ -5834,7 +5964,7 @@
       "homepage": "https://github.com/linebender/resvg",
       "repository": "https://github.com/randomcontainers/resvg",
       "license": "MIT AND BSD-2-Clause AND BSD-3-Clause AND Zlib AND Unicode-3.0 AND Apache-2.0 WITH LLVM-exception",
-      "version": "0.50.0",
+      "version": "0.51.0",
       "versioning": "semver",
       "examples": [
         {
@@ -5862,27 +5992,27 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-03T20:06:04Z",
+      "updated": "2026-12-09T01:34:14Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "0.50.0",
+          "version": "0.51.0",
           "tags": [
             "latest",
-            "0.50.0",
-            "0.50",
+            "0.51.0",
+            "0.51",
             "0",
             "ubuntu",
-            "0.50.0-ubuntu",
-            "0.50-ubuntu",
+            "0.51.0-ubuntu",
+            "0.51-ubuntu",
             "0-ubuntu",
-            "0.50.0-ubuntu26.04"
+            "0.51.0-ubuntu26.04"
           ],
-          "digest": "sha256:02c60a12bebb5e8ce4fbe8a9bdb22cfa68f6020458facc56fe09574a3a3db632",
+          "digest": "sha256:86dcd68d0706f2042be5e22243652204c6e2be35d561ed77f315a8d39edcbeb6",
           "size": {
-            "linux/amd64": 53732553,
-            "linux/arm64": 53059705
+            "linux/amd64": 53846213,
+            "linux/arm64": 53123341
           }
         },
         {
@@ -5905,22 +6035,22 @@
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "0.50.0",
+          "version": "0.51.0",
           "tags": [
             "slim",
-            "0.50.0-slim",
-            "0.50-slim",
+            "0.51.0-slim",
+            "0.51-slim",
             "0-slim",
             "slim-ubuntu",
-            "0.50.0-slim-ubuntu",
-            "0.50-slim-ubuntu",
+            "0.51.0-slim-ubuntu",
+            "0.51-slim-ubuntu",
             "0-slim-ubuntu",
-            "0.50.0-slim-ubuntu26.04"
+            "0.51.0-slim-ubuntu26.04"
           ],
-          "digest": "sha256:02c60a12bebb5e8ce4fbe8a9bdb22cfa68f6020458facc56fe09574a3a3db632",
+          "digest": "sha256:86dcd68d0706f2042be5e22243652204c6e2be35d561ed77f315a8d39edcbeb6",
           "size": {
-            "linux/amd64": 53732553,
-            "linux/arm64": 53059705
+            "linux/amd64": 53846213,
+            "linux/arm64": 53123341
           }
         },
         {
@@ -9079,40 +9209,40 @@
       "summary": "doctl with the OpenSSH client, which doctl compute ssh runs to log in to Droplets.",
       "repository": "https://github.com/randomcontainers/doctl-openssh-client",
       "license": "Apache-2.0 AND MIT AND BSD-3-Clause AND BSD-2-Clause AND MPL-2.0 AND ISC AND OFL-1.1 AND SSH-OpenSSH",
-      "version": "2.14.1",
+      "version": "2.15.0",
       "public": true,
-      "updated": "2026-12-05T01:55:48Z",
+      "updated": "2026-12-09T01:33:20Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "2.14.0",
+          "version": "2.14.1",
           "tags": [
             "latest",
-            "2.14.0",
+            "2.14.1",
             "ubuntu",
-            "2.14.0-ubuntu",
-            "2.14.0-ubuntu26.04"
+            "2.14.1-ubuntu",
+            "2.14.1-ubuntu26.04"
           ],
-          "digest": "sha256:00eff9da4f6c3e14aa126e981f4fe14bceb010f1b01eb3cc239e591119a1911c",
+          "digest": "sha256:d31f54e2116a48bad7073f6f41dc99be6397d4ec63ce068ab75e1e69d95d3f9a",
           "size": {
-            "linux/amd64": 63116468,
-            "linux/arm64": 61079006
+            "linux/amd64": 63118790,
+            "linux/arm64": 61081855
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "2.14.0",
+          "version": "2.14.1",
           "tags": [
             "alpine",
-            "2.14.0-alpine",
-            "2.14.0-alpine3.24"
+            "2.14.1-alpine",
+            "2.14.1-alpine3.24"
           ],
-          "digest": "sha256:0e0418436df2aac99073e011168cf848e53b3cff5f9e11033dc5e5030ca3e3ef",
+          "digest": "sha256:8ecc8576ae3dd6cf1fcb49db37288c7182e3e28f4edc8700103043a0502db035",
           "size": {
-            "linux/amd64": 20961566,
-            "linux/arm64": 19937946
+            "linux/amd64": 20963837,
+            "linux/arm64": 19940788
           }
         }
       ]
@@ -9371,6 +9501,25 @@
           }
         }
       ]
+    },
+    {
+      "name": "imessage-exporter-imagemagick-ffmpeg",
+      "kind": "combo",
+      "owner": "imessage-exporter",
+      "members": [
+        "imessage-exporter",
+        "imagemagick",
+        "ffmpeg"
+      ],
+      "base": "imagemagick",
+      "title": "iMessage Exporter + ImageMagick + FFmpeg",
+      "summary": "imessage-exporter with ImageMagick and FFmpeg, which --copy-method full uses to convert HEIC photos to JPEG and CAF voice messages and MOV videos to MP4.",
+      "repository": "https://github.com/randomcontainers/imessage-exporter-imagemagick-ffmpeg",
+      "license": "GPL-3.0-or-later AND MIT AND Apache-2.0 AND Zlib AND blessing AND Unicode-3.0 AND Apache-2.0 WITH LLVM-exception AND ImageMagick AND LGPL-3.0-or-later AND MPL-2.0 AND BSD-3-Clause AND Unlicense",
+      "version": "5.0.1",
+      "public": false,
+      "updated": null,
+      "variants": []
     },
     {
       "name": "jpegoptim-imagemagick",
