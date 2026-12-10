@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-09T12:58:11Z",
+  "generated": "2026-12-09T13:33:13Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -6707,7 +6707,7 @@
       "combos": [],
       "public": true,
       "default_ready": true,
-      "stale": false,
+      "stale": true,
       "updated": "2026-12-09T12:54:31Z",
       "variants": [
         {
@@ -9211,23 +9211,23 @@
       "license": "Apache-2.0 AND MIT AND BSD-3-Clause AND BSD-2-Clause AND MPL-2.0 AND ISC AND OFL-1.1 AND SSH-OpenSSH",
       "version": "2.15.1",
       "public": true,
-      "updated": "2026-12-09T12:46:42Z",
+      "updated": "2026-12-09T13:33:13Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "2.15.0",
+          "version": "2.15.1",
           "tags": [
             "latest",
-            "2.15.0",
+            "2.15.1",
             "ubuntu",
-            "2.15.0-ubuntu",
-            "2.15.0-ubuntu26.04"
+            "2.15.1-ubuntu",
+            "2.15.1-ubuntu26.04"
           ],
-          "digest": "sha256:a18112dbced0c2eba1947472f55792dcc6ff9a26f5637001e0206b4f5a8a917a",
+          "digest": "sha256:2955f1aa125d62eb1e8753387e2d2d2da72a0f0751762c226f629970f6850cb9",
           "size": {
-            "linux/amd64": 63147450,
-            "linux/arm64": 61110835
+            "linux/amd64": 63167555,
+            "linux/arm64": 61126864
           }
         },
         {
@@ -9239,10 +9239,10 @@
             "2.15.1-alpine",
             "2.15.1-alpine3.24"
           ],
-          "digest": "sha256:b7c5fbeab67ff7099a7bff145762bc9a15463e12beba1c9a23e2e0237c38ca6c",
+          "digest": "sha256:b0f9639fcc373416b153f8aea22c148e28176445ce39221aa0a1dc6148237225",
           "size": {
-            "linux/amd64": 21012752,
-            "linux/arm64": 19985916
+            "linux/amd64": 21012781,
+            "linux/arm64": 19985899
           }
         }
       ]
