@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-11T00:23:36Z",
+  "generated": "2026-12-11T00:39:54Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -1828,7 +1828,7 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-03T20:04:17Z",
+      "updated": "2026-12-11T00:35:46Z",
       "variants": [
         {
           "flavour": "default",
@@ -1862,10 +1862,10 @@
             "1-alpine",
             "1.5.6-alpine3.24"
           ],
-          "digest": "sha256:98e606a57cd63b69161a2db6cafbec7480aaad2d9325b363cf37816386590c18",
+          "digest": "sha256:41987c695fb7bf63a1dc078176f4aaad17aa7753f7ea573841d24804da8ae3c5",
           "size": {
-            "linux/amd64": 28511554,
-            "linux/arm64": 27113584
+            "linux/amd64": 28511547,
+            "linux/arm64": 27113604
           }
         },
         {
@@ -1900,10 +1900,10 @@
             "1-slim-alpine",
             "1.5.6-slim-alpine3.24"
           ],
-          "digest": "sha256:98e606a57cd63b69161a2db6cafbec7480aaad2d9325b363cf37816386590c18",
+          "digest": "sha256:41987c695fb7bf63a1dc078176f4aaad17aa7753f7ea573841d24804da8ae3c5",
           "size": {
-            "linux/amd64": 28511554,
-            "linux/arm64": 27113584
+            "linux/amd64": 28511547,
+            "linux/arm64": 27113604
           }
         }
       ]
@@ -1945,7 +1945,7 @@
         ],
         "base": "imagemagick",
         "summary": "ExifTool with ImageMagick, for converting and resizing images and then copying, fixing or removing their metadata.",
-        "license": "(((Artistic-1.0-Perl OR GPL-1.0-or-later) AND GPL-2.0-or-later AND CC-BY-4.0) AND ImageMagick AND LGPL-3.0-or-later)"
+        "license": "(((Artistic-1.0-Perl OR GPL-1.0-or-later) AND GPL-2.0-or-later AND CC-BY-4.0) AND ImageMagick AND LGPL-3.0-or-later AND BSD-3-Clause)"
       },
       "combos": [
         "exiftool-imagemagick"
@@ -3084,7 +3084,7 @@
       "summary": "Converts and edits images, with JPEG, PNG, TIFF, WebP, HEIC, AVIF, JPEG XL, JPEG 2000 and camera raw support.",
       "homepage": "https://imagemagick.org/",
       "repository": "https://github.com/randomcontainers/imagemagick",
-      "license": "ImageMagick AND LGPL-3.0-or-later",
+      "license": "ImageMagick AND LGPL-3.0-or-later AND BSD-3-Clause",
       "version": "7.1.2-37",
       "versioning": "loose",
       "examples": [
@@ -3114,7 +3114,7 @@
         ],
         "base": "ghostscript",
         "summary": "ImageMagick with Ghostscript, for reading and writing PDF, PostScript and EPS files.",
-        "license": "ImageMagick AND LGPL-3.0-or-later AND AGPL-3.0-or-later AND Apache-2.0 AND BSD-3-Clause AND FTL AND ISC AND MIT AND Zlib"
+        "license": "ImageMagick AND LGPL-3.0-or-later AND BSD-3-Clause AND AGPL-3.0-or-later AND Apache-2.0 AND FTL AND ISC AND MIT AND Zlib"
       },
       "combos": [
         "imagemagick-ghostscript"
@@ -3122,7 +3122,7 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-10T18:18:26Z",
+      "updated": "2026-12-11T00:32:09Z",
       "variants": [
         {
           "flavour": "default",
@@ -3141,10 +3141,10 @@
             "7-ubuntu",
             "7.1.2-37-ubuntu26.04"
           ],
-          "digest": "sha256:617bc7fbf195bb26e997fd6b6ad5acc077f11b84b4be4a51063e91bd88342e8f",
+          "digest": "sha256:52155b3ed4f53b21e911aa3163465a40bc883b0505ccefdfc4a4c940124e6563",
           "size": {
-            "linux/amd64": 77365526,
-            "linux/arm64": 74996565
+            "linux/amd64": 77581673,
+            "linux/arm64": 76112024
           }
         },
         {
@@ -3159,10 +3159,10 @@
             "7-alpine",
             "7.1.2-37-alpine3.24"
           ],
-          "digest": "sha256:1c7c4605251070f3c47cf30a94e86812fef3d9657162ffdf432ccfd663dec6ab",
+          "digest": "sha256:1703fe615e9b40f233b355510ee21450f935899e837b913896be6ebcd8ed24f9",
           "size": {
-            "linux/amd64": 38778570,
-            "linux/arm64": 38432956
+            "linux/amd64": 39415213,
+            "linux/arm64": 39802165
           }
         },
         {
@@ -3182,10 +3182,10 @@
             "7-slim-ubuntu",
             "7.1.2-37-slim-ubuntu26.04"
           ],
-          "digest": "sha256:b168705f96a863aff2ceb5eb10d38b15ac1455c01cf0d16ad704c2433fc35260",
+          "digest": "sha256:301c8f414dfb3d666e863612d742929cd4766657e36eeff508cf802a28e2829a",
           "size": {
-            "linux/amd64": 64232803,
-            "linux/arm64": 61957372
+            "linux/amd64": 64824088,
+            "linux/arm64": 63432321
           }
         },
         {
@@ -3200,10 +3200,10 @@
             "7-slim-alpine",
             "7.1.2-37-slim-alpine3.24"
           ],
-          "digest": "sha256:1812b7dab1fc7bfd7612b313328844cfd7d34b9e49eff07c218559c9efe1ee68",
+          "digest": "sha256:004d889f1aeb471c3317134e30789b82d3b77b788848ccc4308be17ee8dc55de",
           "size": {
-            "linux/amd64": 26038174,
-            "linux/arm64": 25782800
+            "linux/amd64": 26673957,
+            "linux/arm64": 27146434
           }
         }
       ]
@@ -3250,7 +3250,7 @@
         ],
         "base": "imagemagick",
         "summary": "imessage-exporter with ImageMagick and FFmpeg, which --copy-method full uses to convert HEIC photos to JPEG and CAF voice messages and MOV videos to MP4.",
-        "license": "GPL-3.0-or-later AND MIT AND Apache-2.0 AND Zlib AND blessing AND Unicode-3.0 AND Apache-2.0 WITH LLVM-exception AND ImageMagick AND LGPL-3.0-or-later AND MPL-2.0 AND BSD-3-Clause AND Unlicense"
+        "license": "GPL-3.0-or-later AND MIT AND Apache-2.0 AND Zlib AND blessing AND Unicode-3.0 AND Apache-2.0 WITH LLVM-exception AND ImageMagick AND LGPL-3.0-or-later AND BSD-3-Clause AND MPL-2.0 AND Unlicense"
       },
       "combos": [
         "imessage-exporter-imagemagick-ffmpeg"
@@ -3495,7 +3495,7 @@
         ],
         "base": "imagemagick",
         "summary": "jpegoptim with ImageMagick, for resizing, rotating or converting images before optimizing them.",
-        "license": "GPL-3.0-or-later AND ImageMagick AND LGPL-3.0-or-later"
+        "license": "GPL-3.0-or-later AND ImageMagick AND LGPL-3.0-or-later AND BSD-3-Clause"
       },
       "combos": [
         "jpegoptim-imagemagick"
@@ -4076,7 +4076,7 @@
       "summary": "Converts, resizes and processes images with the vips and vipsthumbnail tools, including HEIC, AVIF, JPEG XL, JPEG 2000, SVG and OpenEXR files.",
       "homepage": "https://www.libvips.org/",
       "repository": "https://github.com/randomcontainers/libvips",
-      "license": "LGPL-2.1-or-later AND MIT AND BSD-3-Clause-LBNL AND LicenseRef-Radiance-1.0 AND CC0-1.0 AND LicenseRef-Public-Domain AND LGPL-3.0-or-later AND GPL-2.0-or-later AND GPL-3.0-or-later",
+      "license": "LGPL-2.1-or-later AND MIT AND BSD-3-Clause-LBNL AND LicenseRef-Radiance-1.0 AND CC0-1.0 AND LicenseRef-Public-Domain AND LGPL-3.0-or-later AND BSD-3-Clause AND GPL-2.0-or-later AND GPL-3.0-or-later",
       "version": "8.19.0",
       "versioning": "semver",
       "examples": [
@@ -4104,7 +4104,7 @@
       "combos": [],
       "public": true,
       "default_ready": true,
-      "stale": true,
+      "stale": false,
       "updated": "2026-11-28T11:02:33Z",
       "variants": [
         {
@@ -6236,7 +6236,7 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-06T17:00:10Z",
+      "updated": "2026-12-11T00:34:21Z",
       "variants": [
         {
           "flavour": "default",
@@ -6253,10 +6253,10 @@
             "12-ubuntu",
             "12.4.3-ubuntu26.04"
           ],
-          "digest": "sha256:31ded15447eb9ad0d6324b8d22e66224f4bf00339718a4ef6e81d21e12bb01c0",
+          "digest": "sha256:b73ab548e33e56523c05ebd0b97b13032162241a9b325732cee299f1dabc4a33",
           "size": {
-            "linux/amd64": 65445374,
-            "linux/arm64": 64462515
+            "linux/amd64": 65447806,
+            "linux/arm64": 64474621
           }
         },
         {
@@ -6270,10 +6270,10 @@
             "12-alpine",
             "12.4.3-alpine3.24"
           ],
-          "digest": "sha256:51ddd2b188bcffc05209b7852776c9cf508aa86ec771b402f9dfac0cd479aee5",
+          "digest": "sha256:132c1f284d822481977c63cd7d2b1ba0f15b2aa0b4aa187d57b612e9b9295254",
           "size": {
-            "linux/amd64": 22006335,
-            "linux/arm64": 22079872
+            "linux/amd64": 22007478,
+            "linux/arm64": 22092937
           }
         },
         {
@@ -7446,7 +7446,7 @@
       "combos": [
         "sslscan-nmap"
       ],
-      "public": false,
+      "public": true,
       "default_ready": false,
       "stale": false,
       "updated": null,
@@ -8935,7 +8935,7 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-09T12:52:41Z",
+      "updated": "2026-12-11T00:34:30Z",
       "variants": [
         {
           "flavour": "default",
@@ -8952,10 +8952,10 @@
             "1-ubuntu",
             "1.9.6-ubuntu26.04"
           ],
-          "digest": "sha256:01b3476c544a690b31e13c5d7fc3daa409b49fa729625cc4d86081082a55d90d",
+          "digest": "sha256:a7656205a85751119d5c06dc5141fff95f7bf41f9f475f28490aed9c64cbf51c",
           "size": {
-            "linux/amd64": 100958265,
-            "linux/arm64": 95529339
+            "linux/amd64": 100958279,
+            "linux/arm64": 95529305
           }
         },
         {
@@ -8969,10 +8969,10 @@
             "1-alpine",
             "1.9.6-alpine3.24"
           ],
-          "digest": "sha256:986a1dccc6f333ab5a65554e17bb64a65d53372c22430a5c4e73418075f0cc5c",
+          "digest": "sha256:c82567d87168e9d6c1ed32d3c6e64a93e892e820d42ccefc011e8038a7aa8b4a",
           "size": {
-            "linux/amd64": 59866043,
-            "linux/arm64": 54421859
+            "linux/amd64": 59866029,
+            "linux/arm64": 54421864
           }
         },
         {
@@ -8990,10 +8990,10 @@
             "1-slim-ubuntu",
             "1.9.6-slim-ubuntu26.04"
           ],
-          "digest": "sha256:831a856074ee04d8c46d2260b4c732cd03164dbecce27d3f508ff453354cfc32",
+          "digest": "sha256:d208bab0de0f99d249ece96d55a73d6b5c1fc4801204b535d119f783c0b21031",
           "size": {
-            "linux/amd64": 56102136,
-            "linux/arm64": 51720845
+            "linux/amd64": 56102198,
+            "linux/arm64": 51720867
           }
         },
         {
@@ -9007,10 +9007,10 @@
             "1-slim-alpine",
             "1.9.6-slim-alpine3.24"
           ],
-          "digest": "sha256:45db89389a83eadef2d127937f2ec56b13469fd110cfcbb75e481a5782a16d9e",
+          "digest": "sha256:c732f8f18e6900610f0ed59d75e90616f32727a254c947f84c5f48d7edb4d4e4",
           "size": {
-            "linux/amd64": 15020870,
-            "linux/arm64": 11625849
+            "linux/amd64": 15020873,
+            "linux/arm64": 11625865
           }
         }
       ]
@@ -9834,7 +9834,7 @@
       "title": "ExifTool + ImageMagick",
       "summary": "ExifTool with ImageMagick, for converting and resizing images and then copying, fixing or removing their metadata.",
       "repository": "https://github.com/randomcontainers/exiftool-imagemagick",
-      "license": "(((Artistic-1.0-Perl OR GPL-1.0-or-later) AND GPL-2.0-or-later AND CC-BY-4.0) AND ImageMagick AND LGPL-3.0-or-later)",
+      "license": "(((Artistic-1.0-Perl OR GPL-1.0-or-later) AND GPL-2.0-or-later AND CC-BY-4.0) AND ImageMagick AND LGPL-3.0-or-later AND BSD-3-Clause)",
       "version": "13.67",
       "public": true,
       "updated": "2026-12-10T20:10:39Z",
@@ -9987,7 +9987,7 @@
       "title": "ImageMagick + Ghostscript",
       "summary": "ImageMagick with Ghostscript, for reading and writing PDF, PostScript and EPS files.",
       "repository": "https://github.com/randomcontainers/imagemagick-ghostscript",
-      "license": "ImageMagick AND LGPL-3.0-or-later AND AGPL-3.0-or-later AND Apache-2.0 AND BSD-3-Clause AND FTL AND ISC AND MIT AND Zlib",
+      "license": "ImageMagick AND LGPL-3.0-or-later AND BSD-3-Clause AND AGPL-3.0-or-later AND Apache-2.0 AND FTL AND ISC AND MIT AND Zlib",
       "version": "7.1.2-37",
       "public": true,
       "updated": "2026-12-10T20:10:30Z",
@@ -10039,7 +10039,7 @@
       "title": "iMessage Exporter + ImageMagick + FFmpeg",
       "summary": "imessage-exporter with ImageMagick and FFmpeg, which --copy-method full uses to convert HEIC photos to JPEG and CAF voice messages and MOV videos to MP4.",
       "repository": "https://github.com/randomcontainers/imessage-exporter-imagemagick-ffmpeg",
-      "license": "GPL-3.0-or-later AND MIT AND Apache-2.0 AND Zlib AND blessing AND Unicode-3.0 AND Apache-2.0 WITH LLVM-exception AND ImageMagick AND LGPL-3.0-or-later AND MPL-2.0 AND BSD-3-Clause AND Unlicense",
+      "license": "GPL-3.0-or-later AND MIT AND Apache-2.0 AND Zlib AND blessing AND Unicode-3.0 AND Apache-2.0 WITH LLVM-exception AND ImageMagick AND LGPL-3.0-or-later AND BSD-3-Clause AND MPL-2.0 AND Unlicense",
       "version": "5.0.1",
       "public": true,
       "updated": "2026-12-10T20:15:35Z",
@@ -10090,7 +10090,7 @@
       "title": "jpegoptim + ImageMagick",
       "summary": "jpegoptim with ImageMagick, for resizing, rotating or converting images before optimizing them.",
       "repository": "https://github.com/randomcontainers/jpegoptim-imagemagick",
-      "license": "GPL-3.0-or-later AND ImageMagick AND LGPL-3.0-or-later",
+      "license": "GPL-3.0-or-later AND ImageMagick AND LGPL-3.0-or-later AND BSD-3-Clause",
       "version": "1.5.7",
       "public": true,
       "updated": "2026-12-10T20:10:43Z",
@@ -10640,7 +10640,7 @@
       "license": "BSD-3-Clause AND Apache-2.0 AND MIT AND ISC-Veillard AND curl AND Zlib AND libpng-2.0 AND GPL-3.0-or-later AND MPL-2.0 AND Unlicense",
       "version": "3.9.3",
       "public": true,
-      "updated": "2026-12-09T12:55:36Z",
+      "updated": "2026-12-11T00:39:54Z",
       "variants": [
         {
           "flavour": "default",
@@ -10668,10 +10668,10 @@
             "3.9.3-alpine",
             "3.9.3-alpine3.24"
           ],
-          "digest": "sha256:fc2bad66e4831ca8f04e7c56fa3985119b45b5a831d29f11c87d2c965397f51b",
+          "digest": "sha256:c2365db349e78fbe0dd802c40670cec1a383597ba9a62d798b1e236c6ef3a94b",
           "size": {
-            "linux/amd64": 73186985,
-            "linux/arm64": 71088103
+            "linux/amd64": 73186982,
+            "linux/arm64": 71088123
           }
         }
       ]
