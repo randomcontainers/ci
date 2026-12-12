@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-11T13:34:18Z",
+  "generated": "2026-12-11T13:41:27Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -672,10 +672,10 @@
             "2-ubuntu",
             "2.5.5-ubuntu26.04"
           ],
-          "digest": "sha256:f492cc3b614db3275df0acbe3d164eaeadfce4241d669a57644a760c324a793a",
+          "digest": "sha256:0b2ab71b13f66f215127ce15999f389b5b0092d8d8e57f91e081a272ba3c711e",
           "size": {
-            "linux/amd64": 89464467,
-            "linux/arm64": 86245072
+            "linux/amd64": 89464469,
+            "linux/arm64": 86245023
           }
         },
         {
@@ -3134,7 +3134,7 @@
       "combos": [],
       "public": true,
       "default_ready": true,
-      "stale": false,
+      "stale": true,
       "updated": "2026-12-11T00:35:49Z",
       "variants": [
         {
@@ -5324,7 +5324,7 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-11T00:34:46Z",
+      "updated": "2026-12-11T13:23:55Z",
       "variants": [
         {
           "flavour": "default",
@@ -5339,10 +5339,10 @@
             "104-ubuntu",
             "104.0-ubuntu26.04"
           ],
-          "digest": "sha256:c1c6bd9d33ffe2fc2ee4a8828200c7cafc177335d9f9daab0a1da61ec223e2dc",
+          "digest": "sha256:4a8aac30cadf0ad78062513943088d185c38d88464666ad0a0d3fa586d6f9aa8",
           "size": {
-            "linux/amd64": 126249239,
-            "linux/arm64": 123444072
+            "linux/amd64": 126249414,
+            "linux/arm64": 123444069
           }
         },
         {
@@ -5355,10 +5355,10 @@
             "104-alpine",
             "104.0-alpine3.24"
           ],
-          "digest": "sha256:10bb093891349f42a3a30e28b25ca7e5cfba3d532f3e9261facc740bd1bbe316",
+          "digest": "sha256:ecf88c7bfdc9e263935b8c09c1a042d8000ad325f5ea09d68c48ceea6d388a8c",
           "size": {
-            "linux/amd64": 75574078,
-            "linux/arm64": 72823740
+            "linux/amd64": 75574080,
+            "linux/arm64": 72823771
           }
         },
         {
@@ -5374,10 +5374,10 @@
             "104-slim-ubuntu",
             "104.0-slim-ubuntu26.04"
           ],
-          "digest": "sha256:80c1b631547cfc2a5c63bbe0ab926fe7a6df392e69da327e8b76e16627aeedd7",
+          "digest": "sha256:a64e95cf16a316a5c8e86006c6f7a7182ad39f7e9b2b7659a32b591a0951f0c8",
           "size": {
-            "linux/amd64": 77987285,
-            "linux/arm64": 76557646
+            "linux/amd64": 77985937,
+            "linux/arm64": 76556086
           }
         },
         {
@@ -5390,10 +5390,10 @@
             "104-slim-alpine",
             "104.0-slim-alpine3.24"
           ],
-          "digest": "sha256:2614441fcf06dcbe25b9c58811afdd70ee4e36eab6f8e3d294863c5115407f87",
+          "digest": "sha256:a5828f3ad53196cbf760472729cb9361bc8e8f9fc51b713f338315bb2108b4ce",
           "size": {
-            "linux/amd64": 29430531,
-            "linux/arm64": 28985901
+            "linux/amd64": 29432027,
+            "linux/arm64": 28990309
           }
         }
       ]
@@ -10371,9 +10371,42 @@
       "repository": "https://github.com/randomcontainers/bowtie2-samtools",
       "license": "GPL-3.0-or-later AND GPL-3.0-or-later WITH GCC-exception-3.1 AND BSD-2-Clause AND Apache-2.0 AND MIT AND CC0-1.0 AND LicenseRef-qsufsort AND BSD-3-Clause AND LicenseRef-Public-Domain",
       "version": "2.5.5",
-      "public": false,
-      "updated": null,
-      "variants": []
+      "public": true,
+      "updated": "2026-12-11T13:40:59Z",
+      "variants": [
+        {
+          "flavour": "default",
+          "distro": "ubuntu",
+          "version": "2.5.5",
+          "tags": [
+            "latest",
+            "2.5.5",
+            "ubuntu",
+            "2.5.5-ubuntu",
+            "2.5.5-ubuntu26.04"
+          ],
+          "digest": "sha256:56440cc468292949314cfbd664699a665090428c9fa32ecd003100736cf14ef4",
+          "size": {
+            "linux/amd64": 89464687,
+            "linux/arm64": 86245186
+          }
+        },
+        {
+          "flavour": "default",
+          "distro": "alpine",
+          "version": "2.5.5",
+          "tags": [
+            "alpine",
+            "2.5.5-alpine",
+            "2.5.5-alpine3.24"
+          ],
+          "digest": "sha256:47bddb14139d1e84d25884ab6c9f121ba06a543aa68f09cb05792bee3dfa4093",
+          "size": {
+            "linux/amd64": 41741781,
+            "linux/arm64": 39657821
+          }
+        }
+      ]
     },
     {
       "name": "check-jsonschema-yamllint",
@@ -10440,9 +10473,42 @@
       "repository": "https://github.com/randomcontainers/copier-openssh-client",
       "license": "MIT AND BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MPL-2.0 AND ISC AND PSF-2.0 AND GPL-3.0-or-later AND HPND-Markus-Kuhn AND Unicode-3.0 AND Zlib AND Apache-2.0 WITH LLVM-exception AND GPL-3.0-or-later WITH GCC-exception-3.1 AND SSH-OpenSSH",
       "version": "9.19.1",
-      "public": false,
-      "updated": null,
-      "variants": []
+      "public": true,
+      "updated": "2026-12-11T13:41:01Z",
+      "variants": [
+        {
+          "flavour": "default",
+          "distro": "ubuntu",
+          "version": "9.19.1",
+          "tags": [
+            "latest",
+            "9.19.1",
+            "ubuntu",
+            "9.19.1-ubuntu",
+            "9.19.1-ubuntu26.04"
+          ],
+          "digest": "sha256:92c2b3a719198b492816f652c415f8a3fa9c29d28c2d092278685c618065dd3d",
+          "size": {
+            "linux/amd64": 108397700,
+            "linux/arm64": 107085649
+          }
+        },
+        {
+          "flavour": "default",
+          "distro": "alpine",
+          "version": "9.19.1",
+          "tags": [
+            "alpine",
+            "9.19.1-alpine",
+            "9.19.1-alpine3.24"
+          ],
+          "digest": "sha256:be637ab61aaa581baf463ef96453131fdd19aa0080cff0b56f6e12115f416a5c",
+          "size": {
+            "linux/amd64": 45820673,
+            "linux/arm64": 45822256
+          }
+        }
+      ]
     },
     {
       "name": "doctl-openssh-client",
@@ -11684,9 +11750,42 @@
       "repository": "https://github.com/randomcontainers/tcpreplay-tcpdump",
       "license": "GPL-3.0-only AND GPL-3.0-or-later AND LGPL-2.1-or-later AND BSD-2-Clause AND BSD-3-Clause AND BSD-4-Clause-UC AND LicenseRef-Public-Domain AND BSD-4-Clause AND ISC AND NTP",
       "version": "4.6.4",
-      "public": false,
-      "updated": null,
-      "variants": []
+      "public": true,
+      "updated": "2026-12-11T13:41:27Z",
+      "variants": [
+        {
+          "flavour": "default",
+          "distro": "ubuntu",
+          "version": "4.6.4",
+          "tags": [
+            "latest",
+            "4.6.4",
+            "ubuntu",
+            "4.6.4-ubuntu",
+            "4.6.4-ubuntu26.04"
+          ],
+          "digest": "sha256:3777e1a2fb50cd67e1d9823ce0a0128f8a2049d867250027f8b01f1efb43cd1d",
+          "size": {
+            "linux/amd64": 48733543,
+            "linux/arm64": 48027952
+          }
+        },
+        {
+          "flavour": "default",
+          "distro": "alpine",
+          "version": "4.6.4",
+          "tags": [
+            "alpine",
+            "4.6.4-alpine",
+            "4.6.4-alpine3.24"
+          ],
+          "digest": "sha256:6ab239842e1243a38a3ead85d7d2cfda879d17b6a377a160f54d6555d49059d6",
+          "size": {
+            "linux/amd64": 5792650,
+            "linux/arm64": 6110698
+          }
+        }
+      ]
     },
     {
       "name": "terragrunt-opentofu-openssh-client",
