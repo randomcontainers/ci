@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-16T22:31:12Z",
+  "generated": "2026-12-17T02:49:17Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -4331,7 +4331,7 @@
       "homepage": "https://gitlab.gnome.org/GNOME/librsvg",
       "repository": "https://github.com/randomcontainers/librsvg",
       "license": "LGPL-2.1-or-later AND MPL-2.0 AND MIT AND Apache-2.0 AND BSD-3-Clause AND ISC AND Unicode-3.0 AND Zlib AND Apache-2.0 WITH LLVM-exception",
-      "version": "2.63.4",
+      "version": "2.63.5",
       "versioning": "semver",
       "examples": [
         {
@@ -4359,82 +4359,82 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-11T00:37:17Z",
+      "updated": "2026-12-17T02:49:17Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "2.63.4",
+          "version": "2.63.5",
           "tags": [
             "latest",
-            "2.63.4",
+            "2.63.5",
             "2.63",
             "2",
             "ubuntu",
-            "2.63.4-ubuntu",
+            "2.63.5-ubuntu",
             "2.63-ubuntu",
             "2-ubuntu",
-            "2.63.4-ubuntu26.04"
+            "2.63.5-ubuntu26.04"
           ],
-          "digest": "sha256:e78ab00f4228ec52ae18bdbd46ef1e3e3211da2500f6028d7b231552373b9523",
+          "digest": "sha256:d8b9504e7615e76ecd4c00d832bdb5da61c03e87788b96479b4895b400bddeda",
           "size": {
-            "linux/amd64": 77872687,
-            "linux/arm64": 76613394
+            "linux/amd64": 79209161,
+            "linux/arm64": 77960170
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "2.63.4",
+          "version": "2.63.5",
           "tags": [
             "alpine",
-            "2.63.4-alpine",
+            "2.63.5-alpine",
             "2.63-alpine",
             "2-alpine",
-            "2.63.4-alpine3.24"
+            "2.63.5-alpine3.24"
           ],
-          "digest": "sha256:b1f17b25581d20b2872a4ce5fba4219703a7018e5300ccc06c9aa14ca0b21caa",
+          "digest": "sha256:56303112757e009719c543ef2f06cbf2e28c6bce191dc74a706ffe43a3c8d457",
           "size": {
-            "linux/amd64": 40566164,
-            "linux/arm64": 40332021
+            "linux/amd64": 40734575,
+            "linux/arm64": 40607026
           }
         },
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "2.63.4",
+          "version": "2.63.5",
           "tags": [
             "slim",
-            "2.63.4-slim",
+            "2.63.5-slim",
             "2.63-slim",
             "2-slim",
             "slim-ubuntu",
-            "2.63.4-slim-ubuntu",
+            "2.63.5-slim-ubuntu",
             "2.63-slim-ubuntu",
             "2-slim-ubuntu",
-            "2.63.4-slim-ubuntu26.04"
+            "2.63.5-slim-ubuntu26.04"
           ],
-          "digest": "sha256:e78ab00f4228ec52ae18bdbd46ef1e3e3211da2500f6028d7b231552373b9523",
+          "digest": "sha256:d8b9504e7615e76ecd4c00d832bdb5da61c03e87788b96479b4895b400bddeda",
           "size": {
-            "linux/amd64": 77872687,
-            "linux/arm64": 76613394
+            "linux/amd64": 79209161,
+            "linux/arm64": 77960170
           }
         },
         {
           "flavour": "slim",
           "distro": "alpine",
-          "version": "2.63.4",
+          "version": "2.63.5",
           "tags": [
             "slim-alpine",
-            "2.63.4-slim-alpine",
+            "2.63.5-slim-alpine",
             "2.63-slim-alpine",
             "2-slim-alpine",
-            "2.63.4-slim-alpine3.24"
+            "2.63.5-slim-alpine3.24"
           ],
-          "digest": "sha256:b1f17b25581d20b2872a4ce5fba4219703a7018e5300ccc06c9aa14ca0b21caa",
+          "digest": "sha256:56303112757e009719c543ef2f06cbf2e28c6bce191dc74a706ffe43a3c8d457",
           "size": {
-            "linux/amd64": 40566164,
-            "linux/arm64": 40332021
+            "linux/amd64": 40734575,
+            "linux/arm64": 40607026
           }
         }
       ]
@@ -9253,7 +9253,7 @@
       "combos": [],
       "public": true,
       "default_ready": true,
-      "stale": false,
+      "stale": true,
       "updated": "2026-12-03T19:59:43Z",
       "variants": [
         {
