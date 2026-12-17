@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-17T09:03:14Z",
+  "generated": "2026-12-17T20:08:33Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -865,7 +865,7 @@
       "homepage": "https://clang.llvm.org/docs/ClangFormat.html",
       "repository": "https://github.com/randomcontainers/clang-format",
       "license": "Apache-2.0 WITH LLVM-exception AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT AND MPL-2.0 AND PSF-2.0 AND Unicode-DFS-2015 AND Unicode-DFS-2016 AND GPL-3.0-or-later WITH GCC-exception-3.1",
-      "version": "23.1.5",
+      "version": "23.1.8",
       "versioning": "semver",
       "examples": [
         {
@@ -897,82 +897,82 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-11T00:34:44Z",
+      "updated": "2026-12-17T20:08:33Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "23.1.5",
+          "version": "23.1.8",
           "tags": [
             "latest",
-            "23.1.5",
+            "23.1.8",
             "23.1",
             "23",
             "ubuntu",
-            "23.1.5-ubuntu",
+            "23.1.8-ubuntu",
             "23.1-ubuntu",
             "23-ubuntu",
-            "23.1.5-ubuntu26.04"
+            "23.1.8-ubuntu26.04"
           ],
-          "digest": "sha256:e3d30180e4e4c36c428ff22ea450daa5e9e1e1a2211ea9ab5949e6d682e01a27",
+          "digest": "sha256:015e3ea099a9dd8a8e0ba4b931c05229ceea238c850d5f6f334ed607fa33dc63",
           "size": {
-            "linux/amd64": 95819427,
-            "linux/arm64": 94604372
+            "linux/amd64": 95826151,
+            "linux/arm64": 94604639
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "23.1.5",
+          "version": "23.1.8",
           "tags": [
             "alpine",
-            "23.1.5-alpine",
+            "23.1.8-alpine",
             "23.1-alpine",
             "23-alpine",
-            "23.1.5-alpine3.24"
+            "23.1.8-alpine3.24"
           ],
-          "digest": "sha256:a3ad4b3bef9fd34ba6ff1ef312709b2a7c43bda6ac3902b6641061f7ef488437",
+          "digest": "sha256:df26b01dd6b8e1854779dad8ed8951c6fda608da3ef5ca06271d41ba714308a7",
           "size": {
-            "linux/amd64": 34020209,
-            "linux/arm64": 34202910
+            "linux/amd64": 34019810,
+            "linux/arm64": 34203684
           }
         },
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "23.1.5",
+          "version": "23.1.8",
           "tags": [
             "slim",
-            "23.1.5-slim",
+            "23.1.8-slim",
             "23.1-slim",
             "23-slim",
             "slim-ubuntu",
-            "23.1.5-slim-ubuntu",
+            "23.1.8-slim-ubuntu",
             "23.1-slim-ubuntu",
             "23-slim-ubuntu",
-            "23.1.5-slim-ubuntu26.04"
+            "23.1.8-slim-ubuntu26.04"
           ],
-          "digest": "sha256:e3d30180e4e4c36c428ff22ea450daa5e9e1e1a2211ea9ab5949e6d682e01a27",
+          "digest": "sha256:015e3ea099a9dd8a8e0ba4b931c05229ceea238c850d5f6f334ed607fa33dc63",
           "size": {
-            "linux/amd64": 95819427,
-            "linux/arm64": 94604372
+            "linux/amd64": 95826151,
+            "linux/arm64": 94604639
           }
         },
         {
           "flavour": "slim",
           "distro": "alpine",
-          "version": "23.1.5",
+          "version": "23.1.8",
           "tags": [
             "slim-alpine",
-            "23.1.5-slim-alpine",
+            "23.1.8-slim-alpine",
             "23.1-slim-alpine",
             "23-slim-alpine",
-            "23.1.5-slim-alpine3.24"
+            "23.1.8-slim-alpine3.24"
           ],
-          "digest": "sha256:a3ad4b3bef9fd34ba6ff1ef312709b2a7c43bda6ac3902b6641061f7ef488437",
+          "digest": "sha256:df26b01dd6b8e1854779dad8ed8951c6fda608da3ef5ca06271d41ba714308a7",
           "size": {
-            "linux/amd64": 34020209,
-            "linux/arm64": 34202910
+            "linux/amd64": 34019810,
+            "linux/arm64": 34203684
           }
         }
       ]
