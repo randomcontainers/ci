@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-18T20:05:35Z",
+  "generated": "2026-12-18T23:33:31Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -7898,7 +7898,7 @@
       "homepage": "https://github.com/rbsec/sslscan",
       "repository": "https://github.com/randomcontainers/sslscan",
       "license": "GPL-3.0-or-later WITH cryptsetup-OpenSSL-exception AND Apache-2.0",
-      "version": "2.2.4",
+      "version": "2.2.5",
       "versioning": "semver",
       "examples": [
         {
@@ -7935,82 +7935,82 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-18T20:03:32Z",
+      "updated": "2026-12-18T23:33:31Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "2.2.4",
+          "version": "2.2.5",
           "tags": [
             "latest",
-            "2.2.4",
+            "2.2.5",
             "2.2",
             "2",
             "ubuntu",
-            "2.2.4-ubuntu",
+            "2.2.5-ubuntu",
             "2.2-ubuntu",
             "2-ubuntu",
-            "2.2.4-ubuntu26.04"
+            "2.2.5-ubuntu26.04"
           ],
-          "digest": "sha256:0e7e3bed36b8162ad3b6a583954d159e3329ce7618c11f8df078b63a58f25714",
+          "digest": "sha256:12d7eb146c5b8a3ccb86c57d8e20bf638756d0d6c9389d6ffddbadf8a46f2703",
           "size": {
-            "linux/amd64": 54840263,
-            "linux/arm64": 54080462
+            "linux/amd64": 54841040,
+            "linux/arm64": 54081170
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "2.2.4",
+          "version": "2.2.5",
           "tags": [
             "alpine",
-            "2.2.4-alpine",
+            "2.2.5-alpine",
             "2.2-alpine",
             "2-alpine",
-            "2.2.4-alpine3.24"
+            "2.2.5-alpine3.24"
           ],
-          "digest": "sha256:f5ff8d05afe18670625d59d04b08c20ff7c8755b642e695907f15062494ebb20",
+          "digest": "sha256:0c49b3d0c55dec6c5a46bf6a4d64f14048a73e03e5c3cadae16af983907bf559",
           "size": {
-            "linux/amd64": 16203140,
-            "linux/arm64": 16699724
+            "linux/amd64": 16203886,
+            "linux/arm64": 16700448
           }
         },
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "2.2.4",
+          "version": "2.2.5",
           "tags": [
             "slim",
-            "2.2.4-slim",
+            "2.2.5-slim",
             "2.2-slim",
             "2-slim",
             "slim-ubuntu",
-            "2.2.4-slim-ubuntu",
+            "2.2.5-slim-ubuntu",
             "2.2-slim-ubuntu",
             "2-slim-ubuntu",
-            "2.2.4-slim-ubuntu26.04"
+            "2.2.5-slim-ubuntu26.04"
           ],
-          "digest": "sha256:668ef349ae281722c86116da69624c1280c3063886978f2e2d3ec2fd408441f9",
+          "digest": "sha256:1d8b37fb6c77fe951bf60a2da4f4b1cc68a02c4ef2942bb05019fd71fc078fe1",
           "size": {
-            "linux/amd64": 46696629,
-            "linux/arm64": 46014248
+            "linux/amd64": 46697510,
+            "linux/arm64": 46014977
           }
         },
         {
           "flavour": "slim",
           "distro": "alpine",
-          "version": "2.2.4",
+          "version": "2.2.5",
           "tags": [
             "slim-alpine",
-            "2.2.4-slim-alpine",
+            "2.2.5-slim-alpine",
             "2.2-slim-alpine",
             "2-slim-alpine",
-            "2.2.4-slim-alpine3.24"
+            "2.2.5-slim-alpine3.24"
           ],
-          "digest": "sha256:8d1bf0bae96dd79c5079d3eaf1f823cdc215e49a6722819707f4f36400619072",
+          "digest": "sha256:58f259e78c607c18c6bc964aa9931ddbc41a28e0854d4811363031fe01bb64da",
           "size": {
-            "linux/amd64": 7182423,
-            "linux/arm64": 7811512
+            "linux/amd64": 7183170,
+            "linux/arm64": 7812262
           }
         }
       ]
@@ -11647,7 +11647,7 @@
       "summary": "sslscan with Nmap, Ncat and Nping, for finding the TLS ports of a host and checking them with both sslscan and Nmap's TLS scripts.",
       "repository": "https://github.com/randomcontainers/sslscan-nmap",
       "license": "GPL-3.0-or-later WITH cryptsetup-OpenSSL-exception AND Apache-2.0 AND LicenseRef-NPSL-0.95 AND BSD-2-Clause AND BSD-2-Clause-Patent AND BSD-3-Clause AND MIT",
-      "version": "2.2.4",
+      "version": "2.2.5",
       "public": true,
       "updated": "2026-12-18T20:03:55Z",
       "variants": [
