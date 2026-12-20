@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-20T15:50:58Z",
+  "generated": "2026-12-20T19:42:04Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -6722,7 +6722,7 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-19T18:45:35Z",
+      "updated": "2026-12-20T19:41:02Z",
       "variants": [
         {
           "flavour": "default",
@@ -6739,10 +6739,10 @@
             "0-ubuntu",
             "0.51.0-ubuntu26.04"
           ],
-          "digest": "sha256:3e2d7976fe1657a7cda1d4b0d9dd52f3f83e29cde65a380f55aa3a3ed5fd21bd",
+          "digest": "sha256:4ad8686e9a43f3167932ca1f3d053f2e0fd0369b0768c71f76da1b832e75a37a",
           "size": {
-            "linux/amd64": 53846154,
-            "linux/arm64": 53123352
+            "linux/amd64": 53846029,
+            "linux/arm64": 53123339
           }
         },
         {
@@ -6777,10 +6777,10 @@
             "0-slim-ubuntu",
             "0.51.0-slim-ubuntu26.04"
           ],
-          "digest": "sha256:3e2d7976fe1657a7cda1d4b0d9dd52f3f83e29cde65a380f55aa3a3ed5fd21bd",
+          "digest": "sha256:4ad8686e9a43f3167932ca1f3d053f2e0fd0369b0768c71f76da1b832e75a37a",
           "size": {
-            "linux/amd64": 53846154,
-            "linux/arm64": 53123352
+            "linux/amd64": 53846029,
+            "linux/arm64": 53123339
           }
         },
         {
@@ -8511,7 +8511,7 @@
       "homepage": "https://tesseract-ocr.github.io/",
       "repository": "https://github.com/randomcontainers/tesseract",
       "license": "Apache-2.0",
-      "version": "5.5.5",
+      "version": "5.5.6",
       "versioning": "semver",
       "examples": [
         {
@@ -8548,82 +8548,82 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-20T15:49:53Z",
+      "updated": "2026-12-20T19:42:04Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "5.5.5",
+          "version": "5.5.6",
           "tags": [
             "latest",
-            "5.5.5",
+            "5.5.6",
             "5.5",
             "5",
             "ubuntu",
-            "5.5.5-ubuntu",
+            "5.5.6-ubuntu",
             "5.5-ubuntu",
             "5-ubuntu",
-            "5.5.5-ubuntu26.04"
+            "5.5.6-ubuntu26.04"
           ],
-          "digest": "sha256:3002d3c3517da42d13e127680502b3a445c5b41ed473ba7dc2c3ae09f8bfa2ab",
+          "digest": "sha256:03e4a712cdf93ce92969c54a3e86b4a1621bbc076291d2b2e6f0f837296e0747",
           "size": {
-            "linux/amd64": 83782552,
-            "linux/arm64": 82302714
+            "linux/amd64": 83340956,
+            "linux/arm64": 81865244
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "5.5.5",
+          "version": "5.5.6",
           "tags": [
             "alpine",
-            "5.5.5-alpine",
+            "5.5.6-alpine",
             "5.5-alpine",
             "5-alpine",
-            "5.5.5-alpine3.24"
+            "5.5.6-alpine3.24"
           ],
-          "digest": "sha256:99c876187cc3bd957dd6301af28f74f7906232ef4326ead3d079bb76a65e1987",
+          "digest": "sha256:3a74072d115bd4b50f41a5e83aedcca6245f7d065b840df1ead3f0a2e9c2f853",
           "size": {
-            "linux/amd64": 37585440,
-            "linux/arm64": 37370477
+            "linux/amd64": 37635174,
+            "linux/arm64": 37414153
           }
         },
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "5.5.5",
+          "version": "5.5.6",
           "tags": [
             "slim",
-            "5.5.5-slim",
+            "5.5.6-slim",
             "5.5-slim",
             "5-slim",
             "slim-ubuntu",
-            "5.5.5-slim-ubuntu",
+            "5.5.6-slim-ubuntu",
             "5.5-slim-ubuntu",
             "5-slim-ubuntu",
-            "5.5.5-slim-ubuntu26.04"
+            "5.5.6-slim-ubuntu26.04"
           ],
-          "digest": "sha256:80164b4c730f0546f65d821738761ac9cae6aeae26d542890149ce27382e36c5",
+          "digest": "sha256:ef5a40a2955cd81e4201502c7a8603d073236945d4f53361652380c8899bf48e",
           "size": {
-            "linux/amd64": 65436297,
-            "linux/arm64": 64288446
+            "linux/amd64": 65485549,
+            "linux/arm64": 64334315
           }
         },
         {
           "flavour": "slim",
           "distro": "alpine",
-          "version": "5.5.5",
+          "version": "5.5.6",
           "tags": [
             "slim-alpine",
-            "5.5.5-slim-alpine",
+            "5.5.6-slim-alpine",
             "5.5-slim-alpine",
             "5-slim-alpine",
-            "5.5.5-slim-alpine3.24"
+            "5.5.6-slim-alpine3.24"
           ],
-          "digest": "sha256:ce8b07546a24f7a2b53b9934ab72e201f4e60efbf0d625126ce776797aba712c",
+          "digest": "sha256:f2a1fe9b776fae271c5f3ba27ae15cd3d47bc3cbfe2b28ed1b09cd4bc7b3299f",
           "size": {
-            "linux/amd64": 18705509,
-            "linux/arm64": 18825499
+            "linux/amd64": 18755331,
+            "linux/arm64": 18869089
           }
         }
       ]
@@ -11852,7 +11852,7 @@
       "summary": "Tesseract with Poppler, for OCR of PDF files. pdftoppm renders the pages and Tesseract reads them.",
       "repository": "https://github.com/randomcontainers/tesseract-poppler",
       "license": "(Apache-2.0 AND ((GPL-2.0-only OR GPL-3.0-only) AND MIT))",
-      "version": "5.5.5",
+      "version": "5.5.6",
       "public": true,
       "updated": "2026-12-20T15:50:56Z",
       "variants": [
