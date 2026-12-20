@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-19T18:46:34Z",
+  "generated": "2026-12-19T21:48:58Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -3716,7 +3716,7 @@
       "homepage": "https://software.es.net/iperf/",
       "repository": "https://github.com/randomcontainers/iperf3",
       "license": "BSD-3-Clause-LBNL AND BSD-2-Clause AND BSD-3-Clause AND MIT AND NCSA",
-      "version": "3.22.1",
+      "version": "3.22.2",
       "versioning": "semver",
       "examples": [
         {
@@ -3748,82 +3748,82 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-17T23:32:24Z",
+      "updated": "2026-12-19T21:48:58Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "3.22.1",
+          "version": "3.22.2",
           "tags": [
             "latest",
-            "3.22.1",
+            "3.22.2",
             "3.22",
             "3",
             "ubuntu",
-            "3.22.1-ubuntu",
+            "3.22.2-ubuntu",
             "3.22-ubuntu",
             "3-ubuntu",
-            "3.22.1-ubuntu26.04"
+            "3.22.2-ubuntu26.04"
           ],
-          "digest": "sha256:ca96cac837e0c7deb8f3ed031098697545b40b56c590f30a8a0ab673504ed4c3",
+          "digest": "sha256:439ef73f91348ae7c5a23ce22ce4f8f8b441127d8ce9ab6074a943cfc513de4a",
           "size": {
-            "linux/amd64": 46711228,
-            "linux/arm64": 46028989
+            "linux/amd64": 46711287,
+            "linux/arm64": 46028977
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "3.22.1",
+          "version": "3.22.2",
           "tags": [
             "alpine",
-            "3.22.1-alpine",
+            "3.22.2-alpine",
             "3.22-alpine",
             "3-alpine",
-            "3.22.1-alpine3.24"
+            "3.22.2-alpine3.24"
           ],
-          "digest": "sha256:0657fa1a59877419ff9bea511144fbcb38731c70f3084012545a95a7ff6cd519",
+          "digest": "sha256:89aa2307186c473289a54af9f38f762a82a97fa87ba2736bfc8465e0280b4666",
           "size": {
-            "linux/amd64": 4368224,
-            "linux/arm64": 4705132
+            "linux/amd64": 4368311,
+            "linux/arm64": 4705166
           }
         },
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "3.22.1",
+          "version": "3.22.2",
           "tags": [
             "slim",
-            "3.22.1-slim",
+            "3.22.2-slim",
             "3.22-slim",
             "3-slim",
             "slim-ubuntu",
-            "3.22.1-slim-ubuntu",
+            "3.22.2-slim-ubuntu",
             "3.22-slim-ubuntu",
             "3-slim-ubuntu",
-            "3.22.1-slim-ubuntu26.04"
+            "3.22.2-slim-ubuntu26.04"
           ],
-          "digest": "sha256:ca96cac837e0c7deb8f3ed031098697545b40b56c590f30a8a0ab673504ed4c3",
+          "digest": "sha256:439ef73f91348ae7c5a23ce22ce4f8f8b441127d8ce9ab6074a943cfc513de4a",
           "size": {
-            "linux/amd64": 46711228,
-            "linux/arm64": 46028989
+            "linux/amd64": 46711287,
+            "linux/arm64": 46028977
           }
         },
         {
           "flavour": "slim",
           "distro": "alpine",
-          "version": "3.22.1",
+          "version": "3.22.2",
           "tags": [
             "slim-alpine",
-            "3.22.1-slim-alpine",
+            "3.22.2-slim-alpine",
             "3.22-slim-alpine",
             "3-slim-alpine",
-            "3.22.1-slim-alpine3.24"
+            "3.22.2-slim-alpine3.24"
           ],
-          "digest": "sha256:0657fa1a59877419ff9bea511144fbcb38731c70f3084012545a95a7ff6cd519",
+          "digest": "sha256:89aa2307186c473289a54af9f38f762a82a97fa87ba2736bfc8465e0280b4666",
           "size": {
-            "linux/amd64": 4368224,
-            "linux/arm64": 4705132
+            "linux/amd64": 4368311,
+            "linux/arm64": 4705166
           }
         }
       ]
