@@ -173,7 +173,7 @@ jobs:
     # when every platform of it was pushed.
     if: ${{ !cancelled() && needs.plan.outputs.publish == 'true' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     permissions:
       contents: read # read the head of main
       packages: write # create the index and tags
@@ -231,14 +231,16 @@ jobs:
           IMAGE: ${{ steps.decide.outputs.image }}
         # imagetools create needs a name to push to. The name of an untagged
         # index is its digest, which the dry run gives: it prints the index
-        # and one line break, which "$(...)" removes.
+        # and one line break, which "$(...)" removes. The digest to sign never
+        # comes from a tag: ghcr.io can return the previous image for a while.
         run: |
           mapfile -d '' -t args < "$RUNNER_TEMP/imagetools/index.args"
           index="$(docker buildx imagetools create --dry-run "${args[@]}")"
           digest="sha256:$(printf '%s' "$index" | sha256sum | cut -d ' ' -f 1)"
-          docker buildx imagetools create --tag "$IMAGE@$digest" "${args[@]}"
-          pushed="$(docker buildx imagetools inspect "$IMAGE@$digest" --format '{{json .Manifest}}' | jq -r .digest)"
-          [[ "$pushed" == "$digest" ]] || { echo "::error::expected index $digest, the registry has $pushed"; exit 1; }
+          metadata="$RUNNER_TEMP/imagetools/index.json"
+          docker buildx imagetools create --metadata-file "$metadata" --tag "$IMAGE@$digest" "${args[@]}"
+          pushed="$(jq -r '."containerimage.descriptor".digest' "$metadata")"
+          [[ "$pushed" == "$digest" ]] || { echo "::error::expected index $digest, pushed $pushed"; exit 1; }
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
       # The action gives up within minutes when sigstore does not answer.
       - name: Attest
@@ -302,9 +304,21 @@ jobs:
         run: |
           mapfile -d '' -t tags < "$RUNNER_TEMP/imagetools/tags.args"
           docker buildx imagetools create "${tags[@]}" "$IMAGE@$DIGEST"
-          digest="$(docker buildx imagetools inspect "$REF" --format '{{json .Manifest}}' | jq -r .digest)"
-          [[ "$digest" == "$DIGEST" ]] || { echo "::error::$REF is at $digest, not at the signed $DIGEST"; exit 1; }
-          echo "- \`$REF@$digest\`" >> "$GITHUB_STEP_SUMMARY"
+          for wait in 5 10 20 40 60 120 0; do
+            wrong=()
+            for ref in "${tags[@]}"; do
+              [[ "$ref" != --tag ]] || continue
+              digest="$(docker buildx imagetools inspect "$ref" --format '{{json .Manifest}}' | jq -r .digest)" || digest=unreadable
+              [[ "$digest" == "$DIGEST" ]] || wrong+=("$ref ($digest)")
+            done
+            if [[ "${#wrong[@]}" == 0 ]]; then
+              echo "- \`$REF@$DIGEST\`" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            [[ "$wait" == 0 ]] || { echo "not at $DIGEST yet, next check in $wait seconds: ${wrong[*]}"; sleep "$wait"; }
+          done
+          echo "::error::not at the signed index $DIGEST: ${wrong[*]}"
+          exit 1
 
   release:
     name: Source release

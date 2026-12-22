@@ -34,6 +34,8 @@ A default or combo image runs the tests of every member. For a member taken from
 
 The `merge` job pushes the index of an image by digest, attests and signs it, and moves the tags as its last step, so a tag never points at an index that is still unsigned. Attesting and signing need the public sigstore services. When they fail, the job tries again, for about 10 minutes of waiting in the `Attest` steps and about 8 in `Sign`. If they still fail, the tags stay at the previous images and the reconciler dispatches the build again with its usual backoff.
 
+The digest to sign comes from `docker buildx imagetools create`, never from reading a tag back, since ghcr.io can return the previous image for a while. After moving the tags, the job reads each of them until all are at the signed index, and fails when one still is not after about 4 minutes.
+
 ## A reconcile pass
 
 `tick.yml` dispatches `reconcile.yml` every 15 minutes. Passes never overlap (concurrency group `reconcile`). A pass keeps no state of its own: it reads the repositories, the upstreams and the registry, and a pass that finds everything current does nothing.

@@ -181,10 +181,15 @@ elif args[:3] == ["buildx", "imagetools", "create"]:
     if "--dry-run" in args:
         print(index)
     for ref in names:
-        state["registry"][ref] = state["pushed"] or digest
+        state["registry"][ref] = digest
+    if "--metadata-file" in args:
+        descriptor = {{"digest": state["pushed"] or digest}}
+        json.dump({{"containerimage.descriptor": descriptor}}, open(args[args.index("--metadata-file") + 1], "w"))
 elif args[:3] == ["buildx", "imagetools", "inspect"]:
-    if args[3] in state["registry"]:
-        print(json.dumps({{"digest": state["registry"][args[3]]}}))
+    reads = state["reads"].get(args[3], [])
+    digest = reads.pop(0) if reads else state["registry"].get(args[3])
+    if digest:
+        print(json.dumps({{"digest": digest}}))
     else:
         code = 1
 json.dump(state, open(path, "w"))
@@ -199,8 +204,13 @@ MAPFILE = """type mapfile >/dev/null 2>&1 || mapfile() {
 INDEX_ARGS = ["--annotation", "index:org.opencontainers.image.title=A 'title' with $(id)", f"{IMAGE}@sha256:{'1' * 64}", f"{IMAGE}@sha256:{'2' * 64}"]
 
 
-def merge_step(tmp_path, name, *, cosign_failures=0, registry=None, pushed="", **env):
-    """Run one step of the merge job with fake docker, cosign and sleep; returns the exit code, output, state and step output."""
+def merge_step(tmp_path, name, *, cosign_failures=0, reads=None, pushed="", **env):
+    """Run one step of the merge job with fake docker, cosign and sleep.
+
+    `reads` holds the digests the registry returns for a tag before the true
+    one, None for a failed read. Returns the exit code, the output, the state
+    of the fakes and what the step wrote for GitHub.
+    """
     script = next(s for s in merge_steps() if s.get("name") == name)["run"]
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir(parents=True)
@@ -212,7 +222,7 @@ def merge_step(tmp_path, name, *, cosign_failures=0, registry=None, pushed="", *
     (args_dir / "index.args").write_text("".join(f"{a}\0" for a in INDEX_ARGS))
     (args_dir / "tags.args").write_text("".join(f"--tag\0{IMAGE}:{t}\0" for t in ("latest", "1.0-ubuntu26.04")))
     state, output, summary = (tmp_path / n for n in ("state.json", "output", "summary"))
-    state.write_text(json.dumps({"registry": registry or {}, "calls": [], "cosign-failures": cosign_failures, "pushed": pushed}))
+    state.write_text(json.dumps({"registry": {}, "reads": reads or {}, "calls": [], "cosign-failures": cosign_failures, "pushed": pushed}))
     env = {
         "PATH": f"{bin_dir}:{os.environ['PATH']}",
         "FAKE_STATE": str(state),
@@ -236,8 +246,12 @@ def test_index_is_pushed_without_a_tag(tmp_path):
     assert code == 0
     assert state["registry"] == {f"{IMAGE}@{digest}": digest}
     assert output == f"digest={digest}\n"
-    creates = [c[4:] for c in state["calls"] if c[3] == "create"]
-    assert creates == [["--dry-run", *INDEX_ARGS], ["--tag", f"{IMAGE}@{digest}", *INDEX_ARGS]]
+    # The digest comes from the create command. Reading a tag back can return the previous image.
+    metadata = str(tmp_path / "ok" / "imagetools" / "index.json")
+    assert [c[3:] for c in state["calls"]] == [
+        ["create", "--dry-run", *INDEX_ARGS],
+        ["create", "--metadata-file", metadata, "--tag", f"{IMAGE}@{digest}", *INDEX_ARGS],
+    ]
 
     code, out, _, output = merge_step(tmp_path / "other", INDEX_STEP, pushed=f"sha256:{'9' * 64}")
     assert code == 1 and output == "" and "::error::expected index " in out
@@ -265,8 +279,21 @@ def test_move_tags_copies_the_signed_index(tmp_path):
     assert state["calls"][0][4:] == ["--tag", f"{IMAGE}:latest", "--tag", f"{IMAGE}:1.0-ubuntu26.04", f"{IMAGE}@{digest}"]
     assert summary == f"- `{IMAGE}:1.0-ubuntu26.04@{digest}`\n"
 
-    code, out, _, summary = merge_step(tmp_path / "other", "Move tags", DIGEST=digest, pushed=f"sha256:{'9' * 64}")
-    assert code == 1 and summary == "" and "not at the signed" in out
+
+
+def test_move_tags_waits_for_a_registry_that_lags(tmp_path):
+    digest, old = f"sha256:{'3' * 64}", f"sha256:{'9' * 64}"
+    latest, version = f"{IMAGE}:latest", f"{IMAGE}:1.0-ubuntu26.04"
+    code, out, state, summary = merge_step(tmp_path / "late", "Move tags", DIGEST=digest, reads={latest: [old, old], version: [None]})
+    assert code == 0 and "::error::" not in out and summary == f"- `{version}@{digest}`\n"
+    assert [c[1] for c in state["calls"] if c[0] == "sleep"] == ["5", "10"]
+    # The tags are pushed once.
+    assert [c[3] for c in state["calls"] if c[0] == "docker"].count("create") == 1
+
+    code, out, state, summary = merge_step(tmp_path / "never", "Move tags", DIGEST=digest, reads={latest: [old] * 99})
+    assert code == 1 and summary == ""
+    assert out.splitlines()[-1] == f"::error::not at the signed index {digest}: {latest} ({old})"
+    assert [c[1] for c in state["calls"] if c[0] == "sleep"] == ["5", "10", "20", "40", "60", "120"]
 
 
 FAKE_GH = """#!{python}
