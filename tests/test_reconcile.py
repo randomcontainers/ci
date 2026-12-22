@@ -436,6 +436,25 @@ def test_unreadable_package_yml_does_not_stop_the_pass(break_it):
     assert status.dumps(outcome.catalog) == status.dumps(catalog)
 
 
+@pytest.mark.parametrize("name,tag", [("streamlink", "slim-alpine"), ("streamlink", "ubuntu"), ("yt-dlp-ffmpeg", "alpine")])
+def test_image_is_not_compared_when_a_tag_cannot_be_read(name, tag):
+    world = World()
+    converge(world)
+    rec = world.reconciler(dry_run=True)
+    transport = rec.state.registry.transport
+
+    class Flaky:
+        def request(self, method, url, headers, body=None):
+            if url.endswith(f"/v2/{ORG}/{name}/manifests/{tag}"):
+                raise RcError("timed out")
+            return transport.request(method, url, headers, body)
+
+    rec.state.registry.transport = Flaky()
+    outcome = rec.run()
+    assert outcome.actions == []
+    assert f"{name}: not compared, the registry could not be read" in outcome.log
+
+
 def test_registry_timeout_keeps_the_previous_entry():
     world = World()
     converge(world)

@@ -852,6 +852,9 @@ class Reconciler:
             published = self.state.tag(package.name, distro.id)
             default.append(Target(f"default-{distro.id}", distro.id, desired, self._reasons(repo, published, desired)))
         self._blocked(f"`{package.name}` default image", blocked)
+        if image.unread:
+            self.say(f"{package.name}: not compared, the registry could not be read")
+            return
         for target in slim + default:
             status_text = "; ".join(target.reasons) if target.reasons else "current"
             self.say(f"{package.name}:{target.tag}: {status_text}")
@@ -890,6 +893,9 @@ class Reconciler:
             self.say(f"{combo.name}:{distro.id}: {'; '.join(target.reasons) or 'current'}")
             targets.append(target)
         self._blocked(f"`{combo.name}`", blocked)
+        if image.unread:
+            self.say(f"{combo.name}: not compared, the registry could not be read")
+            return
         if any(t.reasons for t in targets):
             self._dispatch(repo, "combo", targets, {})
 

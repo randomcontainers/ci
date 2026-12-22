@@ -71,6 +71,7 @@ class Image:
     tags: set[str] = field(default_factory=set)
     published: dict[str, Published] = field(default_factory=dict)
     errors: list[str] = field(default_factory=list)
+    unread: set[str] = field(default_factory=set)  # tags the registry did not answer for
 
 
 @dataclass(frozen=True)
@@ -128,6 +129,7 @@ class RegistryState:
                 return None
             except RegistryError as exc:
                 image.errors.append(f"{name}:{tag}: {exc}")
+                image.unread.add(tag)
                 return None
             if not manifest.is_index:
                 image.errors.append(f"{name}:{tag} is not a multi-platform index")
