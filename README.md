@@ -3,7 +3,7 @@
 Build tooling for the randomcontainers images. This repository holds the `rc` command, the reusable workflow that every package and combo repository calls to build and publish its images, and the reconciler that moves packages to new upstream releases and rebuilds images when their base or members change.
 
 ```
-tick.yml, every 15 minutes
+tick.yml, on a schedule
   |
   v
 reconcile.yml (rc reconcile)
@@ -23,7 +23,7 @@ ghcr.io/randomcontainers/<name>
 | `distros.yml` | Base images. `default` is the distro behind `latest`, `slim` and the plain version tags. |
 | `packages.yml` | Package repositories that are built and published. Add one only after reviewing it. |
 | `.github/workflows/build.yml` | The reusable build workflow. |
-| `.github/workflows/tick.yml` | Starts `reconcile.yml` every 15 minutes. |
+| `.github/workflows/tick.yml` | Starts `reconcile.yml` on a schedule. GitHub runs it every few hours. |
 | `.github/workflows/reconcile.yml` | Runs `rc reconcile` and publishes its results. |
 | `status/catalog.json` | Machine-readable list of the published images with their variants and tags, written by the reconciler. |
 | `setup-rc/` | Composite action that installs `rc` from the same commit as the workflow. |

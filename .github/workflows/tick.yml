@@ -1,7 +1,8 @@
 name: Tick
 
-# Starts a reconcile pass every 15 minutes. GitHub delays scheduled runs at
-# the top of the hour, so the minutes are off the quarter hours.
+# Starts a reconcile pass. GitHub drops most scheduled runs, so asking for one
+# every 15 minutes gives one every few hours. It delays runs most at the top
+# of the hour, so the minutes are off the quarter hours.
 
 on:
   schedule:

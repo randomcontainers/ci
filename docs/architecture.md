@@ -38,7 +38,7 @@ The digest to sign comes from `docker buildx imagetools create`, never from read
 
 ## A reconcile pass
 
-`tick.yml` dispatches `reconcile.yml` every 15 minutes. Passes never overlap (concurrency group `reconcile`). A pass keeps no state of its own: it reads the repositories, the upstreams and the registry, and a pass that finds everything current does nothing.
+`tick.yml` dispatches `reconcile.yml`. Its schedule asks for a run every 15 minutes, but GitHub drops most scheduled runs, so passes are usually a few hours apart and sometimes a day. Passes never overlap (concurrency group `reconcile`). A pass keeps no state of its own: it reads the repositories, the upstreams and the registry, and a pass that finds everything current does nothing.
 
 ### 1. Definitions
 
