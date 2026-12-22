@@ -1,5 +1,10 @@
 """docker buildx bake files for one build leg (one distro on one platform).
 
+The slim image is not built on the published base image but on the `base`
+target, which adds the updates the distro has released since. It reaches
+the package's Dockerfile as a named context with the name of the base
+image, so every `FROM ${BASE_IMAGE}` starts from it.
+
 The same targets are built twice. The load build tags the images locally
 for check-image and test-image. The push build runs after the tests with
 the same inputs, so BuildKit serves it from the cache of the first build,
@@ -9,11 +14,13 @@ and pushes the platform image by digest with provenance and an SBOM.
 from collections.abc import Callable
 from pathlib import Path
 
-from rc import names
+from rc import names, render
 from rc.errors import RcError
+from rc.registry import parse_reference
 
 GROUP = "build"
 MODES = ("load", "push")
+BASE = "base"
 
 
 def local_tag(plan: dict, flavour: str, distro: str, prefix: str) -> str:
@@ -42,6 +49,20 @@ def bake_document(
 
     files: dict[str, str] = {}
     doc_targets: dict[str, dict] = {}
+    slim = next((t for t in targets if t["flavour"] == "slim"), None)
+    if slim:
+        context = f"{work_dir}/{distro}-base"
+        files[f"{context}/Dockerfile"] = render.base_dockerfile(slim["distro_base"], slim["family"])
+        doc_targets[BASE] = {
+            "platforms": [platform],
+            "args": {"SOURCE_DATE_EPOCH": plan["epoch"]},
+            "context": context,
+            "dockerfile": "Dockerfile",
+            "attest": ["type=provenance,disabled=true"],
+        }
+        if mode == "load":
+            # check-image compares the slim image with it.
+            doc_targets[BASE].update(tags=[local_tag(plan, BASE, distro, tag_prefix)], output=["type=docker"])
     for target in targets:
         build = target["build"]
         args = {**build.get("args", {}), "SOURCE_DATE_EPOCH": plan["epoch"]}
@@ -53,12 +74,14 @@ def bake_document(
             "labels": target["labels"],
         }
         if target["flavour"] == "slim":
-            spec.update(context=source_dir, dockerfile=build["dockerfile"], target=build["target"])
+            # BuildKit looks a base image up by this name before it asks a registry.
+            contexts = {str(parse_reference(target["distro_base"])): f"target:{BASE}"}
+            spec.update(context=source_dir, dockerfile=build["dockerfile"], target=build["target"], contexts=contexts)
         else:
             context = f"{work_dir}/{distro}-default"
             files[f"{context}/Dockerfile"] = build["dockerfile_text"]
             spec.update(context=context, dockerfile="Dockerfile", contexts=dict(build["contexts"]))
-            if "target:slim" in spec["contexts"].values() and not any(t["flavour"] == "slim" for t in targets):
+            if "target:slim" in spec["contexts"].values() and not slim:
                 raise RcError("the default image needs the slim target, which this plan does not build")
         if mode == "load":
             spec["tags"] = [local_tag(plan, target["flavour"], distro, tag_prefix)]
@@ -68,7 +91,10 @@ def bake_document(
             spec["output"] = [f"type=image,name={plan['image']},push-by-digest=true,name-canonical=true,push=true"]
             spec["attest"] = ["type=provenance,mode=max", "type=sbom"]
         doc_targets[target["flavour"]] = spec
-    doc = {"group": {GROUP: {"targets": list(doc_targets)}}, "target": doc_targets}
+    # The push build leaves the base out of the group: bake then builds it for
+    # the slim target only and exports nothing.
+    group = [name for name in doc_targets if name != BASE or mode == "load"]
+    doc = {"group": {GROUP: {"targets": group}}, "target": doc_targets}
     return doc, files
 
 

@@ -26,6 +26,8 @@ Each image is pushed by the workflow of the repository that owns it, with that r
 
 A package's default image leaves the package itself out of `members`, since it is built in the same run.
 
+A slim image is built on the distro's base image plus the updates the distro has released since. `rc bake` adds a `base` target that runs `apt-get upgrade` or `apk upgrade` on the pinned base image, and passes it to the package's Dockerfile as a named build context with the value of `BASE_IMAGE` as its name, so BuildKit uses it for every `FROM ${BASE_IMAGE}`, build stages included. `base.digest` still names the distro's image. Every build job installs the updates again: it starts with an empty build cache, and its push build reuses only the layers its load build made and tested. On a builder that keeps its cache, the target's `SOURCE_DATE_EPOCH` argument, the time of the plan, has the same effect. `rc check-image` fails a slim image that does not start with the layers of the updated base, and compares its packages with that base.
+
 A default or combo image runs the tests of every member. For a member taken from its published `slim-<distro>` image, `rc plan` reads the member's `package.yml` at the commit in that image's `org.opencontainers.image.revision` label, so its tests, environment, entrypoint and plugin directories match the image. A test added to a member applies to these images once the member's slim image is rebuilt.
 
 ## A reconcile pass
@@ -161,7 +163,7 @@ The reconciler runs from `main`, while builds run the ci version behind `v1`, so
 - The reconcile job, which holds the App tokens, installs only hash-pinned Python packages (PyYAML and uv) and runs no upstream code: resolving locks with `--only-binary :all:` never runs a package's build scripts. The `rc reconcile` step, which parses upstream and registry data, gets only the token for reads and dispatches. Commits and repository changes are made by later steps that read nothing but the file the pass wrote.
 - Upstream values reach a shell only through `env:`, and only after matching the patterns in `rc`.
 - The release job fetches a git tag only over https, with git's system and global configuration ignored, and checks the URL, tag and commit from the plan against the patterns in `rc` again first.
-- `actionlint` and `zizmor` run on every change to this repository, and `shellcheck` checks the `run:` steps of the workflows (through actionlint) and of `setup-rc`. `hadolint` checks the generated combo Dockerfiles here, and every package and combo repository's Dockerfiles in the `plan` job of each build.
+- `actionlint` and `zizmor` run on every change to this repository, and `shellcheck` checks the `run:` steps of the workflows (through actionlint) and of `setup-rc`. `hadolint` checks the generated base and combo Dockerfiles here, and every package and combo repository's Dockerfiles in the `plan` job of each build.
 
 ## Pinned tools
 

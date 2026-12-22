@@ -1,4 +1,7 @@
-"""Generated files: the combo Dockerfile and the files of a combo repository.
+"""Generated files: the base and combo Dockerfiles and the files of a combo repository.
+
+The base Dockerfile installs the distro's updates on top of a base image.
+Bake builds it first and puts the result in place of the base image.
 
 The combo Dockerfile has one stage per member. Bake supplies each member
 as a named build context with the member's name: the owner's slim target
@@ -16,6 +19,7 @@ from rc import catalog, names
 from rc.config import Combo, Distro, Distros, Package
 from rc.constants import IMAGE_USER, METADATA_DIR, ORG, REGISTRY
 from rc.errors import RcError
+from rc.registry import parse_reference
 
 _SIMPLE_ENV = re.compile(r"^[A-Za-z0-9_./:@%+,=-]+$")
 _DISTRO_NAMES = {"ubuntu": "Ubuntu", "alpine": "Alpine", "debian": "Debian"}
@@ -57,6 +61,14 @@ _RECORD_WHEELS = (
 )
 
 
+# By default apt-get update succeeds when a mirror does not answer, and
+# apt-get upgrade holds back an update that needs a new package or that Ubuntu
+# is still phasing in. Either would leave the old packages in place unnoticed.
+APT_UPDATE = "apt-get update --error-on=any"
+APT_UPGRADE = "apt-get upgrade -y --with-new-pkgs --no-install-recommends -o APT::Get::Always-Include-Phased-Updates=true"
+APK_UPGRADE = "apk upgrade --no-cache"
+
+
 def _safe(value: str, pattern: re.Pattern, what: str) -> str:
     if not isinstance(value, str) or not pattern.match(value):
         raise RcError(f"refusing to render {what} {value!r}")
@@ -78,6 +90,22 @@ def _exec_form(items) -> str:
         if not item or not all(ch.isprintable() for ch in item):
             raise RcError(f"refusing to render exec-form argument {item!r}")
     return json.dumps(list(items), separators=(",", ":"))
+
+
+def base_dockerfile(image: str, family: str) -> str:
+    """The Dockerfile of the updated base image, given the reference of the published one."""
+    lines = [f"# syntax={DOCKERFILE_SYNTAX}", f"FROM {parse_reference(image)}"]
+    if family == "debian":
+        lines.append("ARG DEBIAN_FRONTEND=noninteractive")
+    lines += [
+        "# The value differs in every plan, so the updates never come from the cache of an earlier one.",
+        "ARG SOURCE_DATE_EPOCH",
+    ]
+    if family == "debian":
+        lines.append(f"RUN {APT_UPDATE} \\\n && {APT_UPGRADE} \\\n && rm -rf /var/lib/apt/lists/*")
+    else:
+        lines.append(f"RUN {APK_UPGRADE}")
+    return "\n".join(lines) + "\n"
 
 
 def combo_dockerfile(combo: Combo, packages: Mapping[str, Package], distro: Distro, org: str = ORG) -> str:

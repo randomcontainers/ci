@@ -1,0 +1,5 @@
+# syntax=docker/dockerfile:1.27.0@sha256:bde3983e9c939224420ddaf6b784cc30e09b035a4dea01f581230c50809f372e
+FROM alpine:3.24
+# The value differs in every plan, so the updates never come from the cache of an earlier one.
+ARG SOURCE_DATE_EPOCH
+RUN apk upgrade --no-cache

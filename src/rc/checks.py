@@ -223,7 +223,13 @@ def check_elf(sections: dict[str, list[str]], report: Report, limit: int = 20, p
         report.add(f"... and {len(failures) - limit} more files with unresolved libraries")
 
 
-def check_image(docker: Docker, image: str, target: dict) -> Report:
+def check_base(layers: list[str], base_layers: list[str], base: str, report: Report) -> None:
+    if not base_layers or layers[: len(base_layers)] != base_layers:
+        report.add(f"not built on {base}, so the distro updates in it are missing")
+
+
+def check_image(docker: Docker, image: str, target: dict, base: str | None = None) -> Report:
+    """Check an image; `base` is the local tag of the updated base image a slim image is built on."""
     report = Report()
     expect = target["expect"]
     check_config(docker.inspect(image), expect, target["labels"], report)
@@ -233,9 +239,12 @@ def check_image(docker: Docker, image: str, target: dict) -> Report:
         raise RcError(f"the inspection script failed in {image}: {result.stderr.strip()[-2000:]}")
     sections = parse_sections(result.stdout)
 
-    base = target["distro_base"]
-    if not docker.exists(base):
-        docker.pull(base)
+    if base:
+        check_base(docker.layers(image), docker.layers(base), base, report)
+    else:
+        base = target["distro_base"]
+        if not docker.exists(base):
+            docker.pull(base)
     base_result = docker.shell(base, BASE_SCRIPT)
     if base_result.returncode != 0:
         raise RcError(f"cannot list the packages of {base}: {base_result.stderr.strip()}")

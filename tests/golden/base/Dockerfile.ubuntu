@@ -1,0 +1,8 @@
+# syntax=docker/dockerfile:1.27.0@sha256:bde3983e9c939224420ddaf6b784cc30e09b035a4dea01f581230c50809f372e
+FROM ubuntu:26.04
+ARG DEBIAN_FRONTEND=noninteractive
+# The value differs in every plan, so the updates never come from the cache of an earlier one.
+ARG SOURCE_DATE_EPOCH
+RUN apt-get update --error-on=any \
+ && apt-get upgrade -y --with-new-pkgs --no-install-recommends -o APT::Get::Always-Include-Phased-Updates=true \
+ && rm -rf /var/lib/apt/lists/*

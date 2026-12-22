@@ -25,6 +25,17 @@ def test_golden(packages, distros, owner, combo_name, distro_id):
     assert text == (GOLDEN / combo_name / f"Dockerfile.{distro_id}").read_text()
 
 
+@pytest.mark.parametrize("distro_id", ["ubuntu", "alpine"])
+def test_golden_base(distros, distro_id):
+    distro = distros.get(distro_id)
+    assert render.base_dockerfile(distro.image, distro.family) == (GOLDEN / "base" / f"Dockerfile.{distro_id}").read_text()
+
+
+def test_base_refuses_an_unsafe_reference():
+    with pytest.raises(RcError):
+        render.base_dockerfile("alpine:3.24\nRUN id", "alpine")
+
+
 def test_shape(packages, distros):
     text = render.combo_dockerfile(packages["yt-dlp"].default_combo, packages, distros.get("ubuntu"))
     lines = text.splitlines()

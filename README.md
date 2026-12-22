@@ -29,7 +29,7 @@ ghcr.io/randomcontainers/<name>
 | `setup-rc/` | Composite action that installs `rc` from the same commit as the workflow. |
 | `src/rc/` | The `rc` command. |
 | `src/rc/templates/combo/` | Files of the generated combo repositories. |
-| `tests/` | Unit tests, package fixtures and the expected combo Dockerfiles. |
+| `tests/` | Unit tests, package fixtures and the expected generated Dockerfiles. |
 | `docs/` | [How it works](docs/architecture.md) and [adding a package](docs/adding-a-package.md). |
 
 ## Using the build workflow
@@ -82,7 +82,7 @@ Combo repositories use the same file with only the `workflow_dispatch` trigger a
 A run has five jobs:
 
 1. `plan` runs hadolint on the repository's `Dockerfile.*` with its `.hadolint.yaml`. It then reads `package.yml` (or `combo.yml`), resolves each base image and each member's `slim-<distro>` image to an index digest once, and decides what to build. The plan is uploaded as the `plan` artifact, which the `build`, `merge` and `release` jobs download. A default image whose members cannot be pulled anonymously, or were built on another distro release, is skipped with a notice. A combo that fails the `rc validate --catalog` checks against the listed packages is never built: in a combo repository the plan fails, and in a package repository only the slim images are built, with an error annotation.
-2. `build` runs per distro and platform on native runners (`ubuntu-24.04`, `ubuntu-24.04-arm`). It builds the slim and default targets with `docker buildx bake`, loads them, runs `rc check-image` and `rc test-image`, and only then logs in and pushes by digest with provenance and an SBOM.
+2. `build` runs per distro and platform on native runners (`ubuntu-24.04`, `ubuntu-24.04-arm`). It builds the base image with the distro's updates and the slim and default images on top with `docker buildx bake`, loads them, runs `rc check-image` and `rc test-image`, and only then logs in and pushes by digest with provenance and an SBOM.
 3. `merge` creates the multi-platform index and tags per distro and flavour, attests the index and signs it with cosign (keyless, in the classic `.sig` format). It publishes only from `main`, only if the run's commit is still the head of `main`, and never moves a floating tag to an older version.
 4. `release` attaches the verified upstream sources to the `v<version>` release once the images are published, for packages with `source-release: true`: the tarball or an archive of the pinned git commit, and every extra artifact. It uploads only the files the release does not have yet.
 5. `scan` runs Grype on the published images and uploads the results to code scanning. It never fails the run.

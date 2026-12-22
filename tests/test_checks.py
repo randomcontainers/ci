@@ -2,7 +2,8 @@ import pytest
 
 from rc import checks
 from rc.checks import Report
-from rc.docker import Result
+from rc.docker import Docker, Result
+from rc.errors import RcError
 
 EXPECT = {
     "entrypoint": ["tini", "--", "yt-dlp"],
@@ -246,8 +247,12 @@ def test_elf_plugins_still_need_their_libraries(line):
 
 
 class FakeDocker:
-    def __init__(self, probe):
+    def __init__(self, probe, layers=None):
         self.probe = probe
+        self.images = layers or {}
+
+    def layers(self, image):
+        return self.images[image]
 
     def inspect(self, image):
         return config()
@@ -268,6 +273,54 @@ def test_check_image_reads_the_plugin_dirs_from_the_plan():
     assert len(checks.check_image(docker, "img", target).problems) == 1
     target["expect"]["plugin_dirs"] = ["/usr/local/libexec/yt-dlp"]
     assert checks.check_image(docker, "img", target).problems == []
+
+
+UPDATED = "local/yt-dlp:base-ubuntu"
+SLIM = {"expect": EXPECT, "labels": LABELS, "distro_base": "ubuntu:26.04@sha256:" + "a" * 64, "family": "debian"}
+
+
+@pytest.mark.parametrize(
+    "layers,ok",
+    [
+        (["base", "updates", "files", "packages"], True),
+        (["base", "updates"], True),
+        (["base", "files", "packages"], False),
+        (["base"], False),
+        ([], False),
+    ],
+)
+def test_slim_starts_with_the_layers_of_the_updated_base(layers, ok):
+    docker = FakeDocker(PROBE, {"img": layers, UPDATED: ["base", "updates"]})
+    expected = [] if ok else [f"not built on {UPDATED}, so the distro updates in it are missing"]
+    assert checks.check_image(docker, "img", SLIM, UPDATED).problems == expected
+
+
+def test_a_base_without_layers_is_a_problem():
+    docker = FakeDocker(PROBE, {"img": ["base"], UPDATED: []})
+    assert len(checks.check_image(docker, "img", SLIM, UPDATED).problems) == 1
+
+
+def test_packages_are_compared_with_the_updated_base():
+    # An update can add packages to the base and mark them as installed by hand.
+    docker = FakeDocker(PROBE.replace("tini\n", "tini\nsuccessor\n", 1), {"img": ["base", "updates"], UPDATED: ["base", "updates"]})
+    published = docker.shell
+    docker.shell = lambda image, script, **kw: Result(0, "apt\nbash\nsuccessor\n", "") if image == UPDATED else published(image, script, **kw)
+    assert checks.check_image(docker, "img", SLIM, UPDATED).problems == []
+    assert checks.check_image(docker, "img", SLIM).problems == ["installed but not listed in any runtime-deps file: successor"]
+
+
+def test_layers_come_from_docker_inspect(monkeypatch):
+    calls = []
+
+    def run(self, args, **kw):
+        calls.append(args)
+        return Result(0, '["sha256:1","sha256:2"]\n', "") if args[-1] == "img" else Result(1, "", "No such image")
+
+    monkeypatch.setattr(Docker, "_run", run)
+    assert Docker().layers("img") == ["sha256:1", "sha256:2"]
+    assert calls == [["image", "inspect", "--format", "{{json .RootFS.Layers}}", "img"]]
+    with pytest.raises(RcError, match="cannot inspect missing"):
+        Docker().layers("missing")
 
 
 def test_probe_script_is_posix_sh():

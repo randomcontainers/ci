@@ -343,7 +343,10 @@ def _target_image(args, plan) -> tuple[dict, str]:
 def cmd_check_image(args) -> int:
     plan = planmod.load(Path(args.plan))
     target, image = _target_image(args, plan)
-    report = checks.check_image(Docker(), image, target)
+    # The base target is built next to the slim image; an image given by hand has none.
+    updated = args.target == "slim" and not args.image
+    base = bake.local_tag(plan, bake.BASE, args.distro, args.tag_prefix) if updated else None
+    report = checks.check_image(Docker(), image, target, base)
     for message in report.warnings:
         gha.warning(f"{image}: {message}")
     for message in report.problems:

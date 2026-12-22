@@ -39,6 +39,13 @@ class Docker:
             raise RcError(f"cannot inspect {image}: {res.stderr.strip()}")
         return json.loads(res.stdout)
 
+    def layers(self, image: str) -> list[str]:
+        """The uncompressed digests of an image's layers, lowest first."""
+        res = self._run(["image", "inspect", "--format", "{{json .RootFS.Layers}}", image])
+        if res.returncode != 0:
+            raise RcError(f"cannot inspect {image}: {res.stderr.strip()}")
+        return json.loads(res.stdout) or []
+
     def shell(self, image: str, script: str, *, user: str = "0:0", network: str = "none", timeout: float = 900) -> Result:
         """Run a POSIX sh script inside a throwaway container of the image."""
         return self._run(

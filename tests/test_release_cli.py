@@ -125,6 +125,20 @@ def test_old_distro_release_warns_in_plan_and_fails_validate(tmp_path, monkeypat
     assert "README.md names alpine 3.23" in capsys.readouterr().err
 
 
+def test_check_image_compares_a_slim_image_with_its_base(tmp_path, monkeypatch, capsys):
+    plan = tmp_path / "plan.json"
+    monkeypatch.delenv("GITHUB_REPOSITORY", raising=False)
+    monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
+    source = package_checkout(tmp_path / "src", "yt-dlp")
+    assert cli.main(["--ci-dir", str(CI_DIR), "plan", "--source", str(source), "--offline", "--packages-dir", str(FIXTURES), "--output-file", str(plan)]) == 0
+    calls = []
+    monkeypatch.setattr(cli.checks, "check_image", lambda docker, image, target, base: calls.append((image, base)) or cli.checks.Report())
+    check = ["--ci-dir", str(CI_DIR), "check-image", "--plan", str(plan), "--target", "slim", "--distro", "alpine"]
+    assert cli.main([*check, "--tag-prefix", "x/"]) == 0
+    assert cli.main([*check, "--image", "mine"]) == 0
+    assert calls == [("x/yt-dlp:slim-alpine", "x/yt-dlp:base-alpine"), ("mine", None)]
+
+
 def test_cli_offline_plan_and_bake(tmp_path, monkeypatch, capsys):
     for key in ("GITHUB_REPOSITORY", "GITHUB_OUTPUT", "GITHUB_SHA", "GITHUB_REF", "GITHUB_EVENT_NAME"):
         monkeypatch.delenv(key, raising=False)
@@ -145,6 +159,8 @@ def test_cli_offline_plan_and_bake(tmp_path, monkeypatch, capsys):
     doc = json.loads((tmp_path / "bake.json").read_text())
     assert doc["target"]["default"]["contexts"]["ffmpeg"] == "docker-image://rclocal/ffmpeg:slim"
     assert (tmp_path / ".rc-build" / "ubuntu-default" / "Dockerfile").is_file()
+    assert doc["target"]["slim"]["contexts"] == {"ubuntu:26.04": "target:base"}
+    assert (tmp_path / ".rc-build" / "ubuntu-base" / "Dockerfile").is_file()
 
 
 def test_cli_errors_are_reported(capsys):

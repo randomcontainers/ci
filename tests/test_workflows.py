@@ -33,6 +33,8 @@ def test_documented_dockerfile_snippets_are_linted():
     steps = yaml.safe_load((WORKFLOWS / "test.yml").read_text())["jobs"]["render"]["steps"]
     lint = next(step for step in steps if step.get("name") == "Lint the rendered and documented Dockerfiles")
     assert '"$PWD/tests/fixtures/docs/"' in lint["run"]
+    # test_golden_base compares these files with what rc bake writes.
+    assert '"$PWD/tests/golden/base/"' in lint["run"]
 
 
 def test_dockerfile_frontend_is_pinned():
