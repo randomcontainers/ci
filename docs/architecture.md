@@ -32,7 +32,7 @@ A default or combo image is built on a member's slim image, which can be up to 7
 
 A default or combo image runs the tests of every member. For a member taken from its published `slim-<distro>` image, `rc plan` reads the member's `package.yml` at the commit in that image's `org.opencontainers.image.revision` label, so its tests, environment, entrypoint and plugin directories match the image. A test added to a member applies to these images once the member's slim image is rebuilt.
 
-The `merge` job pushes the index of an image by digest, attests and signs it, and moves the tags as its last step, so a tag never points at an index that is still unsigned. Attesting and signing need the public sigstore services. When they fail, the tags stay at the previous images and the reconciler dispatches the build again with its usual backoff.
+The `merge` job pushes the index of an image by digest, attests and signs it, and moves the tags as its last step, so a tag never points at an index that is still unsigned. Attesting and signing need the public sigstore services. When they fail, the job tries again, for about 10 minutes of waiting in the `Attest` steps and about 8 in `Sign`. If they still fail, the tags stay at the previous images and the reconciler dispatches the build again with its usual backoff.
 
 ## A reconcile pass
 

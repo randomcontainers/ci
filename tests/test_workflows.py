@@ -138,14 +138,27 @@ def merge_steps():
 def test_tags_move_after_signing():
     steps = merge_steps()
     names = [step.get("name") for step in steps]
-    order = ["Decide tags", INDEX_STEP, "Attest", "Sign", "Move tags"]
+    order = ["Decide tags", INDEX_STEP, "Attest", "Attest, second attempt", "Attest, third attempt", "Sign", "Move tags"]
     assert [names.index(n) for n in order] == sorted(names.index(n) for n in order)
     assert names[-1] == "Move tags"
-    # Nothing before the last step may push to a tag, and a failed step stops the job.
+    # Nothing before the last step may push to a tag, and a failed step stops the job unless a later attempt follows it.
     assert [n for n, s in zip(names, steps) if "tags.args" in s.get("run", "")] == ["Move tags"]
-    assert [n for n, s in zip(names, steps) if s.get("continue-on-error")] == []
+    assert [n for n, s in zip(names, steps) if s.get("continue-on-error")] == ["Attest", "Attest, second attempt"]
     skip = "steps.decide.outputs.skip == 'false'"
     assert [steps[names.index(n)]["if"] for n in (INDEX_STEP, "Attest", "Install cosign", "Sign", "Move tags")] == [skip] * 5
+
+
+def test_attest_is_tried_again_after_a_wait():
+    steps = merge_steps()
+    attempts = [i for i, s in enumerate(steps) if s.get("uses", "").startswith("actions/attest@")]
+    assert len(attempts) == 3
+    assert len({json.dumps([steps[i]["uses"], steps[i]["with"]]) for i in attempts}) == 1
+    pins = set(re.findall(r"actions/attest@\S+ # \S+", (WORKFLOWS / "build.yml").read_text()))
+    assert len(pins) == 1, pins
+    for before, i in zip(attempts, attempts[1:]):
+        failed = f"steps.{steps[before]['id']}.outcome == 'failure'"
+        assert i == before + 2 and steps[i]["if"] == steps[i - 1]["if"] == failed
+        assert re.fullmatch(r"sleep \d+", steps[i - 1]["run"])
 
 
 MERGE_TOOL = """#!{python}
@@ -228,6 +241,20 @@ def test_index_is_pushed_without_a_tag(tmp_path):
 
     code, out, _, output = merge_step(tmp_path / "other", INDEX_STEP, pushed=f"sha256:{'9' * 64}")
     assert code == 1 and output == "" and "::error::expected index " in out
+
+
+def test_sign_waits_longer_after_each_failure(tmp_path):
+    digest = f"sha256:{'3' * 64}"
+    for failures, waits in ((0, []), (1, ["30"]), (4, ["30", "60", "120", "240"])):
+        code, out, state, _ = merge_step(tmp_path / str(failures), "Sign", cosign_failures=failures, DIGEST=digest)
+        assert code == 0 and "::error::" not in out
+        assert [c[1] for c in state["calls"] if c[0] == "sleep"] == waits
+        signs = [c for c in state["calls"] if c[0] == "cosign"]
+        assert len(signs) == failures + 1 and all(c[-1] == f"{IMAGE}@{digest}" for c in signs)
+    code, out, state, _ = merge_step(tmp_path / "all", "Sign", cosign_failures=99, DIGEST=digest)
+    assert code == 1 and "::error::cosign sign failed 5 times" in out
+    assert len([c for c in state["calls"] if c[0] == "cosign"]) == 5
+    assert state["calls"][-1][0] == "cosign"
 
 
 def test_move_tags_copies_the_signed_index(tmp_path):

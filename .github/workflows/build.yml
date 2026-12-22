@@ -173,7 +173,7 @@ jobs:
     # when every platform of it was pushed.
     if: ${{ !cancelled() && needs.plan.outputs.publish == 'true' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions:
       contents: read # read the head of main
       packages: write # create the index and tags
@@ -240,8 +240,33 @@ jobs:
           pushed="$(docker buildx imagetools inspect "$IMAGE@$digest" --format '{{json .Manifest}}' | jq -r .digest)"
           [[ "$pushed" == "$digest" ]] || { echo "::error::expected index $digest, the registry has $pushed"; exit 1; }
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      # The action gives up within minutes when sigstore does not answer.
       - name: Attest
+        id: attest
         if: steps.decide.outputs.skip == 'false'
+        continue-on-error: true
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ steps.decide.outputs.image }}
+          subject-digest: ${{ steps.index.outputs.digest }}
+          push-to-registry: false
+      - name: Wait for the second attempt
+        if: steps.attest.outcome == 'failure'
+        run: sleep 120
+      - name: Attest, second attempt
+        id: attest-2
+        if: steps.attest.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ steps.decide.outputs.image }}
+          subject-digest: ${{ steps.index.outputs.digest }}
+          push-to-registry: false
+      - name: Wait for the third attempt
+        if: steps.attest-2.outcome == 'failure'
+        run: sleep 480
+      - name: Attest, third attempt
+        if: steps.attest-2.outcome == 'failure'
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-name: ${{ steps.decide.outputs.image }}
@@ -260,11 +285,11 @@ jobs:
         # Kyverno's ClusterPolicy and policy-controller read only the classic
         # format, stored under the sha256-<hex>.sig tag.
         run: |
-          for attempt in 1 2 3; do
+          for wait in 30 60 120 240 0; do
             cosign sign --yes --new-bundle-format=false --use-signing-config=false "$IMAGE@$DIGEST" && exit 0
-            echo "::warning::cosign sign failed (attempt $attempt)"
-            sleep 30
+            [[ "$wait" == 0 ]] || { echo "::warning::cosign sign failed, next attempt in $wait seconds"; sleep "$wait"; }
           done
+          echo "::error::cosign sign failed 5 times, so the tags stay as they are"
           exit 1
       - name: Move tags
         if: steps.decide.outputs.skip == 'false'
