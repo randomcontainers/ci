@@ -11,6 +11,7 @@ from fakegithub import NOW, serve_git
 from rc import cli, commits, locks, status
 from rc.errors import RcError
 from rc.github import GitHub, GitHubError
+from rc.http import Response
 from rc.reconcile import INDEX_STEP, PUBLISH_JOB, backoff
 from world import LOCKS, ORG, RUST_DIST, RUST_EXTRA, RUST_SHA256, World, lock_bytes, publish_rust
 
@@ -182,6 +183,145 @@ def test_finished_build_that_did_not_converge_waits():
 
 def test_backoff_steps():
     assert [backoff(n) for n in (1, 2, 3, 9)] == [timedelta(hours=h) for h in (6, 12, 24, 24)]
+
+
+# signatures
+
+# Late enough that the backoff after the builds of converge() is over.
+LATER = NOW + timedelta(hours=7)
+
+
+class Intercept:
+    """A transport that answers some requests itself and passes on the rest."""
+
+    def __init__(self, transport, answer):
+        self.transport = transport
+        self.answer = answer
+
+    def request(self, method, url, headers, body=None):
+        response = self.answer(method, url)
+        return self.transport.request(method, url, headers, body) if response is None else response
+
+
+def on_signature(rec, signature, answer):
+    """Answer the registry's requests for one signature tag."""
+    registry = rec.state.registry
+    registry.transport = Intercept(registry.transport, lambda method, url: answer() if url.endswith(f"/manifests/{signature}") else None)
+
+
+@pytest.mark.parametrize(
+    "name,tag,scope,default_only",
+    [
+        ("ffmpeg", "slim-alpine", "all-", "false"),
+        ("yt-dlp", "slim-ubuntu", "all-", "false"),
+        ("yt-dlp", "alpine", "default-", "true"),
+        ("yt-dlp-ffmpeg", "ubuntu", "combo-", None),
+    ],
+)
+def test_unsigned_image_is_rebuilt(name, tag, scope, default_only):
+    world = World()
+    converge(world)
+    world.unsign(name, tag)
+    count = len(world.github.dispatches)
+    outcome = world.run(now=LATER)
+    requests = dispatched(world, count)
+    assert list(requests) == [name]
+    assert requests[name]["want"].startswith(scope) and requests[name].get("default-only") == default_only
+    assert f"{tag} (no cosign signature)" in next(a.title for a in outcome.actions)
+
+    world.run_dispatched(count)
+    assert world.reconciler(dry_run=True, now=LATER).run().actions == []
+
+
+def test_signed_images_cost_no_extra_request():
+    world = World()
+    converge(world)
+    world.registry.requests.clear()
+    assert world.reconciler(dry_run=True, now=LATER).run().actions == []
+    assert not [url for _, url, _ in world.registry.requests if url.endswith(".sig")]
+
+
+def test_unsigned_image_waits_for_the_backoff():
+    world = World()
+    converge(world)
+    world.unsign("ffmpeg", "slim-alpine")
+    want = world.reconciler(dry_run=True, now=LATER).run().actions[0].inputs["want"]
+    world.github.add_run(f"{ORG}/ffmpeg", f"Build {want}", conclusion="failure", when=LATER)
+    outcome = world.reconciler(dry_run=True, now=LATER + timedelta(hours=11)).run()
+    assert outcome.actions == []
+    note = next(n for n in outcome.notes.items["builds"] if n.startswith("`ffmpeg`"))
+    assert "failed 1 of 2 times: slim-alpine (no cosign signature). Next attempt after 2026-09-25 07:00 UTC." in note
+    later = world.reconciler(dry_run=True, now=LATER + timedelta(hours=12)).run()
+    assert [a.repo for a in later.actions] == [f"{ORG}/ffmpeg"]
+
+
+@pytest.mark.parametrize("event", ["push", "workflow_dispatch"])
+def test_unsigned_image_is_left_to_a_running_build(event):
+    world = World()
+    converge(world)
+    world.unsign("ffmpeg", "slim-alpine")
+    world.github.add_run(f"{ORG}/ffmpeg", "Build", status="in_progress", event=event)
+    outcome = world.reconciler(dry_run=True, now=LATER).run()
+    assert outcome.actions == [] and not outcome.notes
+    assert any(line.startswith("ffmpeg:slim-alpine: signature not checked, a build is running") for line in outcome.log)
+
+
+def test_signature_made_during_the_pass_is_found():
+    """The build finishes between the listing of the tags and that of the builds."""
+    world = World()
+    converge(world)
+    signature = world.unsign("ffmpeg", "slim-alpine")
+    rec = world.reconciler(dry_run=True, now=LATER)
+    listed = rec.gh.runs
+
+    def runs(repo, workflow):
+        world.registry.add_single("ghcr.io", repo, signature)
+        return listed(repo, workflow)
+
+    rec.gh.runs = runs
+    outcome = rec.run()
+    assert outcome.actions == [] and not outcome.notes
+
+
+def timed_out():
+    raise RcError("timed out")
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [timed_out, lambda: Response(500), lambda: Response(503), lambda: Response(429), lambda: Response(403), lambda: Response(401)],
+    ids=["timeout", "500", "503", "429", "403", "401"],
+)
+def test_failed_signature_lookup_is_not_a_missing_signature(answer):
+    world = World()
+    converge(world)
+    catalog = world.reconciler(dry_run=True, now=LATER).run().catalog
+    signature = world.unsign("ffmpeg", "slim-alpine")
+    rec = world.reconciler(dry_run=True, now=LATER, previous_catalog=catalog)
+    on_signature(rec, signature, answer)
+    outcome = rec.run()
+    assert outcome.actions == [] and not outcome.notes
+    assert any(line.startswith("ffmpeg:slim-alpine: cannot look up its cosign signature: ") for line in outcome.log)
+    assert status.dumps(outcome.catalog) == status.dumps(catalog)
+
+    rec = world.reconciler(dry_run=True, now=LATER)
+    on_signature(rec, signature, lambda: Response(404))
+    assert [a.repo for a in rec.run().actions] == [f"{ORG}/ffmpeg"]
+
+
+def test_unsigned_image_is_not_rebuilt_when_its_builds_cannot_be_listed():
+    world = World()
+    converge(world)
+    world.unsign("ffmpeg", "slim-alpine")
+    rec = world.reconciler(dry_run=True, now=LATER)
+
+    def runs(repo, workflow):
+        raise GitHubError(f"{repo}: HTTP 502", 502)
+
+    rec.gh.runs = runs
+    outcome = rec.run()
+    assert outcome.actions == []
+    assert outcome.notes.items["errors"] == [f"Cannot list the builds of `{ORG}/ffmpeg`: {ORG}/ffmpeg: HTTP 502"]
 
 
 def test_running_build_is_not_dispatched_again():

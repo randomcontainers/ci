@@ -13,7 +13,7 @@ everything current does nothing. A pass:
 3. creates or updates the generated combo repositories;
 4. compares what each image should be (version, commit, base image digest
    and member digests) with the annotations of what is published, and
-   dispatches a build where they differ;
+   dispatches a build where they differ or an image has no signature;
 5. checks that the tick schedule is still enabled and that `latest` follows
    package.yml;
 6. writes status/catalog.json and the body of the tracking issue.
@@ -47,7 +47,8 @@ from rc.config import Combo, Distro, Distros, Package, load_distros, load_packag
 from rc.constants import ORG, RESERVED_NAMES
 from rc.errors import RcError, TransientError
 from rc.github import Commit, GitHub, Job, Run, blob_sha
-from rc.state import RegistryState
+from rc.registry import RegistryError
+from rc.state import Published, RegistryState, signature_tag
 
 BUILD_WORKFLOW = "build.yml"
 TICK_WORKFLOW = "tick.yml"
@@ -754,6 +755,33 @@ class Reconciler:
             reasons.append(f"built {(self.now - created).days} days ago" if created else "no build date")
         return reasons
 
+    def _reasons(self, repo: Repo, published: Published | None, desired: dict) -> list[str]:
+        """Why an image has to be built again; empty when it is current and signed."""
+        reasons = self._compare(published, desired)
+        if not reasons and self._unsigned(repo, published):
+            reasons.append("no cosign signature")
+        return reasons
+
+    def _unsigned(self, repo: Repo, published: Published) -> bool:
+        """Whether a published index has no cosign signature and no build is about to add it.
+
+        The builds are listed before the registry is asked, so one that
+        signed in between has finished and its signature is found.
+        """
+        tag = signature_tag(published.digest)
+        if tag in self.state.image(repo.name).tags:
+            return False
+        image = f"{repo.name}:{published.tag}"
+        runs = self._runs(repo)
+        if runs is None or any(r.active for r in runs):
+            self.say(f"{image}: signature not checked, a build is running or the builds cannot be listed")
+            return False
+        try:
+            return not self.state.exists(repo.name, tag)
+        except RegistryError as exc:
+            self.say(f"{image}: cannot look up its cosign signature: {exc}")
+            return False
+
     def compare(self) -> None:
         for name, repo in self.repos.items():
             if repo.package is not None:
@@ -803,7 +831,7 @@ class Reconciler:
         for distro in self.distros.items:
             desired = {"version": package.version, "revision": head, "base": self.state.base_digest(distro)}
             published = self.state.tag(package.name, f"slim-{distro.id}")
-            slim.append(Target(f"slim-{distro.id}", f"slim-{distro.id}", desired, self._compare(published, desired)))
+            slim.append(Target(f"slim-{distro.id}", f"slim-{distro.id}", desired, self._reasons(repo, published, desired)))
             if combo is None:
                 continue
             ready, reasons = self._members(combo.with_, distro)
@@ -822,7 +850,7 @@ class Reconciler:
                 "members": {m: {"version": s.version, "digest": s.digest} for m, s in ready.items()},
             }
             published = self.state.tag(package.name, distro.id)
-            default.append(Target(f"default-{distro.id}", distro.id, desired, self._compare(published, desired)))
+            default.append(Target(f"default-{distro.id}", distro.id, desired, self._reasons(repo, published, desired)))
         self._blocked(f"`{package.name}` default image", blocked)
         for target in slim + default:
             status_text = "; ".join(target.reasons) if target.reasons else "current"
@@ -858,7 +886,7 @@ class Reconciler:
                 "members": {m: {"version": s.version, "digest": s.digest} for m, s in ready.items()},
             }
             published = self.state.tag(combo.name, distro.id)
-            target = Target(distro.id, distro.id, desired, self._compare(published, desired))
+            target = Target(distro.id, distro.id, desired, self._reasons(repo, published, desired))
             self.say(f"{combo.name}:{distro.id}: {'; '.join(target.reasons) or 'current'}")
             targets.append(target)
         self._blocked(f"`{combo.name}`", blocked)

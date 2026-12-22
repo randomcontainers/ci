@@ -100,7 +100,9 @@ For each repository and distro the pass works out what the image should be and r
 
 A member counts only when its `slim-<distro>` image can be pulled anonymously, has a valid version and was built on the current distro release, which is the same check `rc plan` makes. Otherwise the default or combo image on that distro is listed as blocked and not built.
 
-An image differs when any value differs, when the tag does not exist, or when it was built more than 7 days ago, which picks up distro security updates. A package whose slim images are current but whose default image differs is rebuilt with `default-only: true`.
+An image differs when any value differs, when the tag does not exist, when its index has no cosign signature, or when it was built more than 7 days ago, which picks up distro security updates. A package whose slim images are current but whose default image differs is rebuilt with `default-only: true`.
+
+The signature of an index is the tag `sha256-<hex>.sig`. When it is not among the tags the pass has listed, the pass asks the registry for it, unless a build of the repository is queued or running. Only the answer "not found" makes the image differ; any other failure is logged and the image counts as signed.
 
 An image that cannot be pulled anonymously is never treated as out of date. When one of the last three successful builds of `main` in its repository published an index (a `Publish` job whose `Create index` step ran), it is listed as waiting to be made public; ghcr.io creates every package private and only the web UI can change that. Otherwise it counts as not built yet and is dispatched. An image the registry did not answer for in this pass is not compared at all.
 

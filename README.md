@@ -99,7 +99,7 @@ Every job that runs `rc` (`plan`, `build`, `merge`, `release`) checks out this r
 - re-locks the Python dependencies of a package once a week and commits the result when it changed.
 - moves extra artifacts that have `track`, such as a Rust toolchain, to their newest release after the same checks, in a commit of their own.
 - creates missing combo repositories and commits their generated files when they changed. It only writes to a combo repository whose `combo.yml` names the same owner.
-- dispatches `build.yml` where the published image differs from what it should be: another version or commit, a new base image or member image, or an image older than 7 days.
+- dispatches `build.yml` where the published image differs from what it should be: another version or commit, a new base image or member image, a missing cosign signature, or an image older than 7 days.
 - writes `status/catalog.json` and keeps one tracking issue in this repository up to date with anything that needs a person.
 
 `rc reconcile --dry-run` prints what a pass would do and changes nothing. [docs/architecture.md](docs/architecture.md) describes each step.

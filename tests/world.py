@@ -13,7 +13,7 @@ from rc.plan import Planner, RunContext
 from rc.reconcile import Reconciler
 from rc.registry import Registry
 from rc.sources import PackageSource
-from rc.state import RegistryState
+from rc.state import RegistryState, signature_tag
 
 ORG = "randomcontainers"
 LOCKS = {
@@ -157,8 +157,18 @@ class World:
         requests = [reposetup.check(r) for r in outcome.requests]
         return reposetup.apply(requests, GitHub(self.router, "admin-token"), ORG) if requests else []
 
+    def sign(self, name: str, digest: str) -> None:
+        self.registry.add_single("ghcr.io", f"{ORG}/{name}", signature_tag(digest))
+
+    def unsign(self, name: str, tag: str) -> str:
+        """Drop the signature of the index behind a tag, as if the Sign step had failed."""
+        tags = self.registry.repos[("ghcr.io", f"{ORG}/{name}")]["tags"]
+        signature = signature_tag(tags[tag])
+        del tags[signature]
+        return signature
+
     def build(self, name: str, *, default_only: bool = False, want: str = "") -> dict:
-        """Run what the build workflow does for a repository: plan, then publish every target."""
+        """Run what the build workflow does for a repository: plan, then publish and sign every target."""
         repo = f"{ORG}/{name}"
         run = RunContext(
             repository=repo,
@@ -178,7 +188,10 @@ class World:
             doc = planner.plan_combo(ComboFile(name, owner.name, combo.with_))
         for target in doc["targets"]:
             for tag in target["tags"]:
-                self.registry.add_image("ghcr.io", f"{ORG}/{name}", tag, labels=target["labels"], annotations=target["labels"])
+                digest = self.registry.add_image(
+                    "ghcr.io", f"{ORG}/{name}", tag, labels=target["labels"], annotations=target["labels"]
+                )
+                self.sign(name, digest)
         published = tuple(f"{t['flavour']} {t['distro']}" for t in doc["targets"])
         self.github.add_run(repo, f"Build {want}" if want else "Build", published=published)
         return doc

@@ -59,6 +59,11 @@ class Published:
         return value if isinstance(value, dict) else {}
 
 
+def signature_tag(digest: str) -> str:
+    """The tag cosign stores the signature of an index under."""
+    return f"{digest.replace(':', '-')}.sig"
+
+
 @dataclass
 class Image:
     name: str
@@ -130,6 +135,17 @@ class RegistryState:
             annotations = manifest.data.get("annotations") or {}
             image.published[tag] = Published(tag, manifest.digest, annotations if isinstance(annotations, dict) else {})
         return image.published[tag]
+
+    def exists(self, name: str, tag: str) -> bool:
+        """Ask the registry for one tag now; image() lists the tags once, early in the pass.
+
+        Only a "not found" answer is False. Any other failure raises RegistryError.
+        """
+        try:
+            self.registry.head(self.ref(name, tag))
+        except NotFound:
+            return False
+        return True
 
     def failed(self) -> dict[str, list[str]]:
         """Read errors by image name; the catalog keeps the previous entry of these images."""
