@@ -32,6 +32,8 @@ A default or combo image is built on a member's slim image, which can be up to 7
 
 A default or combo image runs the tests of every member. For a member taken from its published `slim-<distro>` image, `rc plan` reads the member's `package.yml` at the commit in that image's `org.opencontainers.image.revision` label, so its tests, environment, entrypoint and plugin directories match the image. A test added to a member applies to these images once the member's slim image is rebuilt.
 
+The `merge` job pushes the index of an image by digest, attests and signs it, and moves the tags as its last step, so a tag never points at an index that is still unsigned. Attesting and signing need the public sigstore services. When they fail, the tags stay at the previous images and the reconciler dispatches the build again with its usual backoff.
+
 ## A reconcile pass
 
 `tick.yml` dispatches `reconcile.yml` every 15 minutes. Passes never overlap (concurrency group `reconcile`). A pass keeps no state of its own: it reads the repositories, the upstreams and the registry, and a pass that finds everything current does nothing.
@@ -162,7 +164,7 @@ The reconciler runs from `main`, while builds run the ci version behind `v1`, so
 
 - Every third-party action is pinned by commit with its version in a comment, and Dependabot updates them. Callers use `build.yml@v1`, a tag only organization admins can move.
 - Workflows start from `permissions: {}` and each job asks for what it uses. Checkouts do not keep credentials. There is no `pull_request_target` and no cache in a job that publishes.
-- Images are pushed only after `rc check-image` and the tests pass, only from `main`, and only while the run's commit is still the head of `main`. Floating tags never move to an older version.
+- Images are pushed only after `rc check-image` and the tests pass, only from `main`, and only while the run's commit is still the head of `main`. Tags move only to an index that is attested and signed, and floating tags never to an older version.
 - The App key exists only in the `bot` environment of this repository. Apart from each repository's `GITHUB_TOKEN`, it is the only secret the workflows use.
 - The reconcile job, which holds the App tokens, installs only hash-pinned Python packages (PyYAML and uv) and runs no upstream code: resolving locks with `--only-binary :all:` never runs a package's build scripts. The `rc reconcile` step, which parses upstream and registry data, gets only the token for reads and dispatches. Commits and repository changes are made by later steps that read nothing but the file the pass wrote.
 - Upstream values reach a shell only through `env:`, and only after matching the patterns in `rc`.

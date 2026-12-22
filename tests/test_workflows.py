@@ -1,4 +1,5 @@
 import fnmatch
+import hashlib
 import json
 import os
 import re
@@ -9,7 +10,9 @@ import yaml
 
 from conftest import ROOT
 from rc import render
+from rc.reconcile import INDEX_STEP
 
+IMAGE = "ghcr.io/randomcontainers/tool"
 WORKFLOWS = ROOT / ".github" / "workflows"
 HADOLINT = re.compile(r"hadolint/hadolint:v[0-9.]+@sha256:[a-f0-9]{64}")
 
@@ -126,6 +129,117 @@ def test_commit_token_covers_only_the_planned_commits():
     assert len(users) == 1 and users[0]["run"].startswith("rc apply-commits ")
     reconcile = next(s for s in steps if s.get("id") == "reconcile")
     assert "--commit-file" in reconcile["run"] and set(reconcile["env"]) == {"RC_GITHUB_TOKEN", "RC_CI_TOKEN"}
+
+
+def merge_steps():
+    return yaml.safe_load((WORKFLOWS / "build.yml").read_text())["jobs"]["merge"]["steps"]
+
+
+def test_tags_move_after_signing():
+    steps = merge_steps()
+    names = [step.get("name") for step in steps]
+    order = ["Decide tags", INDEX_STEP, "Attest", "Sign", "Move tags"]
+    assert [names.index(n) for n in order] == sorted(names.index(n) for n in order)
+    assert names[-1] == "Move tags"
+    # Nothing before the last step may push to a tag, and a failed step stops the job.
+    assert [n for n, s in zip(names, steps) if "tags.args" in s.get("run", "")] == ["Move tags"]
+    assert [n for n, s in zip(names, steps) if s.get("continue-on-error")] == []
+    skip = "steps.decide.outputs.skip == 'false'"
+    assert [steps[names.index(n)]["if"] for n in (INDEX_STEP, "Attest", "Install cosign", "Sign", "Move tags")] == [skip] * 5
+
+
+MERGE_TOOL = """#!{python}
+import hashlib, json, os, sys
+path = os.environ["FAKE_STATE"]
+state = json.load(open(path))
+name, args = os.path.basename(sys.argv[0]), sys.argv[1:]
+state["calls"].append([name, *args])
+code = 0
+if name == "cosign":
+    code = 1 if state["cosign-failures"] else 0
+    state["cosign-failures"] = max(0, state["cosign-failures"] - 1)
+elif args[:3] == ["buildx", "imagetools", "create"]:
+    names = [args[i + 1] for i, a in enumerate(args) if a == "--tag"]
+    if "--annotation" in args:
+        index = json.dumps(args[args.index("--annotation"):], indent=2)
+        digest = "sha256:" + hashlib.sha256(index.encode()).hexdigest()
+    else:
+        digest = args[-1].partition("@")[2]
+    if "--dry-run" in args:
+        print(index)
+    for ref in names:
+        state["registry"][ref] = state["pushed"] or digest
+elif args[:3] == ["buildx", "imagetools", "inspect"]:
+    if args[3] in state["registry"]:
+        print(json.dumps({{"digest": state["registry"][args[3]]}}))
+    else:
+        code = 1
+json.dump(state, open(path, "w"))
+sys.exit(code)
+"""
+# The workflow runs with bash 5; macOS has 3.2, without mapfile.
+MAPFILE = """type mapfile >/dev/null 2>&1 || mapfile() {
+  local value
+  while IFS= read -r -d '' value; do eval "$4+=(\\"\\$value\\")"; done
+}
+"""
+INDEX_ARGS = ["--annotation", "index:org.opencontainers.image.title=A 'title' with $(id)", f"{IMAGE}@sha256:{'1' * 64}", f"{IMAGE}@sha256:{'2' * 64}"]
+
+
+def merge_step(tmp_path, name, *, cosign_failures=0, registry=None, pushed="", **env):
+    """Run one step of the merge job with fake docker, cosign and sleep; returns the exit code, output, state and step output."""
+    script = next(s for s in merge_steps() if s.get("name") == name)["run"]
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir(parents=True)
+    for tool in ("docker", "cosign", "sleep"):
+        (bin_dir / tool).write_text(MERGE_TOOL.format(python=sys.executable))
+        (bin_dir / tool).chmod(0o755)
+    args_dir = tmp_path / "imagetools"
+    args_dir.mkdir()
+    (args_dir / "index.args").write_text("".join(f"{a}\0" for a in INDEX_ARGS))
+    (args_dir / "tags.args").write_text("".join(f"--tag\0{IMAGE}:{t}\0" for t in ("latest", "1.0-ubuntu26.04")))
+    state, output, summary = (tmp_path / n for n in ("state.json", "output", "summary"))
+    state.write_text(json.dumps({"registry": registry or {}, "calls": [], "cosign-failures": cosign_failures, "pushed": pushed}))
+    env = {
+        "PATH": f"{bin_dir}:{os.environ['PATH']}",
+        "FAKE_STATE": str(state),
+        "RUNNER_TEMP": str(tmp_path),
+        "GITHUB_OUTPUT": str(output),
+        "GITHUB_STEP_SUMMARY": str(summary),
+        "IMAGE": IMAGE,
+        "REF": f"{IMAGE}:1.0-ubuntu26.04",
+        **env,
+    }
+    command = ["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", MAPFILE + script]
+    result = subprocess.run(command, env=env, capture_output=True, text=True)
+    written = "".join(p.read_text() for p in (output, summary) if p.exists())
+    return result.returncode, result.stdout, json.loads(state.read_text()), written
+
+
+def test_index_is_pushed_without_a_tag(tmp_path):
+    code, _, state, output = merge_step(tmp_path / "ok", INDEX_STEP)
+    index = json.dumps(INDEX_ARGS, indent=2)
+    digest = "sha256:" + hashlib.sha256(index.encode()).hexdigest()
+    assert code == 0
+    assert state["registry"] == {f"{IMAGE}@{digest}": digest}
+    assert output == f"digest={digest}\n"
+    creates = [c[4:] for c in state["calls"] if c[3] == "create"]
+    assert creates == [["--dry-run", *INDEX_ARGS], ["--tag", f"{IMAGE}@{digest}", *INDEX_ARGS]]
+
+    code, out, _, output = merge_step(tmp_path / "other", INDEX_STEP, pushed=f"sha256:{'9' * 64}")
+    assert code == 1 and output == "" and "::error::expected index " in out
+
+
+def test_move_tags_copies_the_signed_index(tmp_path):
+    digest = f"sha256:{'3' * 64}"
+    code, _, state, summary = merge_step(tmp_path / "ok", "Move tags", DIGEST=digest)
+    assert code == 0
+    assert state["registry"] == {f"{IMAGE}:latest": digest, f"{IMAGE}:1.0-ubuntu26.04": digest}
+    assert state["calls"][0][4:] == ["--tag", f"{IMAGE}:latest", "--tag", f"{IMAGE}:1.0-ubuntu26.04", f"{IMAGE}@{digest}"]
+    assert summary == f"- `{IMAGE}:1.0-ubuntu26.04@{digest}`\n"
+
+    code, out, _, summary = merge_step(tmp_path / "other", "Move tags", DIGEST=digest, pushed=f"sha256:{'9' * 64}")
+    assert code == 1 and summary == "" and "not at the signed" in out
 
 
 FAKE_GH = """#!{python}

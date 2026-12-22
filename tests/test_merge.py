@@ -1,7 +1,9 @@
+import json
+
 import pytest
 
-from conftest import SHA, make_planner, publish_bases
-from rc import merge
+from conftest import CI_DIR, SHA, make_planner, publish_bases
+from rc import cli, merge
 from rc.errors import RcError
 from rc.plan import find_target
 from rc.registry import Registry
@@ -45,16 +47,19 @@ def test_first_publish_moves_every_tag(ffmpeg_plan, tmp_path, fake):
     assert d.tags == target["tags"]
     assert d.digests == [AMD, ARM]
     assert d.ref == f"{IMAGE}:9.0.2-slim-ubuntu26.04"
-    args = d.args
-    assert args[args.index("--tag") + 1] == f"{IMAGE}:slim"
+    assert d.tag_args[:2] == ["--tag", f"{IMAGE}:slim"]
+    assert d.tag_args[1::2] == [f"{IMAGE}:{tag}" for tag in target["tags"]] and set(d.tag_args[::2]) == {"--tag"}
+    args = d.index_args
     assert f"index:org.opencontainers.image.version=9.0.2" in args
     assert args[-2:] == [f"{IMAGE}@{AMD}", f"{IMAGE}@{ARM}"]
     assert sum(1 for a in args if a.startswith(f"{IMAGE}@")) == 2
+    # The index is pushed and signed before any tag points at it.
+    assert "--tag" not in args
 
 
 def test_incomplete_platforms_skip(ffmpeg_plan, tmp_path, fake):
     d = decide(ffmpeg_plan, tmp_path, fake, arches=("amd64",))
-    assert d.skip and "linux/arm64" in d.reason and d.args == []
+    assert d.skip and "linux/arm64" in d.reason and d.index_args == d.tag_args == []
 
 
 def test_only_main_publishes(ffmpeg_plan, tmp_path, fake):
@@ -108,6 +113,19 @@ def test_bad_digest_file(ffmpeg_plan, tmp_path, fake):
                      head=lambda: SHA, registry=Registry(fake))
 
 
+def test_cli_writes_the_arguments(ffmpeg_plan, tmp_path, monkeypatch):
+    plan = tmp_path / "plan.json"
+    plan.write_text(json.dumps(ffmpeg_plan))
+    decision = merge.Decision(skip=False, tags=["slim"], index_args=["--annotation", "index:a=b c", "x@1"], tag_args=["--tag", "x:slim"])
+    monkeypatch.setattr(cli.merge, "decide", lambda *args, **kw: decision)
+    for key in ("GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY"):
+        monkeypatch.delenv(key, raising=False)
+    args = ["merge", "--plan", str(plan), "--flavour", "slim", "--distro", "ubuntu", "--digests", str(tmp_path)]
+    assert cli.main(["--ci-dir", str(CI_DIR), *args, "--output-dir", str(tmp_path / "out")]) == 0
+    assert (tmp_path / "out" / "index.args").read_bytes() == b"--annotation\0index:a=b c\0x@1\0"
+    assert (tmp_path / "out" / "tags.args").read_bytes() == b"--tag\0x:slim\0"
+
+
 def test_main_head(fake):
     fake.head_sha = "f" * 40
     assert merge.main_head(fake, "randomcontainers/ffmpeg", "token") == "f" * 40
@@ -120,4 +138,4 @@ def test_main_head(fake):
 
 def test_annotation_values_cannot_break_lines():
     with pytest.raises(RcError):
-        merge.imagetools_args(IMAGE, ["x"], {"org.opencontainers.image.description": "a\nb"}, [AMD])
+        merge.index_args(IMAGE, {"org.opencontainers.image.description": "a\nb"}, [AMD])

@@ -27,7 +27,8 @@ class Decision:
     tags: list[str] = field(default_factory=list)
     held: list[str] = field(default_factory=list)
     digests: list[str] = field(default_factory=list)
-    args: list[str] = field(default_factory=list)
+    index_args: list[str] = field(default_factory=list)
+    tag_args: list[str] = field(default_factory=list)
 
 
 def platform_digests(plan: dict, flavour: str, digests_dir: Path) -> tuple[list[str], list[str]]:
@@ -74,16 +75,19 @@ def current_version(registry: Registry, image_ref: str) -> str | None:
     return version or None
 
 
-def imagetools_args(image: str, tags: list[str], labels: dict[str, str], digests: list[str]) -> list[str]:
+def index_args(image: str, labels: dict[str, str], digests: list[str]) -> list[str]:
+    """imagetools create arguments for the index, without a tag to push it to."""
     args: list[str] = []
-    for tag in tags:
-        args += ["--tag", f"{image}:{tag}"]
     for key, value in labels.items():
         if "\n" in value or "\r" in value:
             raise RcError(f"annotation {key} contains a line break")
         args += ["--annotation", f"index:{key}={value}"]
     args += [f"{image}@{digest}" for digest in digests]
     return args
+
+
+def tag_args(image: str, tags: list[str]) -> list[str]:
+    return [arg for tag in tags for arg in ("--tag", f"{image}:{tag}")]
 
 
 def decide(
@@ -133,5 +137,6 @@ def decide(
 
     decision.skip = False
     decision.digests = digests
-    decision.args = imagetools_args(image, decision.tags, target["labels"], digests)
+    decision.index_args = index_args(image, target["labels"], digests)
+    decision.tag_args = tag_args(image, decision.tags)
     return decision

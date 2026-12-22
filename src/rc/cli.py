@@ -431,9 +431,10 @@ def cmd_merge(args) -> int:
         return 0
     for held in decision.held:
         gha.warning(f"{plan['image']}:{held.split(' ')[0]} points at a newer version; left as is: {held}")
-    out = Path(args.output)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_bytes(b"".join(arg.encode() + b"\0" for arg in decision.args))
+    out = Path(args.output_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    for name, values in (("index.args", decision.index_args), ("tags.args", decision.tag_args)):
+        (out / name).write_bytes(b"".join(arg.encode() + b"\0" for arg in values))
     gha.set_output("tags", " ".join(decision.tags))
     gha.summary(
         f"#### {plan['image']} {target['variant']} {target['distro']}\n\n"
@@ -712,7 +713,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--flavour", choices=("slim", "default"), required=True)
     p.add_argument("--distro", required=True)
     p.add_argument("--digests", required=True, help="directory with <flavour>-<arch> digest files")
-    p.add_argument("--output", required=True, help="file for the NUL-separated arguments")
+    p.add_argument("--output-dir", required=True, help="write the NUL-separated arguments here: index.args and tags.args")
 
     p = add("source-release", cmd_source_release, "Download and verify the upstream sources for the release.")
     p.add_argument("--plan", required=True)

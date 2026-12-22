@@ -221,19 +221,25 @@ jobs:
           RC_REGISTRY_TOKEN: ${{ github.token }}
         run: |
           rc merge --plan "$RUNNER_TEMP/plan.json" --flavour "$FLAVOUR" --distro "$DISTRO" \
-            --digests "$RUNNER_TEMP/digests" --output "$RUNNER_TEMP/imagetools.args"
+            --digests "$RUNNER_TEMP/digests" --output-dir "$RUNNER_TEMP/imagetools"
+      # The tags move in the last step. When signing fails, they stay at the
+      # images they point at now.
       - name: Create index
         id: index
         if: steps.decide.outputs.skip == 'false'
         env:
-          REF: ${{ steps.decide.outputs.ref }}
+          IMAGE: ${{ steps.decide.outputs.image }}
+        # imagetools create needs a name to push to. The name of an untagged
+        # index is its digest, which the dry run gives: it prints the index
+        # and one line break, which "$(...)" removes.
         run: |
-          mapfile -d '' -t args < "$RUNNER_TEMP/imagetools.args"
-          docker buildx imagetools create "${args[@]}"
-          digest="$(docker buildx imagetools inspect "$REF" --format '{{json .Manifest}}' | jq -r .digest)"
-          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]] || { echo "::error::unexpected index digest: $digest"; exit 1; }
+          mapfile -d '' -t args < "$RUNNER_TEMP/imagetools/index.args"
+          index="$(docker buildx imagetools create --dry-run "${args[@]}")"
+          digest="sha256:$(printf '%s' "$index" | sha256sum | cut -d ' ' -f 1)"
+          docker buildx imagetools create --tag "$IMAGE@$digest" "${args[@]}"
+          pushed="$(docker buildx imagetools inspect "$IMAGE@$digest" --format '{{json .Manifest}}' | jq -r .digest)"
+          [[ "$pushed" == "$digest" ]] || { echo "::error::expected index $digest, the registry has $pushed"; exit 1; }
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
-          echo "- \`$REF@$digest\`" >> "$GITHUB_STEP_SUMMARY"
       - name: Attest
         if: steps.decide.outputs.skip == 'false'
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
@@ -260,6 +266,20 @@ jobs:
             sleep 30
           done
           exit 1
+      - name: Move tags
+        if: steps.decide.outputs.skip == 'false'
+        env:
+          IMAGE: ${{ steps.decide.outputs.image }}
+          REF: ${{ steps.decide.outputs.ref }}
+          DIGEST: ${{ steps.index.outputs.digest }}
+        # From one index and without annotations, imagetools create copies it
+        # as it is, so the tags get the signed digest.
+        run: |
+          mapfile -d '' -t tags < "$RUNNER_TEMP/imagetools/tags.args"
+          docker buildx imagetools create "${tags[@]}" "$IMAGE@$DIGEST"
+          digest="$(docker buildx imagetools inspect "$REF" --format '{{json .Manifest}}' | jq -r .digest)"
+          [[ "$digest" == "$DIGEST" ]] || { echo "::error::$REF is at $digest, not at the signed $DIGEST"; exit 1; }
+          echo "- \`$REF@$digest\`" >> "$GITHUB_STEP_SUMMARY"
 
   release:
     name: Source release
