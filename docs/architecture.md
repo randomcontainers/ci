@@ -28,6 +28,8 @@ A package's default image leaves the package itself out of `members`, since it i
 
 A slim image is built on the distro's base image plus the updates the distro has released since. `rc bake` adds a `base` target that runs `apt-get upgrade` or `apk upgrade` on the pinned base image, and passes it to the package's Dockerfile as a named build context with the value of `BASE_IMAGE` as its name, so BuildKit uses it for every `FROM ${BASE_IMAGE}`, build stages included. `base.digest` still names the distro's image. Every build job installs the updates again: it starts with an empty build cache, and its push build reuses only the layers its load build made and tested. On a builder that keeps its cache, the target's `SOURCE_DATE_EPOCH` argument, the time of the plan, has the same effect. `rc check-image` fails a slim image that does not start with the layers of the updated base, and compares its packages with that base.
 
+A default or combo image is built on a member's slim image, which can be up to 7 days old when it was published by another build. Its generated Dockerfile therefore installs the distro's updates itself, before it installs the members' `runtime-deps`.
+
 A default or combo image runs the tests of every member. For a member taken from its published `slim-<distro>` image, `rc plan` reads the member's `package.yml` at the commit in that image's `org.opencontainers.image.revision` label, so its tests, environment, entrypoint and plugin directories match the image. A test added to a member applies to these images once the member's slim image is rebuilt.
 
 ## A reconcile pass

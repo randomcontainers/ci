@@ -149,12 +149,13 @@ def combo_dockerfile(combo: Combo, packages: Mapping[str, Package], distro: Dist
         # compares the manually installed packages with runtime-deps.
         mark = f"xargs apt-mark manual{extra}" if extra else "xargs -r apt-mark manual"
         steps += [
-            "apt-get update",
+            APT_UPDATE,
+            APT_UPGRADE,
             f"xargs apt-get install -y --no-install-recommends{extra} < {deps}",
             f"{mark} < {deps} > /dev/null",
         ]
     else:
-        steps += [f"xargs apk add --no-cache{extra} < {deps}"]
+        steps += [APK_UPGRADE, f"xargs apk add --no-cache{extra} < {deps}"]
     temp = [deps]
     if extras.requirements:
         req = _safe(extras.requirements, names.FILE_NAME, "requirements file")

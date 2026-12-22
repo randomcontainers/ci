@@ -10,7 +10,8 @@ RUN set -eu; \
     for f in /usr/local/share/randomcontainers/*/runtime-deps; do cat "$f"; echo; done > /tmp/runtime-deps; \
     sort -u -o /tmp/runtime-deps /tmp/runtime-deps; \
     if grep -Ev '^([a-z0-9][a-z0-9+.-]*)?$' /tmp/runtime-deps >&2; then echo 'runtime-deps: invalid package name' >&2; exit 1; fi; \
-    apt-get update; \
+    apt-get update --error-on=any; \
+    apt-get upgrade -y --with-new-pkgs --no-install-recommends -o APT::Get::Always-Include-Phased-Updates=true; \
     xargs apt-get install -y --no-install-recommends < /tmp/runtime-deps; \
     xargs -r apt-mark manual < /tmp/runtime-deps > /dev/null; \
     rm -rf /var/lib/apt/lists/* /tmp/runtime-deps; \

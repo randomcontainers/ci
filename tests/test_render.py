@@ -36,6 +36,16 @@ def test_base_refuses_an_unsafe_reference():
         render.base_dockerfile("alpine:3.24\nRUN id", "alpine")
 
 
+def test_combo_updates_before_it_installs(packages, distros):
+    # The base member's image can be a week old.
+    combo = packages["yt-dlp"].default_combo
+    alpine = render.combo_dockerfile(combo, packages, distros.get("alpine"))
+    assert alpine.index("apk upgrade --no-cache;") < alpine.index("xargs apk add ")
+    ubuntu = render.combo_dockerfile(combo, packages, distros.get("ubuntu"))
+    steps = ("apt-get update ", "apt-get upgrade ", "xargs apt-get install ", "apt-mark manual ", "rm -rf /var/lib/apt/lists/*")
+    assert [ubuntu.index(s) for s in steps] == sorted(ubuntu.index(s) for s in steps)
+
+
 def test_shape(packages, distros):
     text = render.combo_dockerfile(packages["yt-dlp"].default_combo, packages, distros.get("ubuntu"))
     lines = text.splitlines()
