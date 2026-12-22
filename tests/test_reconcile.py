@@ -13,6 +13,7 @@ from rc.errors import RcError
 from rc.github import GitHub, GitHubError
 from rc.http import Response
 from rc.reconcile import INDEX_STEP, PUBLISH_JOB, backoff
+from rc.state import signature_tag
 from world import LOCKS, ORG, RUST_DIST, RUST_EXTRA, RUST_SHA256, World, lock_bytes, publish_rust
 
 
@@ -230,6 +231,23 @@ def test_unsigned_image_is_rebuilt(name, tag, scope, default_only):
     assert f"{tag} (no cosign signature)" in next(a.title for a in outcome.actions)
 
     world.run_dispatched(count)
+    assert world.reconciler(dry_run=True, now=LATER).run().actions == []
+
+
+def test_signature_of_the_previous_index_does_not_count():
+    """A build moved the tag to a new index and signed the one before it again."""
+    world = World()
+    converge(world)
+    key = ("ghcr.io", f"{ORG}/yt-dlp-ffmpeg")
+    tags = world.registry.repos[key]["tags"]
+    previous = tags["alpine"]
+    current = world.reconciler().state.tag("yt-dlp-ffmpeg", "alpine").annotations
+    world.registry.add_image(*key, "alpine", annotations={**current, "org.opencontainers.image.created": LATER.isoformat()})
+    assert tags["alpine"] != previous and signature_tag(previous) in tags
+    outcome = world.reconciler(dry_run=True, now=LATER).run()
+    assert [a.repo for a in outcome.actions] == [f"{ORG}/yt-dlp-ffmpeg"]
+    assert "yt-dlp-ffmpeg:alpine: no cosign signature" in outcome.log
+    world.sign("yt-dlp-ffmpeg", tags["alpine"])
     assert world.reconciler(dry_run=True, now=LATER).run().actions == []
 
 
