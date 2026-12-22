@@ -19,6 +19,9 @@ _PINS = ("_SHA256", "_COMMIT", "_VERSION")
 # rc bake passes these to every build; JOBS only when it is set.
 _ALWAYS_PASSED = {"BASE_IMAGE", "VERSION", "SOURCE_DATE_EPOCH", "JOBS"}
 _BASE_DEFAULT = re.compile(r"^\s*ARG\s+BASE_IMAGE\s*=\s*(\S+)", re.M | re.I)
+_STAGE = re.compile(r"^FROM\s+(?:--\S+\s+)*(\S+)(?:\s+AS\s+(\S+))?", re.I)
+_USE = re.compile(r"(?<![\\$])\$\{?([A-Za-z_][A-Za-z0-9_]*)")
+_ASSIGNED = re.compile(r"(?:\b(?:for|read(?:\s+-r)?)\s+|(?<![\w$\{]))([A-Za-z_][A-Za-z0-9_]*)(?==|\s+in\b|\s*;)")
 _FROM = re.compile(r"^\s*FROM\s+(?:--\S+\s+)*\S+(?:\s+AS\s+(\S+))?\s*$", re.M | re.I)
 
 
@@ -44,6 +47,7 @@ def package_problems(package: Package, directory: Path, distros: Distros) -> lis
                 problems.append(f"{name} does not declare ARG {arg}")
         passed = _ALWAYS_PASSED | set(common) | {arg for e in extras for arg in e.build_args(package.version)}
         problems += [f"{name}: ARG {arg} has no default and the build does not pass it" for arg in _unpassed(text, passed)]
+        problems += [f"{name}: {where} uses {arg}, but its stage has no ARG {arg} above it" for where, arg in _undeclared(text, passed)]
         stages = _FROM.findall(text)
         if not stages or stages[-1].lower() != "slim":
             problems.append(f"{name}: the last stage must be named slim")
@@ -96,3 +100,51 @@ def distro_problems(directory: Path, distros: Distros) -> list[str]:
             if version != current:
                 problems.append(f"README.md names {distro_id} {version}, but distros.yml builds on {current}")
     return problems
+
+
+def _undeclared(text: str, passed: set[str]) -> list[tuple[str, str]]:
+    """(line, name) of each build argument used where it is not set.
+
+    An ARG counts from its line to the end of its stage and in stages built
+    on that one. Before that the value is empty, and with `set -u` the build
+    fails, often after a long compile. Only names the Dockerfile declares or
+    the build passes are checked, so shell variables are left alone.
+    """
+    known = passed | set(_ARG.findall(text))
+    stages: dict[str, set[str]] = {}
+    current: set[str] | None = None
+    out = []
+    for number, line in _instructions(text):
+        keyword = line.split(None, 1)[0].upper()
+        if keyword == "FROM":
+            match = _STAGE.match(line)
+            current = set(stages.get(match[1].lower(), ())) if match else set()
+            if match and match[2]:
+                stages[match[2].lower()] = current
+            continue
+        if current is None:
+            continue
+        here = set(_ASSIGNED.findall(line)) if keyword == "RUN" else set()
+        used = {name for name in _USE.findall(line) if name in known}
+        out += [(f"line {number}", name) for name in sorted(used - current - here)]
+        if keyword == "ARG":
+            current.update(_ARG.findall(line))
+        elif keyword == "ENV":
+            current.update(re.findall(r"([A-Za-z_][A-Za-z0-9_]*)=", line))
+    return out
+
+
+def _instructions(text: str) -> list[tuple[int, str]]:
+    """(first line number, text) of each instruction, with continuation lines joined and comments dropped."""
+    out: list[tuple[int, str]] = []
+    start, parts = 0, []
+    for number, line in enumerate(text.splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        start = start if parts else number
+        continued = line.rstrip().endswith("\\")
+        parts.append(line.rstrip()[:-1] if continued else line)
+        if not continued:
+            out.append((start, " ".join(parts).strip()))
+            parts = []
+    return out

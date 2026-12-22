@@ -117,3 +117,28 @@ def test_pins_the_build_does_not_pass(tmp_path, packages, distros):
     root = write(tmp_path / "ffmpeg", {"Dockerfile.ubuntu": good, "Dockerfile.alpine": good})
     problems = repofiles.package_problems(parse_package(data, "package.yml", distros), root, distros)
     assert problems == [f"Dockerfile.{d}: ARG SOURCE_SHA256 has no default and the build does not pass it" for d in ("ubuntu", "alpine")]
+
+
+def test_arguments_used_outside_their_stage(tmp_path, packages, distros):
+    def problems(ubuntu):
+        root = write(tmp_path / "ffmpeg", {"Dockerfile.ubuntu": ubuntu, "Dockerfile.alpine": GOOD})
+        return repofiles.package_problems(packages["ffmpeg"], root, distros)
+
+    # an ARG ends with its stage, and FROM does not count as a use
+    used = "RUN set -eu; \\\n    # the version\n    echo \"${VERSION} ${BASE_IMAGE} ${HOME}\" > /out/version\n"
+    second = "FROM ${BASE_IMAGE} AS build2\n"
+    assert problems(GOOD.replace("RUN true\n", second + used)) == [
+        "Dockerfile.ubuntu: line 7 uses BASE_IMAGE, but its stage has no ARG BASE_IMAGE above it",
+        "Dockerfile.ubuntu: line 7 uses VERSION, but its stage has no ARG VERSION above it",
+    ]
+    assert problems(GOOD.replace("RUN true\n", second + "ARG VERSION\nARG BASE_IMAGE\n" + used)) == []
+    # it does not reach the lines above it
+    assert problems(GOOD.replace("RUN true\n", "RUN make -j\"${JOBS:-2}\"\nARG JOBS\n")) == [
+        "Dockerfile.ubuntu: line 6 uses JOBS, but its stage has no ARG JOBS above it"
+    ]
+    # a stage built on another one has its arguments
+    assert problems(GOOD.replace("RUN true\n", "FROM build AS more\nRUN echo $VERSION\n")) == []
+    # values set by ENV or by the command itself, and escaped dollars
+    own = 'RUN VERSION="$(cat version)"; echo "$VERSION"; for JOBS in 1 2; do echo "$JOBS"; done; echo "\\${BASE_IMAGE}"\n'
+    assert problems(GOOD.replace("RUN true\n", second + own)) == []
+    assert problems(GOOD.replace("RUN true\n", second + "ENV VERSION=1\nRUN echo $VERSION\n")) == []
