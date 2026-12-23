@@ -78,7 +78,7 @@ def url_file_name(url: str) -> str | None:
 
 def check_name(value: str) -> str | None:
     """Return a problem description, or None when the name is usable."""
-    if not isinstance(value, str) or not NAME.match(value):
+    if not isinstance(value, str) or not NAME.fullmatch(value):
         return f"{value!r} must match {NAME.pattern}"
     if len(value) > NAME_MAX:
         return f"{value!r} is longer than {NAME_MAX} characters"

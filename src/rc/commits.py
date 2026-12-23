@@ -5,7 +5,8 @@ so it holds no token that can write to a repository. It writes the commits
 it plans to a file. Only when the file is not empty does the workflow mint
 a token with Contents and Workflows write, limited to the repositories the
 file names, for `rc apply-commits`, which reads nothing but this file and
-checks every value again before it is used.
+checks every value again before it is used. licenses.yml hands over the
+license files it refreshes the same way.
 """
 
 import base64
@@ -13,27 +14,33 @@ import binascii
 import json
 from pathlib import Path
 
-from rc import names
+from rc import licenses, names
 from rc.errors import RcError
 from rc.github import GitHub, safe_path
 
 MAX_COMMITS = 50
 MAX_FILES = 50
+MAX_LICENSE_FILES = 600
 MAX_BYTES = 5_000_000
 MAX_MESSAGE = 120
 KEYS = {"name", "parent", "message", "files"}
 
 
-def planned(name: str, parent: str, message: str, files: dict[str, bytes]) -> dict:
-    encoded = {path: base64.b64encode(content).decode("ascii") for path, content in sorted(files.items())}
+def planned(name: str, parent: str, message: str, files: dict[str, bytes | None]) -> dict:
+    """The commit as JSON; a file whose content is None is deleted."""
+    encoded = {
+        path: None if content is None else base64.b64encode(content).decode("ascii") for path, content in sorted(files.items())
+    }
     return {"name": name, "parent": parent, "message": message, "files": encoded}
 
 
 def check(commit, packages: tuple[str, ...]) -> dict:
     """Return the commit when every value is what the reconciler writes, or raise RcError.
 
-    A package repository only ever gets package.yml and lock files, so its
-    commits may not touch anything below the top level, such as .github/.
+    A package repository only ever gets package.yml, lock files and the
+    files of licenses/<name>-<version>/, so its commits may not touch
+    anything else below the top level, such as .github/. Only those license
+    files may be deleted.
     """
     if not isinstance(commit, dict) or set(commit) != KEYS:
         raise RcError(f"unexpected commit {str(commit)[:80]!r}")
@@ -41,19 +48,24 @@ def check(commit, packages: tuple[str, ...]) -> dict:
     problem = names.check_name(name)
     if problem:
         raise RcError(problem)
-    if not isinstance(commit["parent"], str) or not names.GIT_SHA.match(commit["parent"]):
+    if not isinstance(commit["parent"], str) or not names.GIT_SHA.fullmatch(commit["parent"]):
         raise RcError(f"{name}: the parent must be a commit id")
     if not names.is_single_line(commit["message"], MAX_MESSAGE):
         raise RcError(f"{name}: the message must be one line of at most {MAX_MESSAGE} characters")
     files = commit["files"]
-    if not isinstance(files, dict) or not files or len(files) > MAX_FILES:
-        raise RcError(f"{name}: expected 1 to {MAX_FILES} files")
+    if not isinstance(files, dict) or not files:
+        raise RcError(f"{name}: expected at least one file")
+    kept = {path for path in files if isinstance(path, str) and licenses.is_path(path)} if name in packages else set()
+    if len(files) - len(kept) > MAX_FILES or len(kept) > MAX_LICENSE_FILES:
+        raise RcError(f"{name}: more than {MAX_FILES} files or {MAX_LICENSE_FILES} license files")
     size = 0
     for path, content in files.items():
         if not isinstance(path, str) or not safe_path(path):
             raise RcError(f"{name}: {str(path)[:80]!r} is not a valid path")
-        if name in packages and not names.FILE_NAME.match(path):
+        if name in packages and path not in kept and not names.FILE_NAME.fullmatch(path):
             raise RcError(f"{name}: {path!r} is not a file the reconciler writes to a package repository")
+        if content is None and path in kept:
+            continue
         if not isinstance(content, str):
             raise RcError(f"{name}: {path} is not base64")
         try:
@@ -101,7 +113,7 @@ def apply(commits: list[dict], writer: GitHub, org: str) -> list[str]:
     problems = []
     for commit in commits:
         repo = f"{org}/{commit['name']}"
-        files = {path: base64.b64decode(content) for path, content in commit["files"].items()}
+        files = {path: None if content is None else base64.b64decode(content) for path, content in commit["files"].items()}
         try:
             writer.commit(repo, commit["parent"], files, commit["message"])
         except RcError as exc:

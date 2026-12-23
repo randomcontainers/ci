@@ -186,7 +186,12 @@ class FakeGitHub:
         if rest == "/git/trees" and method == "POST":
             base = dict(self.trees[data["base_tree"]])
             for entry in data["tree"]:
-                base[entry["path"]] = entry["sha"]
+                if entry["sha"] is None:
+                    if entry["path"] not in base:
+                        return _json(422, {"message": "GitRPC::BadObjectState"})
+                    del base[entry["path"]]
+                else:
+                    base[entry["path"]] = entry["sha"]
             tree_id = hashlib.sha1(json.dumps(base, sort_keys=True).encode()).hexdigest()  # noqa: S324
             self.trees[tree_id] = base
             return _json(201, {"sha": tree_id})

@@ -24,7 +24,7 @@ API_VERSION = "2022-11-28"
 PAGES = 10
 
 _NEXT = re.compile(r'<(https://api\.github\.com/[^>]+)>;\s*rel="next"')
-_PATH = re.compile(r"^[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$")
+_PATH = re.compile(r"[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*")
 _WORKFLOW = re.compile(r"^[A-Za-z0-9._-]+\.ya?ml$")
 
 
@@ -79,7 +79,7 @@ def check_repo(repo: str) -> str:
 
 
 def safe_path(path: str) -> bool:
-    return bool(_PATH.match(path)) and not any(part in (".", "..") for part in path.split("/"))
+    return bool(_PATH.fullmatch(path)) and not any(part in (".", "..") for part in path.split("/"))
 
 
 def blob_sha(content: bytes) -> str:
@@ -311,25 +311,32 @@ class GitHub:
     def set_topics(self, repo: str, topics: list[str]) -> None:
         self.call("PUT", f"/repos/{check_repo(repo)}/topics", {"names": [t for t in topics if names.TOPIC.match(t)]}, ok=(200,))
 
-    def commit(self, repo: str, parent: str, files: dict[str, bytes], message: str, branch: str = "main") -> str:
-        """Write files as one commit on top of parent and move the branch to it (never forced)."""
+    def commit(self, repo: str, parent: str, files: dict[str, bytes | None], message: str, branch: str = "main") -> str:
+        """Write files, or delete those that are None, as one commit on top of parent and move the branch to it (never forced)."""
         check_repo(repo)
         if not names.GIT_SHA.match(parent):
             raise RcError(f"bad parent commit {parent!r}")
         base = self.get(f"/repos/{repo}/git/commits/{parent}")
+        present = set(self.tree(repo, parent).values())
         entries = []
         for path, content in sorted(files.items()):
             if not safe_path(path):
                 raise RcError(f"refusing to write {path!r}")
-            blob = json.loads(
-                self.call(
-                    "POST",
-                    f"/repos/{repo}/git/blobs",
-                    {"content": base64.b64encode(content).decode(), "encoding": "base64"},
-                    ok=(201,),
-                ).body
-            )
-            entries.append({"path": path, "mode": "100644", "type": "blob", "sha": blob["sha"]})
+            if content is None:
+                entries.append({"path": path, "mode": "100644", "type": "blob", "sha": None})
+                continue
+            sha = blob_sha(content)
+            if sha not in present:
+                blob = json.loads(
+                    self.call(
+                        "POST",
+                        f"/repos/{repo}/git/blobs",
+                        {"content": base64.b64encode(content).decode(), "encoding": "base64"},
+                        ok=(201,),
+                    ).body
+                )
+                sha = blob["sha"]
+            entries.append({"path": path, "mode": "100644", "type": "blob", "sha": sha})
         tree = json.loads(
             self.call(
                 "POST",
