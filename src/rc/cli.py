@@ -1,13 +1,16 @@
 """Command line interface: `rc <command> --help` describes each command."""
 
 import argparse
+import base64
+import hashlib
 import json
 import os
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
-from rc import __version__, bake, catalog, checks, commits, gha, http, imagetest, locks, merge, names, release, render, repofiles, reposetup, tags
+from rc import __version__, bake, catalog, checks, commits, gha, http, imagetest, licenses, locks, merge, names
+from rc import release, render, repofiles, reposetup, tags
 from rc import plan as planmod
 from rc import reconcile as reconcilemod
 from rc import status, upstream
@@ -546,6 +549,62 @@ def cmd_reconcile(args) -> int:
     return 0
 
 
+def cmd_plan_licenses(args) -> int:
+    out = Path(args.output_dir)
+    rec = _reconciler(args, dry_run=False)
+    plan = rec.plan_licenses(args.name)
+    for line in rec.log:
+        print(line)
+    gha.set_output("due", "true" if plan else "false")
+    if plan is None:
+        print(f"{args.name}: no update needs other license files")
+        return 0
+    commit, moved, current = plan
+    print(f"\"{commit['message']}\" moves {', '.join(str(m) for m in moved)}")
+    files = {path: base64.b64decode(content) for path, content in commit["files"].items()}
+    lock = files["requirements.lock"]
+    python = locks.parse_recipe(lock.decode("utf-8"), "requirements.lock", rec.packages[args.name].upstream.project).python_version
+    web = UrllibTransport(timeout=120.0, max_body=licenses.MAX_WHEEL)
+    problems = licenses.check_wheels(web, moved, current, lock, python)
+    for problem in problems:
+        gha.error(problem)
+    if problems:
+        return 1
+    commits.dump([commit], out / "commits.json", rec.listed)
+    for path, content in files.items():
+        (out / "files").mkdir(exist_ok=True)
+        (out / "files" / path).write_bytes(content)
+    gha.set_output("name", commit["name"])
+    gha.set_output("parent", commit["parent"])
+    gha.set_output("digest", hashlib.sha256((out / "commits.json").read_bytes()).hexdigest())
+    return 0
+
+
+def cmd_check_licenses(args) -> int:
+    plan = Path(args.plan)
+    if hashlib.sha256(plan.read_bytes()).hexdigest() != args.digest:
+        raise RcError(f"{plan} is not the plan that was made")
+    listed = _listed(args)
+    planned = commits.load(plan, listed)
+    if len(planned) != 1 or "requirements.lock" not in planned[0]["files"]:
+        raise RcError(f"{plan}: expected one commit with requirements.lock")
+    commit = planned[0]
+    files = {path: base64.b64decode(content) for path, content in commit["files"].items()}
+    old, new = licenses.read_tree(Path(args.source)), licenses.read_tree(Path(args.new))
+    problems = licenses.compare(old, new, files["requirements.lock"])
+    for problem in problems:
+        gha.error(problem)
+    if problems:
+        return 1
+    files.update(licenses.changes(old, new))
+    done = commits.planned(commit["name"], commit["parent"], commit["message"], files)
+    commits.dump([done], Path(args.commit_file), listed)
+    for path, content in sorted(files.items()):
+        print(f"{'delete' if content is None else 'write'} {path}")
+    gha.set_output("commit-repos", commits.repositories([done]))
+    return 0
+
+
 def cmd_apply_commits(args) -> int:
     planned = commits.load(Path(args.file), _listed(args))
     token = os.environ.get("RC_WRITE_TOKEN")
@@ -736,6 +795,26 @@ def build_parser() -> argparse.ArgumentParser:
         "Make the commits rc reconcile planned; needs RC_WRITE_TOKEN.",
     )
     p.add_argument("file", help="the file written by rc reconcile --commit-file")
+
+    p = add(
+        "plan-licenses",
+        cmd_plan_licenses,
+        "Plan the update of a package whose new lock needs other license files, and check the wheels it moves.",
+    )
+    p.add_argument("name", help="the package")
+    p.add_argument("--output-dir", required=True, help="write commits.json and the new files here")
+    p.set_defaults(packages_dir=None)
+
+    p = add(
+        "check-licenses",
+        cmd_check_licenses,
+        "Add the license files scripts/bundled-licenses.py wrote to a planned update, unless a person has to read them.",
+    )
+    p.add_argument("--plan", required=True, help="commits.json of rc plan-licenses")
+    p.add_argument("--digest", required=True, help="sha256 of that file")
+    p.add_argument("--source", required=True, help="checkout of the package at the parent of the planned commit")
+    p.add_argument("--new", required=True, help="directory that holds the new licenses/")
+    p.add_argument("--commit-file", required=True, help="write the commit here, for rc apply-commits")
 
     p = add(
         "setup-repos",

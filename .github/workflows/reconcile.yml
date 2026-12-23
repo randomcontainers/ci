@@ -29,7 +29,7 @@ jobs:
       name: bot
       deployment: false
     permissions:
-      actions: read # the state of tick.yml
+      actions: write # the state of tick.yml, start licenses.yml
       contents: read
     outputs:
       written: ${{ steps.reconcile.outputs.written }}

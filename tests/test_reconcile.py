@@ -799,7 +799,7 @@ def test_lock_that_needs_new_license_files_is_not_committed():
     assert world.github.heads[f"{ORG}/yt-dlp"] == heads[f"{ORG}/yt-dlp"]
     note = next(n for n in outcome.notes.items["upstream"] if n.startswith("`streamlink`"))
     assert '"Update streamlink dependencies" was not committed' in note
-    assert "moves certifi 2026.1.1 to 2026.2.1" in note and "scripts/bundled-licenses.py" in note
+    assert "moves certifi 2026.1.1 to 2026.2.1" in note and "has no `scripts/bundled-licenses.py`" in note
 
     # a version bump that keeps the licensed version goes ahead
     world = World()

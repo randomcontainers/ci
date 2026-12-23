@@ -7,7 +7,8 @@ everything current does nothing. A pass:
 1. reads packages.yml and each listed package's package.yml at the head of
    its main branch;
 2. moves a package to a newer upstream release, or re-locks its Python
-   dependencies once a week, in one commit per repository; in a
+   dependencies once a week, in one commit per repository; when the new
+   lock needs other license files, licenses.yml makes that commit; in a
    repository the pass does not commit to otherwise, it moves the extra
    artifacts with `track` to their newest releases, in one commit;
 3. creates or updates the generated combo repositories;
@@ -42,7 +43,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from rc import catalog, commits, locks, names, pkgedit, render, reposetup, status, upstream, yamlio
+from rc import catalog, commits, licenses, locks, names, pkgedit, render, reposetup, status, upstream, yamlio
 from rc.config import Combo, Distro, Distros, Package, load_distros, load_package_list, parse_combo_file, parse_package
 from rc.constants import ORG, RESERVED_NAMES
 from rc.errors import RcError, TransientError
@@ -52,6 +53,7 @@ from rc.state import Published, RegistryState, signature_tag
 
 BUILD_WORKFLOW = "build.yml"
 TICK_WORKFLOW = "tick.yml"
+LICENSES_WORKFLOW = "licenses.yml"
 BACKOFF = (timedelta(hours=6), timedelta(hours=12), timedelta(hours=24))
 MAX_AGE = timedelta(days=7)
 RELOCK_EVERY = timedelta(days=7)
@@ -72,7 +74,7 @@ Lock = Callable[[locks.Recipe, str], bytes]
 
 @dataclass
 class Action:
-    kind: str  # dispatch, commit for rc apply-commits, or create and topics for rc setup-repos
+    kind: str  # dispatch, licenses, commit for rc apply-commits, or create and topics for rc setup-repos
     repo: str
     title: str
     files: dict[str, bytes] = field(default_factory=dict)
@@ -135,6 +137,11 @@ def want_id(scope: str, repo: str, targets: list[Target]) -> str:
         separators=(",", ":"),
     )
     return f"{scope}-{hashlib.sha256(payload.encode()).hexdigest()[:20]}"
+
+
+def licenses_id(repo: str, parent: str, moved: list[licenses.Move]) -> str:
+    payload = json.dumps({"repo": repo, "parent": parent, "moved": [str(m) for m in moved]}, sort_keys=True)
+    return f"licenses-{hashlib.sha256(payload.encode()).hexdigest()[:20]}"
 
 
 def backoff(attempts: int) -> timedelta:
@@ -209,6 +216,8 @@ class Reconciler:
         self.rejected: set[str] = set()
         self.installed: dict[str, list[str] | None] | None = None
         self.installed_loaded = False
+        self.license_runs: list[Run] | None = None
+        self.license_runs_loaded = False
 
     # helpers
 
@@ -312,35 +321,7 @@ class Reconciler:
         self.distros = load_distros(self.ci_dir / "distros.yml")
         self.listed = load_package_list(self.ci_dir / "packages.yml")
         for name in self.listed:
-            repo = Repo(name, f"{self.org}/{name}")
-            self.repos[name] = repo
-            try:
-                repo.head = self.gh.head(repo.repo)
-                repo.exists = repo.head is not None or (
-                    self.packages_dir is None and self.gh.repository(repo.repo) is not None
-                )
-                if self.packages_dir is not None:
-                    path = self.packages_dir / name / "package.yml"
-                    repo.text = path.read_bytes() if path.is_file() else None
-                    origin = str(path)
-                elif repo.head is not None:
-                    repo.text = self.gh.raw(repo.repo, repo.head.sha, "package.yml")
-                    origin = f"{repo.repo}/package.yml"
-                if repo.head is None:
-                    self.notes.add("repositories", f"`{repo.repo}` does not exist or has no main branch")
-                if repo.text is None:
-                    if self.packages_dir is not None or repo.head is not None:
-                        self.notes.add("errors", f"`{repo.repo}` has no package.yml")
-                        self.unloaded.add(name)
-                    continue
-                package = parse_package(yamlio.load_text(repo.text.decode("utf-8"), origin), origin, self.distros)
-                if package.name != name:
-                    raise RcError(f"{origin} declares the name {package.name!r}")
-                repo.package = package
-                self.packages[name] = package
-            except Exception as exc:
-                self.notes.add("errors", f"`{name}`: {_why(exc)}")
-                self.unloaded.add(name)
+            self._load_package(name)
         for combos, problem in catalog.catalog_problems(self.packages, self.listed):
             self.notes.add("errors", problem)
             self.rejected.update(combos)
@@ -348,6 +329,37 @@ class Reconciler:
             for combo in package.combos:
                 if combo.name not in self.rejected and all(m in self.packages for m in combo.members):
                     self.combos.setdefault(combo.name, combo)
+
+    def _load_package(self, name: str) -> None:
+        repo = Repo(name, f"{self.org}/{name}")
+        self.repos[name] = repo
+        try:
+            repo.head = self.gh.head(repo.repo)
+            repo.exists = repo.head is not None or (
+                self.packages_dir is None and self.gh.repository(repo.repo) is not None
+            )
+            if self.packages_dir is not None:
+                path = self.packages_dir / name / "package.yml"
+                repo.text = path.read_bytes() if path.is_file() else None
+                origin = str(path)
+            elif repo.head is not None:
+                repo.text = self.gh.raw(repo.repo, repo.head.sha, "package.yml")
+                origin = f"{repo.repo}/package.yml"
+            if repo.head is None:
+                self.notes.add("repositories", f"`{repo.repo}` does not exist or has no main branch")
+            if repo.text is None:
+                if self.packages_dir is not None or repo.head is not None:
+                    self.notes.add("errors", f"`{repo.repo}` has no package.yml")
+                    self.unloaded.add(name)
+                return
+            package = parse_package(yamlio.load_text(repo.text.decode("utf-8"), origin), origin, self.distros)
+            if package.name != name:
+                raise RcError(f"{origin} declares the name {package.name!r}")
+            repo.package = package
+            self.packages[name] = package
+        except Exception as exc:
+            self.notes.add("errors", f"`{name}`: {_why(exc)}")
+            self.unloaded.add(name)
 
     # 2. upstream
 
@@ -486,7 +498,12 @@ class Reconciler:
         )
         self._commit(repo, action)
 
-    def _update_package(self, repo: Repo, result: upstream.Result) -> None:
+    def _plan_update(self, repo: Repo, result: upstream.Result, relock: bool | None = None) -> tuple[str, dict[str, bytes]]:
+        """The message and the files of the commit that updates a package; no files when it is current.
+
+        Without a newer release the locks are regenerated when relock is
+        true or, by default, once a week.
+        """
         package = repo.package
         pypi = package.upstream.source == "pypi"
         chosen = result.chosen
@@ -528,13 +545,17 @@ class Reconciler:
             files["package.yml"] = text.encode("utf-8")
             if pypi:
                 files.update(self._relock(repo, chosen.version, self._lock_files(repo)))
-        elif pypi and repo.head is not None and self._relock_due(repo):
+        elif pypi and repo.head is not None and (self._relock_due(repo) if relock is None else relock):
             current = self._lock_files(repo)
             fresh = self._relock(repo, package.version, current)
             files = {k: v for k, v in fresh.items() if current.get(k) != v}
             message = f"Update {repo.name} dependencies"
             if not files:
                 self.say(f"{repo.name}: dependencies are current")
+        return message, files
+
+    def _update_package(self, repo: Repo, result: upstream.Result) -> None:
+        message, files = self._plan_update(repo, result)
         if not files:
             return
         if repo.head is None:
@@ -542,13 +563,7 @@ class Reconciler:
             return
         moved = self._license_moves(repo, files.get("requirements.lock"))
         if moved:
-            self.notes.add(
-                "upstream",
-                f"`{repo.name}`: \"{message}\" was not committed. The new requirements.lock moves {', '.join(moved)}, "
-                "whose license files are kept in `licenses/`, and the build fails until they match. In the package "
-                "repository, regenerate the lock with `rc lock requirements.lock`, run `scripts/bundled-licenses.py`, "
-                "and commit both.",
-            )
+            self._refresh_licenses(repo, message, moved)
             return
         action = Action(
             "commit",
@@ -560,30 +575,110 @@ class Reconciler:
         )
         self._commit(repo, action)
 
-    def _license_moves(self, repo: Repo, lock: bytes | None) -> list[str]:
+    def _paths(self, repo: Repo) -> set[str]:
+        """The files of a package repository that matter to its licenses."""
+        if self.packages_dir is None:
+            return set(self.gh.tree(repo.repo, repo.head.sha))
+        root = self.packages_dir / repo.name
+        found = [*(root / licenses.DIRECTORY).rglob("*"), root / licenses.SCRIPT]
+        return {p.relative_to(root).as_posix() for p in found if p.is_file()}
+
+    def _license_moves(self, repo: Repo, lock: bytes | None) -> list[licenses.Move]:
         """Packages of licenses/<name>-<version>/ that a new requirements.lock pins at another version.
 
         The package's build copies those directories into the image and fails
-        when the installed version differs, so such a lock is never committed.
+        when the installed version differs, so the pass never commits such a
+        lock itself.
         """
-        if lock is None:
-            return []
-        if self.packages_dir is not None:
-            base = self.packages_dir / repo.name / "licenses"
-            dirs = {p.name for p in base.iterdir() if p.is_dir()} if base.is_dir() else set()
-        else:
-            tree = self.gh.tree(repo.repo, repo.head.sha)
-            dirs = {path.split("/")[1] for path in tree if path.startswith("licenses/") and path.count("/") >= 2}
-        pinned = locks.pins(lock)
-        moved = []
-        for directory in sorted(dirs):
-            name, _, version = directory.rpartition("-")
-            if not name:
-                continue
-            new = pinned.get(locks.normalize(name), set())
-            if new != {version}:
-                moved.append(f"{name} {version} to {' and '.join(sorted(new)) or 'nothing (no longer locked)'}")
-        return moved
+        return [] if lock is None else licenses.moves(self._paths(repo), lock)
+
+    def _refresh_licenses(self, repo: Repo, message: str, moved: list[licenses.Move]) -> None:
+        """Have licenses.yml make a commit that needs new license files, or say what a person has to do.
+
+        That workflow runs a script of the package repository, which nothing
+        that holds the tokens of this pass may do.
+        """
+        ci = f"{self.org}/ci"
+        what = (
+            f"`{repo.name}`: \"{message}\" was not committed. The new requirements.lock moves "
+            f"{', '.join(str(m) for m in moved)}, whose license files are kept in `licenses/`, and the build fails until they match."
+        )
+        by_hand = (
+            "In the package repository, regenerate the lock with `rc lock requirements.lock`, refresh `licenses/` as its "
+            f"README says (`{licenses.SCRIPT}`), read what changed there, and commit both."
+        )
+        if licenses.SCRIPT not in self._paths(repo):
+            self.notes.add("upstream", f"{what} The repository has no `{licenses.SCRIPT}`, so update both by hand.")
+            return
+        runs = self._license_runs()
+        if runs is None or any(len(m.new) != 1 for m in moved):
+            self.notes.add("upstream", f"{what} {by_hand}")
+            return
+        if any(r.active and r.title.startswith(f"Licenses {repo.name} ") for r in runs):
+            self.say(f"{repo.name}: {LICENSES_WORKFLOW} is already queued or running")
+            return
+        want = licenses_id(repo.repo, repo.head.sha, moved)
+        title = f"Licenses {repo.name} {want}"
+        attempts = [r for r in runs if r.title == title]
+        if attempts:
+            newest = attempts[0]
+            if newest.conclusion == "success" and self.gh.head(repo.repo) != repo.head:
+                self.say(f"{repo.name}: {LICENSES_WORKFLOW} has just updated it")
+                return
+            last = max((r.updated or r.created for r in attempts if r.updated or r.created), default=None)
+            retry = last + backoff(len(attempts)) if last else None
+            due = retry is None or self.now >= retry
+            url = f"https://github.com/{ci}/actions/runs/{newest.id}"
+            ended = "made no commit" if newest.conclusion == "success" else "did not refresh them"
+            self.notes.add(
+                "upstream",
+                f"{what} [{LICENSES_WORKFLOW}]({url}) {ended}, and its log says why. {by_hand} "
+                f"Next attempt {'now' if due else f'after {_utc(retry)}'}.",
+            )
+            if not due:
+                return
+        action = Action(
+            "licenses",
+            ci,
+            f"dispatch {LICENSES_WORKFLOW} for {repo.repo}: \"{message}\" moves {', '.join(str(m) for m in moved)}",
+            inputs={"package": repo.name, "want": want},
+        )
+        self._act(action, lambda: self.ci_gh.dispatch(ci, LICENSES_WORKFLOW, action.inputs))
+
+    def _license_runs(self) -> list[Run] | None:
+        """Recent runs of licenses.yml on main, newest first."""
+        if not self.license_runs_loaded:
+            self.license_runs_loaded = True
+            try:
+                runs = self.ci_gh.runs(f"{self.org}/ci", LICENSES_WORKFLOW)
+            except RcError as exc:
+                self.notes.add("errors", f"Cannot list the runs of {LICENSES_WORKFLOW}: {exc}")
+            else:
+                if runs is not None:
+                    self.license_runs = [r for r in runs if r.event == "workflow_dispatch" and r.branch == "main"]
+        return self.license_runs
+
+    def plan_licenses(self, name: str) -> tuple[dict, list[licenses.Move], bytes] | None:
+        """The commit a pass would make to one package if it needed no new license files.
+
+        Returns it with the wheels that need them and the current lock, or
+        None when the update moves none. For rc plan-licenses, which runs
+        without a token that can change anything.
+        """
+        self.distros = load_distros(self.ci_dir / "distros.yml")
+        self.listed = load_package_list(self.ci_dir / "packages.yml")
+        if name not in self.listed:
+            raise RcError(f"{name!r} is not in packages.yml")
+        self._load_package(name)
+        repo = self.repos[name]
+        if repo.package is None or repo.head is None:
+            raise RcError("; ".join(self.notes.lines()) or f"{repo.repo} cannot be read")
+        message, files = self._plan_update(repo, self.checker.latest(repo.package), relock=True)
+        moved = self._license_moves(repo, files.get("requirements.lock"))
+        if not moved:
+            return None
+        current = self.gh.raw(repo.repo, repo.head.sha, "requirements.lock") or b""
+        return commits.planned(name, repo.head.sha, message, files), moved, current
 
     def _relock_due(self, repo: Repo) -> bool:
         changed = self.gh.last_change(repo.repo, "requirements.lock")

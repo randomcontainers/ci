@@ -131,6 +131,35 @@ def test_commit_token_covers_only_the_planned_commits():
     assert "--commit-file" in reconcile["run"] and set(reconcile["env"]) == {"RC_GITHUB_TOKEN", "RC_CI_TOKEN"}
 
 
+def test_licenses_workflow_keeps_the_token_from_the_script():
+    text = (WORKFLOWS / "licenses.yml").read_text()
+    doc = yaml.safe_load(text)
+    jobs = doc["jobs"]
+    assert doc["permissions"] == {} and list(jobs) == ["plan", "collect", "commit"]
+    assert {name: job.get("environment") for name, job in jobs.items()} == {
+        "plan": None,
+        "collect": None,
+        "commit": {"name": "bot", "deployment": False},
+    }
+    assert [job["permissions"] for job in jobs.values()] == [{"contents": "read"}, {}, {"contents": "read"}]
+    # Only the job without secrets or permissions runs the package's script.
+    runs = {name: "\n".join(s.get("run", "") for s in job["steps"]) for name, job in jobs.items()}
+    assert [name for name, run in runs.items() if "python3 scripts/bundled-licenses.py" in run] == ["collect"]
+    assert "secrets." not in json.dumps(jobs["collect"]) and "secrets." not in json.dumps(jobs["plan"])
+    assert all(s["with"]["persist-credentials"] is False for j in jobs.values() for s in j["steps"] if "checkout@" in s.get("uses", ""))
+    # The token exists only after the check, for the repository of the checked commit.
+    steps = jobs["commit"]["steps"]
+    names = [s["name"] for s in steps]
+    assert names[-3:] == ["Compare with the current license files", "Create token for the commit", "Commit"]
+    token = steps[-2]["with"]
+    assert token["repositories"] == "${{ steps.check.outputs.commit-repos }}"
+    assert {k: v for k, v in token.items() if k.startswith("permission-")} == {"permission-contents": "write"}
+    assert steps[-3]["env"] == {"DIGEST": "${{ needs.plan.outputs.digest }}"}
+    # Inputs reach a shell only through the environment, and the reconciler finds its runs by this name.
+    assert "${{" not in "".join(runs.values())
+    assert doc["run-name"] == "Licenses ${{ inputs.package }} ${{ inputs.want }}"
+
+
 def merge_steps():
     return yaml.safe_load((WORKFLOWS / "build.yml").read_text())["jobs"]["merge"]["steps"]
 

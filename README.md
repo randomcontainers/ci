@@ -25,6 +25,7 @@ ghcr.io/randomcontainers/<name>
 | `.github/workflows/build.yml` | The reusable build workflow. |
 | `.github/workflows/tick.yml` | Starts `reconcile.yml` on a schedule. GitHub runs it every few hours. |
 | `.github/workflows/reconcile.yml` | Runs `rc reconcile` and publishes its results. |
+| `.github/workflows/licenses.yml` | Updates a Python package whose new lock needs other files in its `licenses/`. Started by the reconciler. |
 | `status/catalog.json` | Machine-readable list of the published images with their variants and tags, written by the reconciler. |
 | `setup-rc/` | Composite action that installs `rc` from the same commit as the workflow. |
 | `src/rc/` | The `rc` command. |
@@ -96,7 +97,7 @@ Every job that runs `rc` (`plan`, `build`, `merge`, `release`) checks out this r
 `reconcile.yml` runs `rc reconcile` from `main` of this repository. Each pass reads every listed `package.yml` and compares it with its upstream (PyPI, GitHub, GitLab, a Forgejo server such as Codeberg, or a download page) and with what is published on ghcr.io. It then:
 
 - commits a new upstream version to the package repository, after the release has passed its cooldown, its files are published and, on PyPI, its provenance names the expected publisher. Tarballs are downloaded once and their sha256 pinned in `package.yml`, a git tag is resolved to the commit it points to and that commit is pinned, and Python lock files are regenerated with uv.
-- re-locks the Python dependencies of a package once a week and commits the result when it changed.
+- re-locks the Python dependencies of a package once a week and commits the result when it changed. A lock that needs other files in the package's `licenses/` is left to `licenses.yml`, which refreshes them and commits both.
 - moves extra artifacts that have `track`, such as a Rust toolchain, to their newest release after the same checks, in a commit of their own.
 - creates missing combo repositories and commits their generated files when they changed. It only writes to a combo repository whose `combo.yml` names the same owner.
 - dispatches `build.yml` where the published image differs from what it should be: another version or commit, a new base image or member image, a missing cosign signature, or an image older than 7 days.
@@ -119,6 +120,8 @@ rc merge ...                                            decide the tags and writ
 rc source-release ...                                   download and verify the upstream sources
 rc reconcile [--dry-run] [--output-dir DIR]             update packages and combos, dispatch due builds
 rc apply-commits FILE                                   make the commits rc reconcile planned
+rc plan-licenses NAME --output-dir DIR                  plan an update that needs other license files
+rc check-licenses ...                                   add the refreshed license files to that update
 rc setup-repos FILE                                     make the repository changes rc reconcile asked for
 rc catalog [--output FILE] [--empty]                    write the catalog of published images
 rc lock FILE [--requirement REQ]                        write a hash-locked requirements file with uv
@@ -126,7 +129,7 @@ rc lock FILE [--requirement REQ]                        write a hash-locked requ
 
 `rc <command> --help` lists every option. Member `package.yml` files are read from the `main` branch of each package repository. For a member taken from a published image, `rc plan` reads the `package.yml` at the commit in the image's `org.opencontainers.image.revision` label, or `main` with a notice when the label is missing. With `--packages-dir DIR`, every definition comes from `DIR/<name>/package.yml`.
 
-`rc reconcile` and `rc catalog` read public data without a token. In the workflow they get `RC_GITHUB_TOKEN` (reads and dispatches) and `RC_CI_TOKEN` (this repository). A dry run against the real services, with the package repositories checked out next to this one:
+`rc reconcile` and `rc catalog` read public data without a token. In the workflow they get `RC_GITHUB_TOKEN` (reads and dispatches) and `RC_CI_TOKEN` (this repository: the state of `tick.yml` and starting `licenses.yml`). A dry run against the real services, with the package repositories checked out next to this one:
 
 ```sh
 rc reconcile --dry-run --packages-dir ..

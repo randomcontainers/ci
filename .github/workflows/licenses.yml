@@ -1,0 +1,174 @@
+name: Licenses
+run-name: Licenses ${{ inputs.package }} ${{ inputs.want }}
+
+# Updates a Python package whose new requirements.lock moves a wheel with
+# files in licenses/<name>-<version>/: runs the package's
+# scripts/bundled-licenses.py and commits the new files with the lock. When
+# more than versions changed, a job fails and a person makes the update.
+# rc reconcile starts it; it can also be started by hand.
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to update
+        required: true
+        type: string
+      want:
+        description: Request id from the reconciler
+        required: false
+        default: ''
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: licenses-${{ inputs.package }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # Plans the update the way a reconcile pass does. Runs nothing from the
+  # package repository.
+  plan:
+    name: Plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      due: ${{ steps.plan.outputs.due }}
+      name: ${{ steps.plan.outputs.name }}
+      parent: ${{ steps.plan.outputs.parent }}
+      digest: ${{ steps.plan.outputs.digest }}
+    steps:
+      - name: Check out ci
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up rc
+        uses: ./setup-rc
+      - name: Install uv
+        run: |
+          "$RUNNER_TEMP/rc-venv/bin/python" -m pip install --quiet --disable-pip-version-check --no-cache-dir \
+            --require-hashes --only-binary=:all: --no-deps -r requirements-reconcile.txt
+          uv --version
+      - name: Plan
+        id: plan
+        env:
+          RC_GITHUB_TOKEN: ${{ github.token }}
+          PACKAGE: ${{ inputs.package }}
+        run: rc plan-licenses --output-dir "$RUNNER_TEMP/plan" -- "$PACKAGE"
+      - name: Upload the plan
+        if: ${{ steps.plan.outputs.due == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: plan
+          path: ${{ runner.temp }}/plan/
+          if-no-files-found: error
+          retention-days: 3
+
+  # Runs the package's script, which downloads and unpacks upstream
+  # archives, so this job holds no secret and its token has no permission.
+  collect:
+    name: Collect
+    needs: plan
+    if: ${{ needs.plan.outputs.due == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: {}
+    steps:
+      - name: Check out the package
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/${{ needs.plan.outputs.name }}
+          ref: ${{ needs.plan.outputs.parent }}
+          persist-credentials: false
+      - name: Download the plan
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: plan
+          path: ${{ runner.temp }}/plan
+      - name: Run scripts/bundled-licenses.py
+        run: |
+          cp "$RUNNER_TEMP"/plan/files/* .
+          # The scripts write files only once every download succeeded.
+          for wait in 0 60 180; do
+            sleep "$wait"
+            if python3 scripts/bundled-licenses.py; then
+              exit 0
+            fi
+          done
+          echo "::error::scripts/bundled-licenses.py failed; its last message is above"
+          exit 1
+      - name: Upload the license files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: licenses
+          path: licenses/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 3
+
+  commit:
+    name: Commit
+    needs: [plan, collect]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Holds RC_APP_PRIVATE_KEY and RC_APP_CLIENT_ID, for main only.
+    environment:
+      name: bot
+      deployment: false
+    permissions:
+      contents: read
+    steps:
+      - name: Check out ci
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up rc
+        uses: ./setup-rc
+      - name: Check out the package
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/${{ needs.plan.outputs.name }}
+          ref: ${{ needs.plan.outputs.parent }}
+          path: package
+          persist-credentials: false
+      - name: Download the plan
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: plan
+          path: ${{ runner.temp }}/plan
+      - name: Download the license files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: licenses
+          path: ${{ runner.temp }}/new/licenses
+      # The digest comes from the Plan job, so the lock in the commit is the
+      # one planned there, whatever the script did in its own job.
+      - name: Compare with the current license files
+        id: check
+        env:
+          DIGEST: ${{ needs.plan.outputs.digest }}
+        run: >-
+          rc check-licenses --plan "$RUNNER_TEMP/plan/commits.json" --digest "$DIGEST"
+          --source package --new "$RUNNER_TEMP/new" --commit-file "$RUNNER_TEMP/commits.json"
+      # Minted only for the repository in the checked commit, and only the
+      # step that reads nothing but commits.json sees it.
+      - name: Create token for the commit
+        id: write-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RC_APP_CLIENT_ID || secrets.RC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RC_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ steps.check.outputs.commit-repos }}
+          permission-contents: write
+      - name: Commit
+        env:
+          RC_WRITE_TOKEN: ${{ steps.write-token.outputs.token }}
+        run: rc apply-commits "$RUNNER_TEMP/commits.json"
