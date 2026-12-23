@@ -254,6 +254,19 @@ def pins(data: bytes) -> dict[str, set[str]]:
     return out
 
 
+def hashes(data: bytes) -> dict[tuple[str, str], set[str]]:
+    """The sha256 digests a lock file lists for each normalized name and version."""
+    out: dict[tuple[str, str], set[str]] = {}
+    current: set[str] = set()
+    for line in data.decode("utf-8").splitlines():
+        if line.startswith("    --hash=sha256:"):
+            current.add(line.removeprefix("    --hash=sha256:").removesuffix("\\").strip())
+        elif line and not line.startswith((" ", "#")):
+            name, _, version = line.split(";", 1)[0].removesuffix("\\").strip().partition("==")
+            current = out.setdefault((normalize(name.split("[", 1)[0].strip()), version.strip()), set())
+    return out
+
+
 def check_lock(data: bytes, recipe: Recipe, version: str) -> None:
     text = data.decode("utf-8")
     lines = text.splitlines()
