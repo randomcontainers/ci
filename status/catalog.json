@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-25T01:44:40Z",
+  "generated": "2026-12-25T08:13:43Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -2290,7 +2290,7 @@
       "homepage": "https://exiftool.org/",
       "repository": "https://github.com/randomcontainers/exiftool",
       "license": "(Artistic-1.0-Perl OR GPL-1.0-or-later) AND GPL-2.0-or-later AND CC-BY-4.0",
-      "version": "13.70",
+      "version": "13.71",
       "versioning": "loose",
       "examples": [
         {
@@ -2327,76 +2327,76 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-22T23:18:39Z",
+      "updated": "2026-12-25T08:13:43Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "13.70",
+          "version": "13.71",
           "tags": [
             "latest",
-            "13.70",
+            "13.71",
             "13",
             "ubuntu",
-            "13.70-ubuntu",
+            "13.71-ubuntu",
             "13-ubuntu",
-            "13.70-ubuntu26.04"
+            "13.71-ubuntu26.04"
           ],
-          "digest": "sha256:d8a2dea531d95d1a1a93505bd10333a5d1c0f62e69dba846832d424a2709ebed",
+          "digest": "sha256:fd6c72669ce789f79f66e6353e6fa208324f4ef6eb8dd78a053c8f3907bbe0c9",
           "size": {
-            "linux/amd64": 104622584,
-            "linux/arm64": 102609526
+            "linux/amd64": 111529099,
+            "linux/arm64": 109341153
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "13.70",
+          "version": "13.71",
           "tags": [
             "alpine",
-            "13.70-alpine",
+            "13.71-alpine",
             "13-alpine",
-            "13.70-alpine3.24"
+            "13.71-alpine3.24"
           ],
-          "digest": "sha256:b8998c78d6d8ad73e0528c6e021fcdbafda58c5b9e9cd84049f1de31e3ab244a",
+          "digest": "sha256:47def9407b92ec79138f4430d1898eeb47c50780087a067ff1efe873163623b8",
           "size": {
-            "linux/amd64": 46173101,
-            "linux/arm64": 46914393
+            "linux/amd64": 46378691,
+            "linux/arm64": 47125932
           }
         },
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "13.70",
+          "version": "13.71",
           "tags": [
             "slim",
-            "13.70-slim",
+            "13.71-slim",
             "13-slim",
             "slim-ubuntu",
-            "13.70-slim-ubuntu",
+            "13.71-slim-ubuntu",
             "13-slim-ubuntu",
-            "13.70-slim-ubuntu26.04"
+            "13.71-slim-ubuntu26.04"
           ],
-          "digest": "sha256:37e554b0ff2596c1236325583d8c4167ff935baf3cea44d37f66b32e6f362bfd",
+          "digest": "sha256:f8fc663fdbeb0a8786a3359b37e3506a3af994bc4eac85bd4c40512bfea29981",
           "size": {
-            "linux/amd64": 86314511,
-            "linux/arm64": 85012667
+            "linux/amd64": 86316271,
+            "linux/arm64": 85015518
           }
         },
         {
           "flavour": "slim",
           "distro": "alpine",
-          "version": "13.70",
+          "version": "13.71",
           "tags": [
             "slim-alpine",
-            "13.70-slim-alpine",
+            "13.71-slim-alpine",
             "13-slim-alpine",
-            "13.70-slim-alpine3.24"
+            "13.71-slim-alpine3.24"
           ],
-          "digest": "sha256:c555fd2288e7a5f33254b4bbd82bbe9ce9fe829a4c34ea6f8cd9c028286e13fc",
+          "digest": "sha256:ccd56e9cdcebe4f022a296215a8b5f6643281289edbea9ea21690b2ebca139dd",
           "size": {
-            "linux/amd64": 23753976,
-            "linux/arm64": 24359919
+            "linux/amd64": 23757403,
+            "linux/arm64": 24363185
           }
         }
       ]
@@ -11854,7 +11854,7 @@
       "summary": "ExifTool with ImageMagick, for converting and resizing images and then copying, fixing or removing their metadata.",
       "repository": "https://github.com/randomcontainers/exiftool-imagemagick",
       "license": "(((Artistic-1.0-Perl OR GPL-1.0-or-later) AND GPL-2.0-or-later AND CC-BY-4.0) AND ImageMagick AND LGPL-3.0-or-later AND BSD-3-Clause)",
-      "version": "13.70",
+      "version": "13.71",
       "public": true,
       "updated": "2026-12-23T03:25:18Z",
       "variants": [
