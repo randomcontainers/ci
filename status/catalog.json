@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-25T21:00:52Z",
+  "generated": "2026-12-26T01:04:29Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -11907,38 +11907,38 @@
       "license": "MIT AND GPL-2.0-or-later AND MPL-2.0 AND BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND ISC AND PSF-2.0 AND GPL-3.0-or-later AND Zlib AND Unlicense",
       "version": "1.46.8",
       "public": true,
-      "updated": "2026-12-22T16:29:09Z",
+      "updated": "2026-12-26T01:04:29Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "1.46.7",
+          "version": "1.46.8",
           "tags": [
             "latest",
-            "1.46.7",
+            "1.46.8",
             "ubuntu",
-            "1.46.7-ubuntu",
-            "1.46.7-ubuntu26.04"
+            "1.46.8-ubuntu",
+            "1.46.8-ubuntu26.04"
           ],
-          "digest": "sha256:5ede4922291e0aef7fd82a0a227790dfc563eb1b9a1d8ce5fb61c93fd46a4cca",
+          "digest": "sha256:9903149318710132a7426b056ce1c653ef388ac64b70c41457cb2e34a4d1922a",
           "size": {
-            "linux/amd64": 135628017,
-            "linux/arm64": 133297323
+            "linux/amd64": 142539602,
+            "linux/arm64": 140035129
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "1.46.7",
+          "version": "1.46.8",
           "tags": [
             "alpine",
-            "1.46.7-alpine",
-            "1.46.7-alpine3.24"
+            "1.46.8-alpine",
+            "1.46.8-alpine3.24"
           ],
-          "digest": "sha256:853cfefeb8a9f6f6aacdd77a3c4d817b9b5c8a4f01381f62efcfe129a4805d6a",
+          "digest": "sha256:88073967a2388a1ad6d61da57336f8b63071f5fbdb9b7e1745c11f3b4316e7ea",
           "size": {
-            "linux/amd64": 77567850,
-            "linux/arm64": 76022924
+            "linux/amd64": 77780222,
+            "linux/arm64": 76243189
           }
         }
       ]
