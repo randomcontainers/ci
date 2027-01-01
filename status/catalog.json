@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2027-01-01T02:00:39Z",
+  "generated": "2027-01-01T02:09:00Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -97,20 +97,20 @@
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "26.06",
+          "version": "26.07",
           "tags": [
             "slim",
-            "26.06-slim",
+            "26.07-slim",
             "26-slim",
             "slim-ubuntu",
-            "26.06-slim-ubuntu",
+            "26.07-slim-ubuntu",
             "26-slim-ubuntu",
-            "26.06-slim-ubuntu26.04"
+            "26.07-slim-ubuntu26.04"
           ],
-          "digest": "sha256:c3ef0813b52c690e1ccf3b576ea7ed4994420e5dd9fcfabb38475c1432eff6ad",
+          "digest": "sha256:4828fa7380187fac980fc4905174205326fff66af09f1cfc99dc70e73394774e",
           "size": {
-            "linux/amd64": 69732416,
-            "linux/arm64": 68438164
+            "linux/amd64": 69737657,
+            "linux/arm64": 68441536
           }
         },
         {
@@ -3347,6 +3347,116 @@
       ]
     },
     {
+      "name": "gettext",
+      "kind": "package",
+      "title": "GNU gettext",
+      "summary": "Extracts, merges, checks and compiles translation catalogs with msgfmt, xgettext, msgmerge, msginit and the other GNU gettext tools.",
+      "homepage": "https://www.gnu.org/software/gettext/",
+      "repository": "https://github.com/randomcontainers/gettext",
+      "license": "GPL-3.0-or-later AND LGPL-3.0-or-later AND LGPL-2.1-or-later AND LGPL-2.1-only AND LGPL-2.0-or-later AND MIT AND ISC-Veillard AND Unicode-DFS-2016 AND ICU AND FSFAP AND FSFUL AND FSFULLR AND FSFULLRSD AND GPL-2.0-or-later AND LicenseRef-Public-Domain",
+      "version": "1.0",
+      "versioning": "loose",
+      "examples": [
+        {
+          "title": "Check a catalog and compile it",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/gettext --check --statistics -o de.mo de.po"
+        },
+        {
+          "title": "Extract the strings of a C program into a template",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" --entrypoint xgettext ghcr.io/randomcontainers/gettext --from-code=UTF-8 --keyword=_ -o messages.pot main.c"
+        },
+        {
+          "title": "Bring a catalog up to date with the template",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" --entrypoint msgmerge ghcr.io/randomcontainers/gettext --update de.po messages.pot"
+        },
+        {
+          "title": "Fill in a configuration template from an environment variable",
+          "command": "docker run --rm -i -e HOST=example.com --entrypoint envsubst ghcr.io/randomcontainers/gettext '$HOST' < nginx.conf.template"
+        }
+      ],
+      "source_release": true,
+      "default": {
+        "kind": "slim"
+      },
+      "combos": [],
+      "public": true,
+      "default_ready": true,
+      "stale": false,
+      "updated": "2027-01-01T02:09:00Z",
+      "variants": [
+        {
+          "flavour": "default",
+          "distro": "ubuntu",
+          "version": "1.0",
+          "tags": [
+            "latest",
+            "1.0",
+            "1",
+            "ubuntu",
+            "1.0-ubuntu",
+            "1-ubuntu",
+            "1.0-ubuntu26.04"
+          ],
+          "digest": "sha256:5c34aff4f0f61629c18bacc296c8192363ba7b50bdf9c47336cd9a8c6eaf6b49",
+          "size": {
+            "linux/amd64": 73949791,
+            "linux/arm64": 72681698
+          }
+        },
+        {
+          "flavour": "default",
+          "distro": "alpine",
+          "version": "1.0",
+          "tags": [
+            "alpine",
+            "1.0-alpine",
+            "1-alpine",
+            "1.0-alpine3.24"
+          ],
+          "digest": "sha256:b86cc942ff903dc6323b718ba1305eb1c09614565cce96a9c1503584c9c31acd",
+          "size": {
+            "linux/amd64": 13243152,
+            "linux/arm64": 13905915
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "ubuntu",
+          "version": "1.0",
+          "tags": [
+            "slim",
+            "1.0-slim",
+            "1-slim",
+            "slim-ubuntu",
+            "1.0-slim-ubuntu",
+            "1-slim-ubuntu",
+            "1.0-slim-ubuntu26.04"
+          ],
+          "digest": "sha256:5c34aff4f0f61629c18bacc296c8192363ba7b50bdf9c47336cd9a8c6eaf6b49",
+          "size": {
+            "linux/amd64": 73949791,
+            "linux/arm64": 72681698
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "alpine",
+          "version": "1.0",
+          "tags": [
+            "slim-alpine",
+            "1.0-slim-alpine",
+            "1-slim-alpine",
+            "1.0-slim-alpine3.24"
+          ],
+          "digest": "sha256:b86cc942ff903dc6323b718ba1305eb1c09614565cce96a9c1503584c9c31acd",
+          "size": {
+            "linux/amd64": 13243152,
+            "linux/arm64": 13905915
+          }
+        }
+      ]
+    },
+    {
       "name": "ghostscript",
       "kind": "package",
       "title": "Ghostscript",
@@ -4546,6 +4656,99 @@
           "size": {
             "linux/amd64": 7637266,
             "linux/arm64": 8302447
+          }
+        }
+      ]
+    },
+    {
+      "name": "iverilog",
+      "kind": "package",
+      "title": "Icarus Verilog",
+      "summary": "Compiles Verilog and SystemVerilog designs and simulates them, with VCD, FST and LXT waveform output and translation to BLIF, VHDL and Verilog-95.",
+      "homepage": "https://steveicarus.github.io/iverilog/",
+      "repository": "https://github.com/randomcontainers/iverilog",
+      "license": "GPL-2.0-or-later AND LGPL-2.0-or-later AND LGPL-2.1-or-later AND MIT AND BSD-2-Clause AND LicenseRef-Jenkins-hash",
+      "version": "13.0",
+      "versioning": "loose",
+      "examples": [],
+      "source_release": true,
+      "default": {
+        "kind": "slim"
+      },
+      "combos": [],
+      "public": true,
+      "default_ready": true,
+      "stale": false,
+      "updated": "2027-01-01T01:58:07Z",
+      "variants": [
+        {
+          "flavour": "default",
+          "distro": "ubuntu",
+          "version": "13.0",
+          "tags": [
+            "latest",
+            "13.0",
+            "13",
+            "ubuntu",
+            "13.0-ubuntu",
+            "13-ubuntu",
+            "13.0-ubuntu26.04"
+          ],
+          "digest": "sha256:8c4e005822cdd8c2d3955f5b46bbb25c06779db7b740f5e2b7abe058198657b7",
+          "size": {
+            "linux/amd64": 71116412,
+            "linux/arm64": 69693340
+          }
+        },
+        {
+          "flavour": "default",
+          "distro": "alpine",
+          "version": "13.0",
+          "tags": [
+            "alpine",
+            "13.0-alpine",
+            "13-alpine",
+            "13.0-alpine3.24"
+          ],
+          "digest": "sha256:66bdea6a6bc9e4328ce665448d75850126f7d969037f0328024a4e373b5a3be7",
+          "size": {
+            "linux/amd64": 11866001,
+            "linux/arm64": 12319272
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "ubuntu",
+          "version": "13.0",
+          "tags": [
+            "slim",
+            "13.0-slim",
+            "13-slim",
+            "slim-ubuntu",
+            "13.0-slim-ubuntu",
+            "13-slim-ubuntu",
+            "13.0-slim-ubuntu26.04"
+          ],
+          "digest": "sha256:8c4e005822cdd8c2d3955f5b46bbb25c06779db7b740f5e2b7abe058198657b7",
+          "size": {
+            "linux/amd64": 71116412,
+            "linux/arm64": 69693340
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "alpine",
+          "version": "13.0",
+          "tags": [
+            "slim-alpine",
+            "13.0-slim-alpine",
+            "13-slim-alpine",
+            "13.0-slim-alpine3.24"
+          ],
+          "digest": "sha256:66bdea6a6bc9e4328ce665448d75850126f7d969037f0328024a4e373b5a3be7",
+          "size": {
+            "linux/amd64": 11866001,
+            "linux/arm64": 12319272
           }
         }
       ]
@@ -11514,6 +11717,118 @@
       ]
     },
     {
+      "name": "xmlsec1",
+      "kind": "package",
+      "title": "xmlsec",
+      "summary": "Signs, verifies, encrypts and decrypts XML files with XML Signature and XML Encryption. Built from the signed xmlsec release with the distro's OpenSSL.",
+      "homepage": "https://www.aleksey.com/xmlsec/",
+      "repository": "https://github.com/randomcontainers/xmlsec1",
+      "license": "X11",
+      "version": "1.3.14",
+      "versioning": "semver",
+      "examples": [
+        {
+          "title": "Check the signature of a document against a CA certificate",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/xmlsec1 --verify --trusted-pem ca.pem signed.xml"
+        },
+        {
+          "title": "Fill in a signature template with a private key and its certificate",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/xmlsec1 --sign --lax-key-search --privkey-pem server.key,server.crt --output signed.xml template.xml"
+        },
+        {
+          "title": "Decrypt a document with an RSA private key",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/xmlsec1 --decrypt --lax-key-search --privkey-pem private.key --output plain.xml encrypted.xml"
+        }
+      ],
+      "source_release": false,
+      "default": {
+        "kind": "slim"
+      },
+      "combos": [],
+      "public": true,
+      "default_ready": true,
+      "stale": false,
+      "updated": "2027-01-01T02:00:17Z",
+      "variants": [
+        {
+          "flavour": "default",
+          "distro": "ubuntu",
+          "version": "1.3.14",
+          "tags": [
+            "latest",
+            "1.3.14",
+            "1.3",
+            "1",
+            "ubuntu",
+            "1.3.14-ubuntu",
+            "1.3-ubuntu",
+            "1-ubuntu",
+            "1.3.14-ubuntu26.04"
+          ],
+          "digest": "sha256:4cc746e3389b7c4deb52d5d72c5282d3c62b8b7c412efd2af7ad0be090c1da79",
+          "size": {
+            "linux/amd64": 69596846,
+            "linux/arm64": 68304504
+          }
+        },
+        {
+          "flavour": "default",
+          "distro": "alpine",
+          "version": "1.3.14",
+          "tags": [
+            "alpine",
+            "1.3.14-alpine",
+            "1.3-alpine",
+            "1-alpine",
+            "1.3.14-alpine3.24"
+          ],
+          "digest": "sha256:30f486c16be9c12b679f2ce0afedd8afcfc3dbc97ef692ce3006b5fb12bf0dc1",
+          "size": {
+            "linux/amd64": 9166006,
+            "linux/arm64": 9792480
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "ubuntu",
+          "version": "1.3.14",
+          "tags": [
+            "slim",
+            "1.3.14-slim",
+            "1.3-slim",
+            "1-slim",
+            "slim-ubuntu",
+            "1.3.14-slim-ubuntu",
+            "1.3-slim-ubuntu",
+            "1-slim-ubuntu",
+            "1.3.14-slim-ubuntu26.04"
+          ],
+          "digest": "sha256:4cc746e3389b7c4deb52d5d72c5282d3c62b8b7c412efd2af7ad0be090c1da79",
+          "size": {
+            "linux/amd64": 69596846,
+            "linux/arm64": 68304504
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "alpine",
+          "version": "1.3.14",
+          "tags": [
+            "slim-alpine",
+            "1.3.14-slim-alpine",
+            "1.3-slim-alpine",
+            "1-slim-alpine",
+            "1.3.14-slim-alpine3.24"
+          ],
+          "digest": "sha256:30f486c16be9c12b679f2ce0afedd8afcfc3dbc97ef692ce3006b5fb12bf0dc1",
+          "size": {
+            "linux/amd64": 9166006,
+            "linux/arm64": 9792480
+          }
+        }
+      ]
+    },
+    {
       "name": "xmlstarlet",
       "kind": "package",
       "title": "XMLStarlet",
@@ -12006,6 +12321,41 @@
           }
         }
       ]
+    },
+    {
+      "name": "yosys",
+      "kind": "package",
+      "title": "Yosys",
+      "summary": "Synthesizes Verilog designs into netlists for FPGAs and standard cell libraries, and checks and simulates them, with the ABC logic optimizer built in.",
+      "homepage": "https://yosyshq.net/yosys/",
+      "repository": "https://github.com/randomcontainers/yosys",
+      "license": "ISC AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND BSD-3-Clause-flex AND MIT AND MIT-Modern-Variant AND Zlib AND bzip2-1.0.6 AND LicenseRef-Jenkins-hash AND LicenseRef-Public-Domain",
+      "version": "0.72",
+      "versioning": "loose",
+      "examples": [
+        {
+          "title": "Synthesize a design for iCE40 FPGAs, with a JSON netlist for nextpnr",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/yosys -p 'synth_ice40 -top top -json top.json' top.v"
+        },
+        {
+          "title": "Run the commands in a synthesis script",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/yosys -s synth.ys"
+        },
+        {
+          "title": "Open the Yosys prompt",
+          "command": "docker run --rm -it --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/yosys"
+        }
+      ],
+      "source_release": false,
+      "default": {
+        "kind": "slim"
+      },
+      "combos": [],
+      "public": true,
+      "default_ready": false,
+      "stale": false,
+      "updated": null,
+      "variants": []
     },
     {
       "name": "yt-dlp",
