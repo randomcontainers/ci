@@ -114,7 +114,8 @@ def test_yanked_release_is_skipped(packages):
     web.add_release("streamlink", "8.6.2", OLD, publisher="streamlink/streamlink")
     web.add_release("streamlink", "8.7.0", OLD, publisher="streamlink/streamlink", yanked=True)
     result = checker(FakeGitHub(), web).latest(packages["streamlink"])
-    assert result.chosen.version == "8.6.2" and result.refused == ["8.7.0 is yanked"]
+    assert result.chosen.version == "8.6.2"
+    assert result.waiting == ["8.7.0 is yanked"] and result.refused == result.stalled == []
 
 
 def test_cooldown(packages):

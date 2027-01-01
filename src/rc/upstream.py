@@ -530,7 +530,7 @@ class Checker:
         return http.follow(self.web, "HEAD", url).status == 200
 
     def check(self, upstream: Upstream, c: Candidate) -> tuple[str, str] | None:
-        """None when the candidate can be used, else (kind, reason) with kind waiting or refused."""
+        """None when the candidate can be used, else (kind, reason) with kind waiting, withdrawn or refused."""
         if upstream.source == "html-index" and not upstream.index_dated and c.published is None:
             url = upstream.artifact.url_for(c.version)
             resp = http.follow(self.web, "HEAD", url)
@@ -547,7 +547,7 @@ class Checker:
             return "waiting", f"was released {hours}h ago; the cooldown is {upstream.cooldown}"
         if upstream.source == "pypi":
             if any(f.get("yanked") for f in c.files):
-                return "refused", "is yanked"
+                return "withdrawn", "is yanked"
             problem = wheel_problem(c.files)
             if problem:
                 return "refused", problem
@@ -637,7 +637,7 @@ class Checker:
                 result.chosen = c
                 break
             kind, reason = verdict
-            (result.waiting if kind == "waiting" else result.refused).append(f"{c.version} {reason}")
+            (result.refused if kind == "refused" else result.waiting).append(f"{c.version} {reason}")
             age = self.now - c.published if c.published else None
             if kind == "waiting" and age is not None and age > duration(upstream.cooldown) + STALLED:
                 result.stalled.append(f"{c.version} {reason}, {age.days} days after its release")
