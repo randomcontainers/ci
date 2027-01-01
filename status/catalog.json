@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2027-01-01T03:20:16Z",
+  "generated": "2027-01-01T03:24:53Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -12356,7 +12356,7 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2027-01-01T02:06:08Z",
+      "updated": "2027-01-01T03:09:39Z",
       "variants": [
         {
           "flavour": "default",
@@ -12371,10 +12371,10 @@
             "0-ubuntu",
             "0.72-ubuntu26.04"
           ],
-          "digest": "sha256:87daaf3c2dcc7c53e7236bec483a97876ca882f7e6b487c6d33240271f2b5e33",
+          "digest": "sha256:939362ebf70624aa2673873b5a354c75851cd205f7680c32b90f424ab11b3ea2",
           "size": {
-            "linux/amd64": 102351237,
-            "linux/arm64": 100868041
+            "linux/amd64": 102351331,
+            "linux/arm64": 100868286
           }
         },
         {
@@ -12387,10 +12387,10 @@
             "0-alpine",
             "0.72-alpine3.24"
           ],
-          "digest": "sha256:ae2c070239473c7a904b430b2beebcfb1fda3504b8db0fcc667bd13b0fdcbfc0",
+          "digest": "sha256:13b9d06b9fe3ab7d059f44e65bbcbbba12ea1a7a5b6a730c19fea32f33414eb1",
           "size": {
-            "linux/amd64": 42839604,
-            "linux/arm64": 43207070
+            "linux/amd64": 42839653,
+            "linux/arm64": 43207081
           }
         },
         {
@@ -12406,10 +12406,10 @@
             "0-slim-ubuntu",
             "0.72-slim-ubuntu26.04"
           ],
-          "digest": "sha256:87daaf3c2dcc7c53e7236bec483a97876ca882f7e6b487c6d33240271f2b5e33",
+          "digest": "sha256:939362ebf70624aa2673873b5a354c75851cd205f7680c32b90f424ab11b3ea2",
           "size": {
-            "linux/amd64": 102351237,
-            "linux/arm64": 100868041
+            "linux/amd64": 102351331,
+            "linux/arm64": 100868286
           }
         },
         {
@@ -12422,10 +12422,10 @@
             "0-slim-alpine",
             "0.72-slim-alpine3.24"
           ],
-          "digest": "sha256:ae2c070239473c7a904b430b2beebcfb1fda3504b8db0fcc667bd13b0fdcbfc0",
+          "digest": "sha256:13b9d06b9fe3ab7d059f44e65bbcbbba12ea1a7a5b6a730c19fea32f33414eb1",
           "size": {
-            "linux/amd64": 42839604,
-            "linux/arm64": 43207070
+            "linux/amd64": 42839653,
+            "linux/arm64": 43207081
           }
         }
       ]
@@ -14870,9 +14870,42 @@
       "repository": "https://github.com/randomcontainers/yosys-iverilog",
       "license": "ISC AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND BSD-3-Clause-flex AND MIT AND MIT-Modern-Variant AND Zlib AND bzip2-1.0.6 AND LicenseRef-Jenkins-hash AND LicenseRef-Public-Domain AND GPL-2.0-or-later AND LGPL-2.0-or-later AND LGPL-2.1-or-later",
       "version": "0.72",
-      "public": false,
-      "updated": null,
-      "variants": []
+      "public": true,
+      "updated": "2027-01-01T03:24:53Z",
+      "variants": [
+        {
+          "flavour": "default",
+          "distro": "ubuntu",
+          "version": "0.72",
+          "tags": [
+            "latest",
+            "0.72",
+            "ubuntu",
+            "0.72-ubuntu",
+            "0.72-ubuntu26.04"
+          ],
+          "digest": "sha256:9e76bdceaa46a39179ea5cb9bd3235e13e24d56689e893d38a91093d9febda40",
+          "size": {
+            "linux/amd64": 105152119,
+            "linux/arm64": 103484213
+          }
+        },
+        {
+          "flavour": "default",
+          "distro": "alpine",
+          "version": "0.72",
+          "tags": [
+            "alpine",
+            "0.72-alpine",
+            "0.72-alpine3.24"
+          ],
+          "digest": "sha256:dbdbc9847f0a5d9887abc1ad41dba8de84a7752afa87b3cf464297cfddc38fa1",
+          "size": {
+            "linux/amd64": 45677323,
+            "linux/arm64": 45884881
+          }
+        }
+      ]
     },
     {
       "name": "yt-dlp-ffmpeg",
