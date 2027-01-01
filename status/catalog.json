@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2027-01-01T02:25:20Z",
+  "generated": "2027-01-01T03:09:36Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -4679,7 +4679,7 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2027-01-01T01:58:07Z",
+      "updated": "2027-01-01T03:09:36Z",
       "variants": [
         {
           "flavour": "default",
@@ -4694,10 +4694,10 @@
             "13-ubuntu",
             "13.0-ubuntu26.04"
           ],
-          "digest": "sha256:8c4e005822cdd8c2d3955f5b46bbb25c06779db7b740f5e2b7abe058198657b7",
+          "digest": "sha256:d402bb598ddea23a1d7505eefcdaf3bf52f09e51a56ac4a7169a594e984e87c7",
           "size": {
-            "linux/amd64": 71116412,
-            "linux/arm64": 69693340
+            "linux/amd64": 71116438,
+            "linux/arm64": 69693329
           }
         },
         {
@@ -4710,10 +4710,10 @@
             "13-alpine",
             "13.0-alpine3.24"
           ],
-          "digest": "sha256:66bdea6a6bc9e4328ce665448d75850126f7d969037f0328024a4e373b5a3be7",
+          "digest": "sha256:f346c0c830d81d577d997cc5655a670f762fe7a1f8d21256b2aea5eb77ea730c",
           "size": {
-            "linux/amd64": 11866001,
-            "linux/arm64": 12319272
+            "linux/amd64": 11866004,
+            "linux/arm64": 12319261
           }
         },
         {
@@ -4729,10 +4729,10 @@
             "13-slim-ubuntu",
             "13.0-slim-ubuntu26.04"
           ],
-          "digest": "sha256:8c4e005822cdd8c2d3955f5b46bbb25c06779db7b740f5e2b7abe058198657b7",
+          "digest": "sha256:d402bb598ddea23a1d7505eefcdaf3bf52f09e51a56ac4a7169a594e984e87c7",
           "size": {
-            "linux/amd64": 71116412,
-            "linux/arm64": 69693340
+            "linux/amd64": 71116438,
+            "linux/arm64": 69693329
           }
         },
         {
@@ -4745,10 +4745,10 @@
             "13-slim-alpine",
             "13.0-slim-alpine3.24"
           ],
-          "digest": "sha256:66bdea6a6bc9e4328ce665448d75850126f7d969037f0328024a4e373b5a3be7",
+          "digest": "sha256:f346c0c830d81d577d997cc5655a670f762fe7a1f8d21256b2aea5eb77ea730c",
           "size": {
-            "linux/amd64": 11866001,
-            "linux/arm64": 12319272
+            "linux/amd64": 11866004,
+            "linux/arm64": 12319261
           }
         }
       ]
@@ -5836,7 +5836,7 @@
       "homepage": "https://github.com/terryyin/lizard",
       "repository": "https://github.com/randomcontainers/lizard",
       "license": "MIT AND BSD-2-Clause AND MPL-2.0 AND Apache-2.0 AND BSD-3-Clause AND ISC AND PSF-2.0",
-      "version": "1.26.2",
+      "version": "1.26.3",
       "versioning": "semver",
       "examples": [
         {
@@ -12350,7 +12350,9 @@
       "default": {
         "kind": "slim"
       },
-      "combos": [],
+      "combos": [
+        "yosys-iverilog"
+      ],
       "public": true,
       "default_ready": true,
       "stale": false,
@@ -13487,7 +13489,7 @@
       "summary": "Lizard with Cppcheck, to check C and C++ code for complexity and for bugs in one image.",
       "repository": "https://github.com/randomcontainers/lizard-cppcheck",
       "license": "MIT AND BSD-2-Clause AND MPL-2.0 AND Apache-2.0 AND BSD-3-Clause AND ISC AND PSF-2.0 AND GPL-3.0-or-later AND Zlib AND 0BSD",
-      "version": "1.26.2",
+      "version": "1.26.3",
       "public": true,
       "updated": "2026-12-30T00:25:43Z",
       "variants": [
@@ -14853,6 +14855,24 @@
           }
         }
       ]
+    },
+    {
+      "name": "yosys-iverilog",
+      "kind": "combo",
+      "owner": "yosys",
+      "members": [
+        "yosys",
+        "iverilog"
+      ],
+      "base": "yosys",
+      "title": "Yosys + Icarus Verilog",
+      "summary": "Yosys with Icarus Verilog, to synthesize a design and simulate the resulting netlist with the same test bench.",
+      "repository": "https://github.com/randomcontainers/yosys-iverilog",
+      "license": "ISC AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND BSD-3-Clause-flex AND MIT AND MIT-Modern-Variant AND Zlib AND bzip2-1.0.6 AND LicenseRef-Jenkins-hash AND LicenseRef-Public-Domain AND GPL-2.0-or-later AND LGPL-2.0-or-later AND LGPL-2.1-or-later",
+      "version": "0.72",
+      "public": false,
+      "updated": null,
+      "variants": []
     },
     {
       "name": "yt-dlp-ffmpeg",
