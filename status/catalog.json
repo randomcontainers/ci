@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-31T22:21:10Z",
+  "generated": "2027-01-01T01:54:15Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -56,8 +56,8 @@
       "combos": [],
       "public": true,
       "default_ready": true,
-      "stale": false,
-      "updated": "2026-12-31T16:46:41Z",
+      "stale": true,
+      "updated": "2026-12-31T22:21:34Z",
       "variants": [
         {
           "flavour": "default",
@@ -88,10 +88,10 @@
             "26-alpine",
             "26.07-alpine3.24"
           ],
-          "digest": "sha256:82bb45ad4f60291f79b0a1b2cfdec7311db10dd6f3c012a11406736d955a05f6",
+          "digest": "sha256:3037281403605baa01951dcf23b503d23c40b5003240dbeadfbc7f73d9a973ed",
           "size": {
-            "linux/amd64": 10508465,
-            "linux/arm64": 11062440
+            "linux/amd64": 10508474,
+            "linux/arm64": 11062452
           }
         },
         {
@@ -123,10 +123,10 @@
             "26-slim-alpine",
             "26.07-slim-alpine3.24"
           ],
-          "digest": "sha256:82bb45ad4f60291f79b0a1b2cfdec7311db10dd6f3c012a11406736d955a05f6",
+          "digest": "sha256:3037281403605baa01951dcf23b503d23c40b5003240dbeadfbc7f73d9a973ed",
           "size": {
-            "linux/amd64": 10508465,
-            "linux/arm64": 11062440
+            "linux/amd64": 10508474,
+            "linux/arm64": 11062452
           }
         }
       ]
@@ -1204,6 +1204,127 @@
       ]
     },
     {
+      "name": "cookiecutter",
+      "kind": "package",
+      "title": "Cookiecutter",
+      "summary": "Generates projects from templates in Git repositories, zip files or local directories, asking for the values to fill in.",
+      "homepage": "https://github.com/cookiecutter/cookiecutter",
+      "repository": "https://github.com/randomcontainers/cookiecutter",
+      "license": "BSD-3-Clause AND MIT AND Apache-2.0 AND BSD-2-Clause AND MPL-2.0 AND ISC AND PSF-2.0 AND Artistic-1.0-Perl",
+      "version": "2.7.1",
+      "versioning": "semver",
+      "examples": [
+        {
+          "title": "Generate a project from a template on GitHub, answering its questions in the terminal",
+          "command": "docker run --rm -it --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/cookiecutter gh:<owner>/<template>"
+        },
+        {
+          "title": "Generate a project without questions, from a tag of the template",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/cookiecutter --no-input -c <tag> gh:<owner>/<template> project_name=\"My Project\""
+        },
+        {
+          "title": "Generate a project from a template in a local directory, without running its hooks",
+          "command": "docker run --rm -it --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/cookiecutter --accept-hooks no ./my-template"
+        }
+      ],
+      "source_release": false,
+      "default": {
+        "kind": "combo",
+        "combo": "cookiecutter-openssh-client",
+        "with": [
+          "openssh-client"
+        ],
+        "base": "cookiecutter",
+        "summary": "Cookiecutter with the OpenSSH client, for templates in Git repositories reached over SSH.",
+        "license": "BSD-3-Clause AND MIT AND Apache-2.0 AND BSD-2-Clause AND MPL-2.0 AND ISC AND PSF-2.0 AND Artistic-1.0-Perl AND SSH-OpenSSH"
+      },
+      "combos": [
+        "cookiecutter-openssh-client"
+      ],
+      "public": true,
+      "default_ready": true,
+      "stale": false,
+      "updated": "2026-12-23T13:21:01Z",
+      "variants": [
+        {
+          "flavour": "default",
+          "distro": "ubuntu",
+          "version": "2.7.1",
+          "tags": [
+            "latest",
+            "2.7.1",
+            "2.7",
+            "2",
+            "ubuntu",
+            "2.7.1-ubuntu",
+            "2.7-ubuntu",
+            "2-ubuntu",
+            "2.7.1-ubuntu26.04"
+          ],
+          "digest": "sha256:70114e07c710bb0b90f33ecfa18fd7ea972ecee735fc36c32d846b1f43edde86",
+          "size": {
+            "linux/amd64": 123012138,
+            "linux/arm64": 121290106
+          }
+        },
+        {
+          "flavour": "default",
+          "distro": "alpine",
+          "version": "2.7.1",
+          "tags": [
+            "alpine",
+            "2.7.1-alpine",
+            "2.7-alpine",
+            "2-alpine",
+            "2.7.1-alpine3.24"
+          ],
+          "digest": "sha256:10155bee27adaf964c43611ceaa2402b4b4caa82d15026c351eea33ebfaa0efb",
+          "size": {
+            "linux/amd64": 44186404,
+            "linux/arm64": 44695233
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "ubuntu",
+          "version": "2.7.1",
+          "tags": [
+            "slim",
+            "2.7.1-slim",
+            "2.7-slim",
+            "2-slim",
+            "slim-ubuntu",
+            "2.7.1-slim-ubuntu",
+            "2.7-slim-ubuntu",
+            "2-slim-ubuntu",
+            "2.7.1-slim-ubuntu26.04"
+          ],
+          "digest": "sha256:3e0cfc30e7910e2a488a8f74d91eef0441025cde97d9c8a4ef0391baf7a9e7de",
+          "size": {
+            "linux/amd64": 120740381,
+            "linux/arm64": 119054834
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "alpine",
+          "version": "2.7.1",
+          "tags": [
+            "slim-alpine",
+            "2.7.1-slim-alpine",
+            "2.7-slim-alpine",
+            "2-slim-alpine",
+            "2.7.1-slim-alpine3.24"
+          ],
+          "digest": "sha256:3d8cd960f05884391b73b58baad3d8e08d5884b33dd499cb89d49ca20e881c20",
+          "size": {
+            "linux/amd64": 41898546,
+            "linux/arm64": 42451605
+          }
+        }
+      ]
+    },
+    {
       "name": "copier",
       "kind": "package",
       "title": "Copier",
@@ -1688,7 +1809,7 @@
       "homepage": "https://djlint.com/",
       "repository": "https://github.com/randomcontainers/djlint",
       "license": "GPL-3.0-or-later AND MIT AND MPL-2.0 AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND PSF-2.0 AND CNRI-Python",
-      "version": "1.55.3",
+      "version": "1.55.6",
       "versioning": "semver",
       "examples": [
         {
@@ -1767,39 +1888,39 @@
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "1.55.3",
+          "version": "1.55.6",
           "tags": [
             "slim",
-            "1.55.3-slim",
+            "1.55.6-slim",
             "1.55-slim",
             "1-slim",
             "slim-ubuntu",
-            "1.55.3-slim-ubuntu",
+            "1.55.6-slim-ubuntu",
             "1.55-slim-ubuntu",
             "1-slim-ubuntu",
-            "1.55.3-slim-ubuntu26.04"
+            "1.55.6-slim-ubuntu26.04"
           ],
-          "digest": "sha256:bf47e3ddb86e9ed3b8a64a838673698ef14ea456ce1c26ac471c188857292e7e",
+          "digest": "sha256:a9420a2f53073a69a589acb4fbf7c07a6e4b75f8bde6efe18981a32b61c64841",
           "size": {
-            "linux/amd64": 91148415,
-            "linux/arm64": 89921518
+            "linux/amd64": 91253704,
+            "linux/arm64": 90032297
           }
         },
         {
           "flavour": "slim",
           "distro": "alpine",
-          "version": "1.55.3",
+          "version": "1.55.6",
           "tags": [
             "slim-alpine",
-            "1.55.3-slim-alpine",
+            "1.55.6-slim-alpine",
             "1.55-slim-alpine",
             "1-slim-alpine",
-            "1.55.3-slim-alpine3.24"
+            "1.55.6-slim-alpine3.24"
           ],
-          "digest": "sha256:c91db150a09db5fcabdc90b36e04e90ec4c3006f3886863269d182860d446473",
+          "digest": "sha256:b98e1410b56d6e127c66a6f5267913f238c25214c5453e05a9e0f149168471fc",
           "size": {
-            "linux/amd64": 33739465,
-            "linux/arm64": 34295287
+            "linux/amd64": 33850164,
+            "linux/arm64": 34406426
           }
         }
       ]
@@ -2290,7 +2411,7 @@
       "homepage": "https://exiftool.org/",
       "repository": "https://github.com/randomcontainers/exiftool",
       "license": "(Artistic-1.0-Perl OR GPL-1.0-or-later) AND GPL-2.0-or-later AND CC-BY-4.0",
-      "version": "13.71",
+      "version": "13.72",
       "versioning": "loose",
       "examples": [
         {
@@ -2327,76 +2448,76 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-27T01:52:19Z",
+      "updated": "2026-12-31T22:24:11Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "13.71",
+          "version": "13.72",
           "tags": [
             "latest",
-            "13.71",
+            "13.72",
             "13",
             "ubuntu",
-            "13.71-ubuntu",
+            "13.72-ubuntu",
             "13-ubuntu",
-            "13.71-ubuntu26.04"
+            "13.72-ubuntu26.04"
           ],
-          "digest": "sha256:e429b4d3b75ba7c2320b312d03fffd3506ed228182f603de9e71d053ef380af5",
+          "digest": "sha256:56de915d113b0836bfb29c114e1e1ed6708367474b738aa8e1d2d3d38bc62c15",
           "size": {
-            "linux/amd64": 104657889,
-            "linux/arm64": 102640306
+            "linux/amd64": 104670228,
+            "linux/arm64": 102653138
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "13.71",
+          "version": "13.72",
           "tags": [
             "alpine",
-            "13.71-alpine",
+            "13.72-alpine",
             "13-alpine",
-            "13.71-alpine3.24"
+            "13.72-alpine3.24"
           ],
-          "digest": "sha256:1c8bfb4f6835a0da50e0bf58a760cbf0ec77eb8473e64c16b47b9f3f3c48040e",
+          "digest": "sha256:c47bde69f7f7691acfe00c4cd4ade2f2af846849993f544e36c035e2e80be19c",
           "size": {
-            "linux/amd64": 46204415,
-            "linux/arm64": 46940518
+            "linux/amd64": 46653604,
+            "linux/arm64": 47396420
           }
         },
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "13.71",
+          "version": "13.72",
           "tags": [
             "slim",
-            "13.71-slim",
+            "13.72-slim",
             "13-slim",
             "slim-ubuntu",
-            "13.71-slim-ubuntu",
+            "13.72-slim-ubuntu",
             "13-slim-ubuntu",
-            "13.71-slim-ubuntu26.04"
+            "13.72-slim-ubuntu26.04"
           ],
-          "digest": "sha256:f8fc663fdbeb0a8786a3359b37e3506a3af994bc4eac85bd4c40512bfea29981",
+          "digest": "sha256:e1174b09c32f021969232de4a9159f1b7322e5a8a0cebb1ae103e78030cd8e7f",
           "size": {
-            "linux/amd64": 86316271,
-            "linux/arm64": 85015518
+            "linux/amd64": 86329429,
+            "linux/arm64": 85028486
           }
         },
         {
           "flavour": "slim",
           "distro": "alpine",
-          "version": "13.71",
+          "version": "13.72",
           "tags": [
             "slim-alpine",
-            "13.71-slim-alpine",
+            "13.72-slim-alpine",
             "13-slim-alpine",
-            "13.71-slim-alpine3.24"
+            "13.72-slim-alpine3.24"
           ],
-          "digest": "sha256:ccd56e9cdcebe4f022a296215a8b5f6643281289edbea9ea21690b2ebca139dd",
+          "digest": "sha256:ec84fc501a9ca43c48ba9b94057c9e5c7523ffefa554d61dd508b17954b7a918",
           "size": {
-            "linux/amd64": 23757403,
-            "linux/arm64": 24363185
+            "linux/amd64": 24204737,
+            "linux/arm64": 24820607
           }
         }
       ]
@@ -2515,7 +2636,7 @@
       "homepage": "https://github.com/slhck/ffmpeg-normalize",
       "repository": "https://github.com/randomcontainers/ffmpeg-normalize",
       "license": "MIT AND GPL-2.0-or-later AND MPL-2.0 AND BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND ISC AND PSF-2.0",
-      "version": "1.47.9",
+      "version": "1.47.10",
       "versioning": "semver",
       "examples": [
         {
@@ -2556,82 +2677,82 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-31T01:40:56Z",
+      "updated": "2026-12-31T22:24:25Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "1.47.9",
+          "version": "1.47.10",
           "tags": [
             "latest",
-            "1.47.9",
+            "1.47.10",
             "1.47",
             "1",
             "ubuntu",
-            "1.47.9-ubuntu",
+            "1.47.10-ubuntu",
             "1.47-ubuntu",
             "1-ubuntu",
-            "1.47.9-ubuntu26.04"
+            "1.47.10-ubuntu26.04"
           ],
-          "digest": "sha256:f4bf32c7aca61e7a27ae06f907cdc65922d7e857aa969c44331fe05cec962327",
+          "digest": "sha256:96a6a7a22f6b187164a5da9eb609f52ed93aa6d35aaf56d4006d9b06fc83a3b0",
           "size": {
-            "linux/amd64": 135702672,
-            "linux/arm64": 133371832
+            "linux/amd64": 135702549,
+            "linux/arm64": 133371557
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "1.47.9",
+          "version": "1.47.10",
           "tags": [
             "alpine",
-            "1.47.9-alpine",
+            "1.47.10-alpine",
             "1.47-alpine",
             "1-alpine",
-            "1.47.9-alpine3.24"
+            "1.47.10-alpine3.24"
           ],
-          "digest": "sha256:8e0fe7d63bba43a21a436d0debace3b8d09a1238a2af745d602d7db74c109198",
+          "digest": "sha256:34fc787a2e8b3668ae14da437bc77351f0fad51cab0500f22407b45035e626c5",
           "size": {
-            "linux/amd64": 78080368,
-            "linux/arm64": 76545252
+            "linux/amd64": 78080428,
+            "linux/arm64": 76545080
           }
         },
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "1.47.9",
+          "version": "1.47.10",
           "tags": [
             "slim",
-            "1.47.9-slim",
+            "1.47.10-slim",
             "1.47-slim",
             "1-slim",
             "slim-ubuntu",
-            "1.47.9-slim-ubuntu",
+            "1.47.10-slim-ubuntu",
             "1.47-slim-ubuntu",
             "1-slim-ubuntu",
-            "1.47.9-slim-ubuntu26.04"
+            "1.47.10-slim-ubuntu26.04"
           ],
-          "digest": "sha256:aa7a8405ff0290b5311eeea3cc02e2a99c1fb9e3509bd252d62e06437dc32edf",
+          "digest": "sha256:6229fc2f71b1a6d57254714e404118e761d513c304ea57a2c7a57cee92468a99",
           "size": {
-            "linux/amd64": 90764124,
-            "linux/arm64": 89481314
+            "linux/amd64": 90764056,
+            "linux/arm64": 89481086
           }
         },
         {
           "flavour": "slim",
           "distro": "alpine",
-          "version": "1.47.9",
+          "version": "1.47.10",
           "tags": [
             "slim-alpine",
-            "1.47.9-slim-alpine",
+            "1.47.10-slim-alpine",
             "1.47-slim-alpine",
             "1-slim-alpine",
-            "1.47.9-slim-alpine3.24"
+            "1.47.10-slim-alpine3.24"
           ],
-          "digest": "sha256:1e36cf6178073b941e1b426c203860e30c8c71c206204cf757294c2d55af707c",
+          "digest": "sha256:b0f32f4d631c8cf81ae41465e9428f7c7b9c30d27060b65e1cee441691c79484",
           "size": {
-            "linux/amd64": 33324136,
-            "linux/arm64": 33851660
+            "linux/amd64": 33324200,
+            "linux/arm64": 33851515
           }
         }
       ]
@@ -4194,6 +4315,122 @@
       ]
     },
     {
+      "name": "internetarchive",
+      "kind": "package",
+      "title": "internetarchive",
+      "summary": "The ia command, which searches, downloads and uploads items on the Internet Archive (archive.org) and edits their metadata.",
+      "homepage": "https://github.com/jjjake/internetarchive",
+      "repository": "https://github.com/randomcontainers/internetarchive",
+      "license": "AGPL-3.0-only AND MPL-2.0 AND MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND PSF-2.0",
+      "version": "5.13.0",
+      "versioning": "semver",
+      "examples": [
+        {
+          "title": "List the files of an item",
+          "command": "docker run --rm ghcr.io/randomcontainers/internetarchive list nasa"
+        },
+        {
+          "title": "Download the JPEG files of an item into a directory named after it",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/internetarchive download nasa --glob '*.jpg'"
+        },
+        {
+          "title": "Search and print the identifiers of the items found",
+          "command": "docker run --rm ghcr.io/randomcontainers/internetarchive search 'collection:nasa AND mediatype:image' --itemlist"
+        },
+        {
+          "title": "Upload a file to a new item, with the keys from the environment",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work:ro\" -e IA_ACCESS_KEY_ID -e IA_SECRET_ACCESS_KEY ghcr.io/randomcontainers/internetarchive upload my-item scan.pdf --metadata title:\"My scan\" --metadata mediatype:texts"
+        }
+      ],
+      "source_release": false,
+      "default": {
+        "kind": "slim"
+      },
+      "combos": [],
+      "public": true,
+      "default_ready": true,
+      "stale": false,
+      "updated": "2026-12-23T13:21:30Z",
+      "variants": [
+        {
+          "flavour": "default",
+          "distro": "ubuntu",
+          "version": "5.13.0",
+          "tags": [
+            "latest",
+            "5.13.0",
+            "5.13",
+            "5",
+            "ubuntu",
+            "5.13.0-ubuntu",
+            "5.13-ubuntu",
+            "5-ubuntu",
+            "5.13.0-ubuntu26.04"
+          ],
+          "digest": "sha256:0d61bebbd2900c159431af363f240706dec5e807780b76861be995e93ed5ce92",
+          "size": {
+            "linux/amd64": 87505907,
+            "linux/arm64": 86203920
+          }
+        },
+        {
+          "flavour": "default",
+          "distro": "alpine",
+          "version": "5.13.0",
+          "tags": [
+            "alpine",
+            "5.13.0-alpine",
+            "5.13-alpine",
+            "5-alpine",
+            "5.13.0-alpine3.24"
+          ],
+          "digest": "sha256:e1515bb6fd1b66c58b114796fd717d37537369fcd928febed5dccf7634b5a927",
+          "size": {
+            "linux/amd64": 29629960,
+            "linux/arm64": 30128309
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "ubuntu",
+          "version": "5.13.0",
+          "tags": [
+            "slim",
+            "5.13.0-slim",
+            "5.13-slim",
+            "5-slim",
+            "slim-ubuntu",
+            "5.13.0-slim-ubuntu",
+            "5.13-slim-ubuntu",
+            "5-slim-ubuntu",
+            "5.13.0-slim-ubuntu26.04"
+          ],
+          "digest": "sha256:0d61bebbd2900c159431af363f240706dec5e807780b76861be995e93ed5ce92",
+          "size": {
+            "linux/amd64": 87505907,
+            "linux/arm64": 86203920
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "alpine",
+          "version": "5.13.0",
+          "tags": [
+            "slim-alpine",
+            "5.13.0-slim-alpine",
+            "5.13-slim-alpine",
+            "5-slim-alpine",
+            "5.13.0-slim-alpine3.24"
+          ],
+          "digest": "sha256:e1515bb6fd1b66c58b114796fd717d37537369fcd928febed5dccf7634b5a927",
+          "size": {
+            "linux/amd64": 29629960,
+            "linux/arm64": 30128309
+          }
+        }
+      ]
+    },
+    {
       "name": "iperf3",
       "kind": "package",
       "title": "iperf3",
@@ -4550,6 +4787,234 @@
           "size": {
             "linux/amd64": 15576441,
             "linux/arm64": 15470709
+          }
+        }
+      ]
+    },
+    {
+      "name": "jupytext",
+      "kind": "package",
+      "title": "Jupytext",
+      "summary": "Converts Jupyter notebooks to Python scripts or Markdown and back, checks the round trip and keeps notebook and text file in sync.",
+      "homepage": "https://jupytext.org/",
+      "repository": "https://github.com/randomcontainers/jupytext",
+      "license": "MIT AND BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MPL-2.0 AND ISC AND PSF-2.0 AND Apache-2.0 WITH LLVM-exception AND GPL-3.0-or-later WITH GCC-exception-3.1",
+      "version": "1.19.8",
+      "versioning": "semver",
+      "examples": [
+        {
+          "title": "Convert a notebook to a Python script",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/jupytext --to py:percent notebook.ipynb"
+        },
+        {
+          "title": "Convert a Markdown file to a notebook",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/jupytext --to ipynb tutorial.md"
+        },
+        {
+          "title": "Check that a notebook survives the conversion to a script and back",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/jupytext --to py:percent --test notebook.ipynb"
+        }
+      ],
+      "source_release": true,
+      "default": {
+        "kind": "slim"
+      },
+      "combos": [],
+      "public": true,
+      "default_ready": true,
+      "stale": false,
+      "updated": "2027-01-01T01:54:15Z",
+      "variants": [
+        {
+          "flavour": "default",
+          "distro": "ubuntu",
+          "version": "1.19.8",
+          "tags": [
+            "latest",
+            "1.19.8",
+            "1.19",
+            "1",
+            "ubuntu",
+            "1.19.8-ubuntu",
+            "1.19-ubuntu",
+            "1-ubuntu",
+            "1.19.8-ubuntu26.04"
+          ],
+          "digest": "sha256:4ab84d82de5de535abf787cb086f68ec34d6c0d4904d1aa2be31520a42cb0e0f",
+          "size": {
+            "linux/amd64": 89332215,
+            "linux/arm64": 88036832
+          }
+        },
+        {
+          "flavour": "default",
+          "distro": "alpine",
+          "version": "1.19.8",
+          "tags": [
+            "alpine",
+            "1.19.8-alpine",
+            "1.19-alpine",
+            "1-alpine",
+            "1.19.8-alpine3.24"
+          ],
+          "digest": "sha256:b0b0743e79af3a8e62cb06da62d45defdbd5c4da82d183cde95dd642ac6a1fc5",
+          "size": {
+            "linux/amd64": 31673582,
+            "linux/arm64": 32133995
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "ubuntu",
+          "version": "1.19.8",
+          "tags": [
+            "slim",
+            "1.19.8-slim",
+            "1.19-slim",
+            "1-slim",
+            "slim-ubuntu",
+            "1.19.8-slim-ubuntu",
+            "1.19-slim-ubuntu",
+            "1-slim-ubuntu",
+            "1.19.8-slim-ubuntu26.04"
+          ],
+          "digest": "sha256:9cbbfcf7e55f76f7c2a3a2fc4f3683e92490449c2430d3443cdb0a9ab5a0ae42",
+          "size": {
+            "linux/amd64": 89331893,
+            "linux/arm64": 88039509
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "alpine",
+          "version": "1.19.8",
+          "tags": [
+            "slim-alpine",
+            "1.19.8-slim-alpine",
+            "1.19-slim-alpine",
+            "1-slim-alpine",
+            "1.19.8-slim-alpine3.24"
+          ],
+          "digest": "sha256:b0b0743e79af3a8e62cb06da62d45defdbd5c4da82d183cde95dd642ac6a1fc5",
+          "size": {
+            "linux/amd64": 31673582,
+            "linux/arm64": 32133995
+          }
+        }
+      ]
+    },
+    {
+      "name": "latexindent",
+      "kind": "package",
+      "title": "latexindent",
+      "summary": "Indents LaTeX source files, aligns tables at their ampersands and, on request, changes line breaks. Configured with YAML files.",
+      "homepage": "https://github.com/cmhughes/latexindent.pl",
+      "repository": "https://github.com/randomcontainers/latexindent",
+      "license": "GPL-3.0-or-later",
+      "version": "4.0.3",
+      "versioning": "semver",
+      "examples": [
+        {
+          "title": "Print an indented copy of a file",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/latexindent paper.tex"
+        },
+        {
+          "title": "Indent files in place, with a backup of each file that changes",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/latexindent -s -wd paper.tex chapters/intro.tex"
+        },
+        {
+          "title": "Fail when a file is not indented, for CI",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/latexindent -s --check paper.tex"
+        },
+        {
+          "title": "Indent with two spaces instead of a tab",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/latexindent -y=\"defaultIndent:'  '\" paper.tex"
+        }
+      ],
+      "source_release": true,
+      "default": {
+        "kind": "slim"
+      },
+      "combos": [],
+      "public": true,
+      "default_ready": true,
+      "stale": false,
+      "updated": "2026-12-23T13:20:42Z",
+      "variants": [
+        {
+          "flavour": "default",
+          "distro": "ubuntu",
+          "version": "4.0.3",
+          "tags": [
+            "latest",
+            "4.0.3",
+            "4.0",
+            "4",
+            "ubuntu",
+            "4.0.3-ubuntu",
+            "4.0-ubuntu",
+            "4-ubuntu",
+            "4.0.3-ubuntu26.04"
+          ],
+          "digest": "sha256:1d6f3721fed55718c48ac1aec9bbf42d6ac1c35454d302d78493717d6bf5a1a4",
+          "size": {
+            "linux/amd64": 80851476,
+            "linux/arm64": 79548941
+          }
+        },
+        {
+          "flavour": "default",
+          "distro": "alpine",
+          "version": "4.0.3",
+          "tags": [
+            "alpine",
+            "4.0.3-alpine",
+            "4.0-alpine",
+            "4-alpine",
+            "4.0.3-alpine3.24"
+          ],
+          "digest": "sha256:2defed0edad3896a17569c2794c341cd2d2d4173c4158e045e961effe82514c7",
+          "size": {
+            "linux/amd64": 18022520,
+            "linux/arm64": 18626635
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "ubuntu",
+          "version": "4.0.3",
+          "tags": [
+            "slim",
+            "4.0.3-slim",
+            "4.0-slim",
+            "4-slim",
+            "slim-ubuntu",
+            "4.0.3-slim-ubuntu",
+            "4.0-slim-ubuntu",
+            "4-slim-ubuntu",
+            "4.0.3-slim-ubuntu26.04"
+          ],
+          "digest": "sha256:1d6f3721fed55718c48ac1aec9bbf42d6ac1c35454d302d78493717d6bf5a1a4",
+          "size": {
+            "linux/amd64": 80851476,
+            "linux/arm64": 79548941
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "alpine",
+          "version": "4.0.3",
+          "tags": [
+            "slim-alpine",
+            "4.0.3-slim-alpine",
+            "4.0-slim-alpine",
+            "4-slim-alpine",
+            "4.0.3-slim-alpine3.24"
+          ],
+          "digest": "sha256:2defed0edad3896a17569c2794c341cd2d2d4173c4158e045e961effe82514c7",
+          "size": {
+            "linux/amd64": 18022520,
+            "linux/arm64": 18626635
           }
         }
       ]
@@ -5756,6 +6221,122 @@
       ]
     },
     {
+      "name": "minisign",
+      "kind": "package",
+      "title": "Minisign",
+      "summary": "Signs files and verifies signatures, with post-quantum SLH-DSA keys by default and Ed25519 keys as an option.",
+      "homepage": "https://jedisct1.github.io/minisign/",
+      "repository": "https://github.com/randomcontainers/minisign",
+      "license": "ISC",
+      "version": "2.0.1",
+      "versioning": "semver",
+      "examples": [
+        {
+          "title": "Create a key pair, with the secret key in ~/.minisign and the public key in the current directory",
+          "command": "mkdir -p ~/.minisign && docker run --rm -it --user \"$(id -u):$(id -g)\" -v \"$HOME/.minisign:/keys\" -v \"$PWD:/work\" ghcr.io/randomcontainers/minisign -G -s /keys/minisign2.key"
+        },
+        {
+          "title": "Sign a file",
+          "command": "docker run --rm -it --user \"$(id -u):$(id -g)\" -v \"$HOME/.minisign:/keys:ro\" -v \"$PWD:/work\" ghcr.io/randomcontainers/minisign -S -s /keys/minisign2.key -m release.tar.gz"
+        },
+        {
+          "title": "Verify a file with a public key file",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work:ro\" ghcr.io/randomcontainers/minisign -V -p minisign2.pub -m release.tar.gz"
+        },
+        {
+          "title": "Verify a file with a public key given as text",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work:ro\" ghcr.io/randomcontainers/minisign -V -P <public key> -m release.tar.gz"
+        }
+      ],
+      "source_release": false,
+      "default": {
+        "kind": "slim"
+      },
+      "combos": [],
+      "public": true,
+      "default_ready": true,
+      "stale": false,
+      "updated": "2026-12-23T13:26:40Z",
+      "variants": [
+        {
+          "flavour": "default",
+          "distro": "ubuntu",
+          "version": "2.0.1",
+          "tags": [
+            "latest",
+            "2.0.1",
+            "2.0",
+            "2",
+            "ubuntu",
+            "2.0.1-ubuntu",
+            "2.0-ubuntu",
+            "2-ubuntu",
+            "2.0.1-ubuntu26.04"
+          ],
+          "digest": "sha256:929510e92b02f0012c3d96466be9ed2fbc442be37e1a186097170515f61a3764",
+          "size": {
+            "linux/amd64": 68536184,
+            "linux/arm64": 67241696
+          }
+        },
+        {
+          "flavour": "default",
+          "distro": "alpine",
+          "version": "2.0.1",
+          "tags": [
+            "alpine",
+            "2.0.1-alpine",
+            "2.0-alpine",
+            "2-alpine",
+            "2.0.1-alpine3.24"
+          ],
+          "digest": "sha256:b4bc92302308bdafa9cd303958306e94001c4e16e85ccea68d63f9c2f04bdb70",
+          "size": {
+            "linux/amd64": 7790460,
+            "linux/arm64": 8420917
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "ubuntu",
+          "version": "2.0.1",
+          "tags": [
+            "slim",
+            "2.0.1-slim",
+            "2.0-slim",
+            "2-slim",
+            "slim-ubuntu",
+            "2.0.1-slim-ubuntu",
+            "2.0-slim-ubuntu",
+            "2-slim-ubuntu",
+            "2.0.1-slim-ubuntu26.04"
+          ],
+          "digest": "sha256:929510e92b02f0012c3d96466be9ed2fbc442be37e1a186097170515f61a3764",
+          "size": {
+            "linux/amd64": 68536184,
+            "linux/arm64": 67241696
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "alpine",
+          "version": "2.0.1",
+          "tags": [
+            "slim-alpine",
+            "2.0.1-slim-alpine",
+            "2.0-slim-alpine",
+            "2-slim-alpine",
+            "2.0.1-slim-alpine3.24"
+          ],
+          "digest": "sha256:b4bc92302308bdafa9cd303958306e94001c4e16e85ccea68d63f9c2f04bdb70",
+          "size": {
+            "linux/amd64": 7790460,
+            "linux/arm64": 8420917
+          }
+        }
+      ]
+    },
+    {
       "name": "mkvtoolnix",
       "kind": "package",
       "title": "MKVToolNix",
@@ -6389,7 +6970,7 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-29T03:39:38Z",
+      "updated": "2027-01-01T01:49:31Z",
       "variants": [
         {
           "flavour": "default",
@@ -6404,10 +6985,10 @@
             "10-ubuntu",
             "10.7p2-ubuntu26.04"
           ],
-          "digest": "sha256:4ccec18352c7c1451a19c40235c2bf262ba31e71ef3e76c1b9ff37fde5eb9e0c",
+          "digest": "sha256:f8a670cd15179a91932eac1271e967f1b4651731255473cd035e8902b731673e",
           "size": {
-            "linux/amd64": 70692523,
-            "linux/arm64": 69360692
+            "linux/amd64": 70692477,
+            "linux/arm64": 69360627
           }
         },
         {
@@ -6420,10 +7001,10 @@
             "10-alpine",
             "10.7p2-alpine3.24"
           ],
-          "digest": "sha256:0c65f252ffb8a6448a6a3a076b859aedd54c1c2a664ef6c7b0a3f16637f33fd8",
+          "digest": "sha256:3d16829e37827b1b9730beaa8a6fb0fbe95488e89526e02151031250b8d9621c",
           "size": {
-            "linux/amd64": 10142367,
-            "linux/arm64": 10731633
+            "linux/amd64": 10576459,
+            "linux/arm64": 11176007
           }
         },
         {
@@ -6439,10 +7020,10 @@
             "10-slim-ubuntu",
             "10.7p2-slim-ubuntu26.04"
           ],
-          "digest": "sha256:4ccec18352c7c1451a19c40235c2bf262ba31e71ef3e76c1b9ff37fde5eb9e0c",
+          "digest": "sha256:f8a670cd15179a91932eac1271e967f1b4651731255473cd035e8902b731673e",
           "size": {
-            "linux/amd64": 70692523,
-            "linux/arm64": 69360692
+            "linux/amd64": 70692477,
+            "linux/arm64": 69360627
           }
         },
         {
@@ -6455,10 +7036,10 @@
             "10-slim-alpine",
             "10.7p2-slim-alpine3.24"
           ],
-          "digest": "sha256:0c65f252ffb8a6448a6a3a076b859aedd54c1c2a664ef6c7b0a3f16637f33fd8",
+          "digest": "sha256:3d16829e37827b1b9730beaa8a6fb0fbe95488e89526e02151031250b8d9621c",
           "size": {
-            "linux/amd64": 10142367,
-            "linux/arm64": 10731633
+            "linux/amd64": 10576459,
+            "linux/arm64": 11176007
           }
         }
       ]
@@ -6749,7 +7330,7 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-30T00:25:24Z",
+      "updated": "2026-12-31T22:22:50Z",
       "variants": [
         {
           "flavour": "default",
@@ -6766,10 +7347,10 @@
             "2-ubuntu",
             "2.1.0-ubuntu26.04"
           ],
-          "digest": "sha256:318f14ab377c0e1ed5c1d2b00330cb42739c371bbee61f6419bc2adfda997a0e",
+          "digest": "sha256:efa5acf1e43bbf89cc81028b7b118ebd7aa0f1499f214818d30a1d6ab858244c",
           "size": {
-            "linux/amd64": 70204023,
-            "linux/arm64": 68888229
+            "linux/amd64": 70204026,
+            "linux/arm64": 68888225
           }
         },
         {
@@ -6783,10 +7364,10 @@
             "2-alpine",
             "2.1.0-alpine3.24"
           ],
-          "digest": "sha256:8443de4e9088f87b8ba0d0dd69bb3b0dc9d878f5b0631bdb1443b86593ebed1c",
+          "digest": "sha256:d8e07336c1b4d0c33a37f047f369d4079fd1ddec1c813d66bc016cbdb1c75b3b",
           "size": {
-            "linux/amd64": 10572797,
-            "linux/arm64": 11087246
+            "linux/amd64": 11009541,
+            "linux/arm64": 11535577
           }
         },
         {
@@ -9130,6 +9711,126 @@
       ]
     },
     {
+      "name": "swig",
+      "kind": "package",
+      "title": "SWIG",
+      "summary": "Generates the wrapper code that makes C and C++ libraries callable from Python, Java, C#, Go, JavaScript, Ruby, PHP, R and other languages.",
+      "homepage": "https://www.swig.org/",
+      "repository": "https://github.com/randomcontainers/swig",
+      "license": "GPL-3.0-or-later AND BSD-3-Clause AND LicenseRef-SWIG",
+      "version": "4.5.1",
+      "versioning": "semver",
+      "examples": [
+        {
+          "title": "Generate a Python module and its C wrapper from an interface file",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/swig -python example.i"
+        },
+        {
+          "title": "Wrap a C++ library for Java, with the classes in their own directory",
+          "command": "mkdir -p java && docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/swig -c++ -java -package org.example.geometry -outdir java geometry.i"
+        },
+        {
+          "title": "Wrap a C++ library for C# with a namespace",
+          "command": "mkdir -p csharp && docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/swig -c++ -csharp -namespace Example.Geometry -outdir csharp geometry.i"
+        },
+        {
+          "title": "List the files a wrapper depends on, as a make rule",
+          "command": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD:/work\" ghcr.io/randomcontainers/swig -python -MM example.i"
+        },
+        {
+          "title": "Show the options for Python",
+          "command": "docker run --rm ghcr.io/randomcontainers/swig -python -help"
+        }
+      ],
+      "source_release": true,
+      "default": {
+        "kind": "slim"
+      },
+      "combos": [],
+      "public": true,
+      "default_ready": true,
+      "stale": false,
+      "updated": "2026-12-23T13:26:33Z",
+      "variants": [
+        {
+          "flavour": "default",
+          "distro": "ubuntu",
+          "version": "4.5.1",
+          "tags": [
+            "latest",
+            "4.5.1",
+            "4.5",
+            "4",
+            "ubuntu",
+            "4.5.1-ubuntu",
+            "4.5-ubuntu",
+            "4-ubuntu",
+            "4.5.1-ubuntu26.04"
+          ],
+          "digest": "sha256:b3189533fcd6562c48cfe4017d9f5064762bfa5bc96541b0989ee6a8db2ec5a7",
+          "size": {
+            "linux/amd64": 69874143,
+            "linux/arm64": 68589169
+          }
+        },
+        {
+          "flavour": "default",
+          "distro": "alpine",
+          "version": "4.5.1",
+          "tags": [
+            "alpine",
+            "4.5.1-alpine",
+            "4.5-alpine",
+            "4-alpine",
+            "4.5.1-alpine3.24"
+          ],
+          "digest": "sha256:7204ea370120aa444bd4d7b41d9e6434cb0f3343e35a9b7f7993e61eec6affe0",
+          "size": {
+            "linux/amd64": 10509813,
+            "linux/arm64": 11071402
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "ubuntu",
+          "version": "4.5.1",
+          "tags": [
+            "slim",
+            "4.5.1-slim",
+            "4.5-slim",
+            "4-slim",
+            "slim-ubuntu",
+            "4.5.1-slim-ubuntu",
+            "4.5-slim-ubuntu",
+            "4-slim-ubuntu",
+            "4.5.1-slim-ubuntu26.04"
+          ],
+          "digest": "sha256:b3189533fcd6562c48cfe4017d9f5064762bfa5bc96541b0989ee6a8db2ec5a7",
+          "size": {
+            "linux/amd64": 69874143,
+            "linux/arm64": 68589169
+          }
+        },
+        {
+          "flavour": "slim",
+          "distro": "alpine",
+          "version": "4.5.1",
+          "tags": [
+            "slim-alpine",
+            "4.5.1-slim-alpine",
+            "4.5-slim-alpine",
+            "4-slim-alpine",
+            "4.5.1-slim-alpine3.24"
+          ],
+          "digest": "sha256:7204ea370120aa444bd4d7b41d9e6434cb0f3343e35a9b7f7993e61eec6affe0",
+          "size": {
+            "linux/amd64": 10509813,
+            "linux/arm64": 11071402
+          }
+        }
+      ]
+    },
+    {
       "name": "tcpdump",
       "kind": "package",
       "title": "tcpdump",
@@ -11097,7 +11798,7 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-29T19:08:16Z",
+      "updated": "2026-12-31T22:22:21Z",
       "variants": [
         {
           "flavour": "default",
@@ -11114,10 +11815,10 @@
             "4-ubuntu",
             "4.6.0-ubuntu26.04"
           ],
-          "digest": "sha256:10fd71ace1fd1f72d998c6543ef0519a50ce0b16d4e4b77d0c103368ee5d261b",
+          "digest": "sha256:0b36901572ade345a7f98d1155cf5df14d1cc3807b8243a333d1448998618097",
           "size": {
-            "linux/amd64": 70919518,
-            "linux/arm64": 69632942
+            "linux/amd64": 70919504,
+            "linux/arm64": 69632928
           }
         },
         {
@@ -11131,10 +11832,10 @@
             "4-alpine",
             "4.6.0-alpine3.24"
           ],
-          "digest": "sha256:d16e9840a670ade78529d29c121dcc7d2de448ed9ac27a250c9a60d1c5343de9",
+          "digest": "sha256:f0da101abaa6a114c10e228177f15b528e1b9d8465c05cd1f2b3fa9dc99db576",
           "size": {
-            "linux/amd64": 11290842,
-            "linux/arm64": 11846052
+            "linux/amd64": 11726463,
+            "linux/arm64": 12293305
           }
         },
         {
@@ -11226,7 +11927,7 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-30T00:24:03Z",
+      "updated": "2026-12-31T22:22:34Z",
       "variants": [
         {
           "flavour": "default",
@@ -11243,10 +11944,10 @@
             "1-ubuntu",
             "1.25.0-ubuntu26.04"
           ],
-          "digest": "sha256:81261884ce280a893694dead531e695d34b937b9ca4ce224e7c6074234f443d3",
+          "digest": "sha256:c607342fed9b9b97aae1a18efe0d2be02982a717de95521c52d99b0e8dc44f60",
           "size": {
-            "linux/amd64": 80196713,
-            "linux/arm64": 78128666
+            "linux/amd64": 80196708,
+            "linux/arm64": 78128631
           }
         },
         {
@@ -11260,10 +11961,10 @@
             "1-alpine",
             "1.25.0-alpine3.24"
           ],
-          "digest": "sha256:4b1764ce0527eb0b9adc9874ecf537fde8495914384bc5c9ff10a9d6998136d6",
+          "digest": "sha256:8f83ac82b830714a911f75f81e6abf2a3297fad72bdc4ad48a9134759ef93bb0",
           "size": {
-            "linux/amd64": 21036695,
-            "linux/arm64": 20327454
+            "linux/amd64": 21039045,
+            "linux/arm64": 20775641
           }
         },
         {
@@ -11689,6 +12390,24 @@
       ]
     },
     {
+      "name": "cookiecutter-openssh-client",
+      "kind": "combo",
+      "owner": "cookiecutter",
+      "members": [
+        "cookiecutter",
+        "openssh-client"
+      ],
+      "base": "cookiecutter",
+      "title": "Cookiecutter + OpenSSH client",
+      "summary": "Cookiecutter with the OpenSSH client, for templates in Git repositories reached over SSH.",
+      "repository": "https://github.com/randomcontainers/cookiecutter-openssh-client",
+      "license": "BSD-3-Clause AND MIT AND Apache-2.0 AND BSD-2-Clause AND MPL-2.0 AND ISC AND PSF-2.0 AND Artistic-1.0-Perl AND SSH-OpenSSH",
+      "version": "2.7.1",
+      "public": false,
+      "updated": null,
+      "variants": []
+    },
+    {
       "name": "copier-openssh-client",
       "kind": "combo",
       "owner": "copier",
@@ -11854,7 +12573,7 @@
       "summary": "ExifTool with ImageMagick, for converting and resizing images and then copying, fixing or removing their metadata.",
       "repository": "https://github.com/randomcontainers/exiftool-imagemagick",
       "license": "(((Artistic-1.0-Perl OR GPL-1.0-or-later) AND GPL-2.0-or-later AND CC-BY-4.0) AND ImageMagick AND LGPL-3.0-or-later AND BSD-3-Clause)",
-      "version": "13.71",
+      "version": "13.72",
       "public": true,
       "updated": "2026-12-27T01:53:14Z",
       "variants": [
@@ -11905,7 +12624,7 @@
       "summary": "ffmpeg-normalize with the FFmpeg it runs, for normalizing the loudness of audio and video files.",
       "repository": "https://github.com/randomcontainers/ffmpeg-normalize-ffmpeg",
       "license": "MIT AND GPL-2.0-or-later AND MPL-2.0 AND BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND ISC AND PSF-2.0 AND GPL-3.0-or-later AND Zlib AND Unlicense",
-      "version": "1.47.9",
+      "version": "1.47.10",
       "public": true,
       "updated": "2026-12-31T08:37:19Z",
       "variants": [
@@ -12624,7 +13343,7 @@
       "license": "GPL-2.0-or-later AND MIT AND Unicode-3.0 AND LGPL-2.1-or-later AND BSD-2-Clause AND BSD-3-Clause AND LicenseRef-7-Zip-unRAR",
       "version": "2.1.0",
       "public": true,
-      "updated": "2026-12-30T00:25:33Z",
+      "updated": "2026-12-31T22:23:24Z",
       "variants": [
         {
           "flavour": "default",
@@ -12637,10 +13356,10 @@
             "2.1.0-ubuntu",
             "2.1.0-ubuntu26.04"
           ],
-          "digest": "sha256:54f2ba7aee16f1f384c9475ce4c8fa41e81897ed8a8f8b99dfcbf7ae56bb4f58",
+          "digest": "sha256:5898a8d1555580372aff15a31de6bfd88487c04eeaa13933c50c1e44e57a845e",
           "size": {
-            "linux/amd64": 70204167,
-            "linux/arm64": 68888381
+            "linux/amd64": 70204174,
+            "linux/arm64": 68888371
           }
         },
         {
@@ -12652,10 +13371,10 @@
             "2.1.0-alpine",
             "2.1.0-alpine3.24"
           ],
-          "digest": "sha256:fba1119fd1610780548ebb52a240674a5edac18de975167fd27315096cfd0b7a",
+          "digest": "sha256:56743657ebff5b7169a87c158c47f6d00d4ed12e72a693c0d4b985acba2146d5",
           "size": {
-            "linux/amd64": 11007380,
-            "linux/arm64": 11087392
+            "linux/amd64": 11009690,
+            "linux/arm64": 11535730
           }
         }
       ]
@@ -13594,7 +14313,7 @@
       "license": "BSD-3-Clause AND Apache-2.0 AND MIT AND LGPL-2.1-or-later AND BSD-2-Clause AND LicenseRef-7-Zip-unRAR",
       "version": "4.6.0",
       "public": true,
-      "updated": "2026-12-30T00:28:16Z",
+      "updated": "2026-12-31T22:23:41Z",
       "variants": [
         {
           "flavour": "default",
@@ -13607,10 +14326,10 @@
             "4.6.0-ubuntu",
             "4.6.0-ubuntu26.04"
           ],
-          "digest": "sha256:992870f64f24a39dbe6112edcb7afa34552cda9eee359edafe59b1dc393ef942",
+          "digest": "sha256:b8d1427f832f4b1f6b305ce87212d374f53b6ef6389ac0ef57aa4703c1ed424f",
           "size": {
-            "linux/amd64": 70919639,
-            "linux/arm64": 69633094
+            "linux/amd64": 70919638,
+            "linux/arm64": 69633078
           }
         },
         {
@@ -13622,10 +14341,10 @@
             "4.6.0-alpine",
             "4.6.0-alpine3.24"
           ],
-          "digest": "sha256:873856f96d7c5e78e547b40f07ffa837ac1012bd96419fbdc657a3a6941e8e6d",
+          "digest": "sha256:6e470d059885376f6c5f6b3024371bf1d7677387e6260ee8582308a1e6047ee1",
           "size": {
-            "linux/amd64": 11724250,
-            "linux/arm64": 12287978
+            "linux/amd64": 11726618,
+            "linux/arm64": 12293452
           }
         }
       ]
@@ -13645,7 +14364,7 @@
       "license": "BSD-3-Clause AND MIT AND Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND Zlib AND Unicode-3.0 AND Unicode-DFS-2016 AND MPL-2.0 AND LGPL-2.1-or-later AND BSD-2-Clause AND LicenseRef-7-Zip-unRAR",
       "version": "1.25.0",
       "public": true,
-      "updated": "2026-12-30T00:32:02Z",
+      "updated": "2026-12-31T22:23:50Z",
       "variants": [
         {
           "flavour": "default",
@@ -13658,10 +14377,10 @@
             "1.25.0-ubuntu",
             "1.25.0-ubuntu26.04"
           ],
-          "digest": "sha256:262dd60dcc4d5dcd8b2b93bb3d8e198def6c77e2898ba4871da96486201ccc21",
+          "digest": "sha256:291d4c474d896200c7015836e714a7037d08d9807b741a45e1473191ba5cc9b6",
           "size": {
-            "linux/amd64": 80196852,
-            "linux/arm64": 78128798
+            "linux/amd64": 80196844,
+            "linux/arm64": 78128795
           }
         },
         {
@@ -13673,10 +14392,10 @@
             "1.25.0-alpine",
             "1.25.0-alpine3.24"
           ],
-          "digest": "sha256:135a4900998d27dae1644865735a47bac1b8a69cbe60fe8f78dfd2ec793462aa",
+          "digest": "sha256:d232276a2833810532c23144419e2b6f1c5f401d39a88d7c8882673dbc456e0e",
           "size": {
-            "linux/amd64": 21036842,
-            "linux/arm64": 20770351
+            "linux/amd64": 21039188,
+            "linux/arm64": 20775771
           }
         }
       ]
