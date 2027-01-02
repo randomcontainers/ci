@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2027-01-01T23:52:58Z",
+  "generated": "2027-01-02T03:50:20Z",
   "registry": {
     "ghcr": "ghcr.io/randomcontainers"
   },
@@ -10886,7 +10886,7 @@
       "homepage": "https://github.com/crate-ci/typos",
       "repository": "https://github.com/randomcontainers/typos",
       "license": "MIT AND Apache-2.0 AND BSD-3-Clause AND Unicode-3.0 AND Apache-2.0 WITH LLVM-exception AND LicenseRef-VarCon AND CC-BY-SA-3.0 AND CC-BY-SA-4.0",
-      "version": "1.53.0",
+      "version": "1.54.0",
       "versioning": "semver",
       "examples": [
         {
@@ -10914,82 +10914,82 @@
       "public": true,
       "default_ready": true,
       "stale": false,
-      "updated": "2026-12-26T14:09:51Z",
+      "updated": "2027-01-02T03:50:20Z",
       "variants": [
         {
           "flavour": "default",
           "distro": "ubuntu",
-          "version": "1.53.0",
+          "version": "1.54.0",
           "tags": [
             "latest",
-            "1.53.0",
-            "1.53",
+            "1.54.0",
+            "1.54",
             "1",
             "ubuntu",
-            "1.53.0-ubuntu",
-            "1.53-ubuntu",
+            "1.54.0-ubuntu",
+            "1.54-ubuntu",
             "1-ubuntu",
-            "1.53.0-ubuntu26.04"
+            "1.54.0-ubuntu26.04"
           ],
-          "digest": "sha256:680cbdc1502a5fe3f335563f7b2786d95984e3b4fcbde8f55a2c2bc15947eb8b",
+          "digest": "sha256:04d1197b0549cf600b5c503cb6bd54bd175d85bae5846c70df38e7ef4589472c",
           "size": {
-            "linux/amd64": 76165056,
-            "linux/arm64": 75455746
+            "linux/amd64": 76166336,
+            "linux/arm64": 75455206
           }
         },
         {
           "flavour": "default",
           "distro": "alpine",
-          "version": "1.53.0",
+          "version": "1.54.0",
           "tags": [
             "alpine",
-            "1.53.0-alpine",
-            "1.53-alpine",
+            "1.54.0-alpine",
+            "1.54-alpine",
             "1-alpine",
-            "1.53.0-alpine3.24"
+            "1.54.0-alpine3.24"
           ],
-          "digest": "sha256:4c8a395e9d85a793c86462d9e9f35ace2bf2e2e2d0c8fbdde97393c17dbf1bb8",
+          "digest": "sha256:496c2251b604bfb8d689d00e4f2a69fc0f6252d4661d37ad6fe737cbde4d935c",
           "size": {
-            "linux/amd64": 15763535,
-            "linux/arm64": 16659679
+            "linux/amd64": 16197062,
+            "linux/arm64": 17103393
           }
         },
         {
           "flavour": "slim",
           "distro": "ubuntu",
-          "version": "1.53.0",
+          "version": "1.54.0",
           "tags": [
             "slim",
-            "1.53.0-slim",
-            "1.53-slim",
+            "1.54.0-slim",
+            "1.54-slim",
             "1-slim",
             "slim-ubuntu",
-            "1.53.0-slim-ubuntu",
-            "1.53-slim-ubuntu",
+            "1.54.0-slim-ubuntu",
+            "1.54-slim-ubuntu",
             "1-slim-ubuntu",
-            "1.53.0-slim-ubuntu26.04"
+            "1.54.0-slim-ubuntu26.04"
           ],
-          "digest": "sha256:680cbdc1502a5fe3f335563f7b2786d95984e3b4fcbde8f55a2c2bc15947eb8b",
+          "digest": "sha256:04d1197b0549cf600b5c503cb6bd54bd175d85bae5846c70df38e7ef4589472c",
           "size": {
-            "linux/amd64": 76165056,
-            "linux/arm64": 75455746
+            "linux/amd64": 76166336,
+            "linux/arm64": 75455206
           }
         },
         {
           "flavour": "slim",
           "distro": "alpine",
-          "version": "1.53.0",
+          "version": "1.54.0",
           "tags": [
             "slim-alpine",
-            "1.53.0-slim-alpine",
-            "1.53-slim-alpine",
+            "1.54.0-slim-alpine",
+            "1.54-slim-alpine",
             "1-slim-alpine",
-            "1.53.0-slim-alpine3.24"
+            "1.54.0-slim-alpine3.24"
           ],
-          "digest": "sha256:4c8a395e9d85a793c86462d9e9f35ace2bf2e2e2d0c8fbdde97393c17dbf1bb8",
+          "digest": "sha256:496c2251b604bfb8d689d00e4f2a69fc0f6252d4661d37ad6fe737cbde4d935c",
           "size": {
-            "linux/amd64": 15763535,
-            "linux/arm64": 16659679
+            "linux/amd64": 16197062,
+            "linux/arm64": 17103393
           }
         }
       ]
